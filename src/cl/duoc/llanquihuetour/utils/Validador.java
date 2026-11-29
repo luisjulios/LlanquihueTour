@@ -25,4 +25,20 @@ public class Validador {
 
         return Boolean.parseBoolean(normalizado);
     }
+
+    public static int validarPositivo(int valor, String tipo) {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("El campo " + tipo + " debe ser mayor a 0.");
+        }
+
+        return valor;
+    }
+
+    public static double validarPositivo(double valor, String tipo) {
+        if (!Double.isFinite(valor) || valor <= 0) {
+            throw new IllegalArgumentException("El campo " + tipo + " debe ser un número finito mayor a 0.");
+        }
+
+        return valor;
+    }
 }
