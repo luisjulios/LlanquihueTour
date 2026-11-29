@@ -14,13 +14,33 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Carga empleados desde un CSV UTF-8 de nueve columnas separadas por punto y coma.
+ * Omite la primera línea como encabezado y registra las filas inválidas sin detener la carga.
+ */
 public class LectorEmpleados {
     private static final Logger LOGGER = Logger.getLogger(LectorEmpleados.class.getName());
 
+    /**
+     * Lee todas las líneas del archivo en UTF-8.
+     *
+     * @param ruta ruta del sistema de archivos; si es relativa, se resuelve desde el directorio de trabajo
+     * @return líneas en su orden original, o una lista vacía si el archivo está vacío
+     * @throws IOException si no se puede leer el archivo
+     */
     public List<String> leerLineas(String ruta) throws IOException {
         return Files.readAllLines(Paths.get(ruta));
     }
 
+    /**
+     * Carga empleados omitiendo la primera línea, asumida como encabezado sin validarlo.
+     * Las filas con columnas incorrectas, fechas inválidas o atributos no válidos se
+     * registran con WARNING y se omiten. No admite separadores escapados ni campos entrecomillados.
+     *
+     * @param ruta ruta del CSV UTF-8
+     * @return empleados válidos en orden de lectura; puede estar vacía
+     * @throws IOException si falla la lectura del archivo
+     */
     public List<Empleado> leerEmpleados(String ruta) throws IOException {
         List<Empleado> empleados = new ArrayList<>();
         List<String> lineas = leerLineas(ruta);
@@ -37,7 +57,6 @@ public class LectorEmpleados {
                 LOGGER.log(Level.WARNING, "Línea " + (i + 1) + " omitida por validación.", e);
             }
         }
-        LOGGER.log(Level.INFO, "Carga finalizada: {0} empleados aceptados.", empleados.size());
         return empleados;
     }
 
