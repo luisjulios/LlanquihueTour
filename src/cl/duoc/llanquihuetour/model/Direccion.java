@@ -2,6 +2,9 @@ package cl.duoc.llanquihuetour.model;
 
 import cl.duoc.llanquihuetour.utils.Validador;
 
+/**
+ * Agrupa los datos obligatorios de una dirección; el número se conserva como texto.
+ */
 public class Direccion {
     private String calle;
     private String numero;
@@ -9,6 +12,15 @@ public class Direccion {
     private String region;
 
 
+    /**
+     * Inicializa los atributos y aplica sus reglas de validación.
+     *
+     * @param calle calle obligatoria
+     * @param numero número de domicilio como texto obligatorio
+     * @param ciudad ciudad obligatoria
+     * @param region región obligatoria
+     * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
+     */
     public Direccion (String calle, String numero, String ciudad, String region){
         setCalle(calle);
         setNumero(numero);
@@ -20,6 +32,12 @@ public class Direccion {
         return calle;
     }
 
+    /**
+     * Establece la calle obligatoria.
+     *
+     * @param calle nuevo valor del atributo
+     * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     */
     public void setCalle(String calle) {
         this.calle = Validador.validarTexto(calle, "calle");
     }
@@ -28,6 +46,12 @@ public class Direccion {
         return numero;
     }
 
+    /**
+     * Establece el número como texto obligatorio, sin exigir un formato numérico.
+     *
+     * @param numero nuevo valor del atributo
+     * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     */
     public void setNumero(String numero) {
         this.numero = Validador.validarTexto(numero, "numero");
     }
@@ -36,6 +60,12 @@ public class Direccion {
         return ciudad;
     }
 
+    /**
+     * Establece la ciudad obligatoria.
+     *
+     * @param ciudad nuevo valor del atributo
+     * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     */
     public void setCiudad(String ciudad) {
         this.ciudad = Validador.validarTexto(ciudad, "ciudad");
     }
@@ -44,6 +74,12 @@ public class Direccion {
         return region;
     }
 
+    /**
+     * Establece la región obligatoria.
+     *
+     * @param region nuevo valor del atributo
+     * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     */
     public void setRegion(String region) {
         this.region = Validador.validarTexto(region, "region");
     }

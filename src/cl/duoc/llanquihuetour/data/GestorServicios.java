@@ -5,8 +5,16 @@ import cl.duoc.llanquihuetour.model.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Construye el catálogo ficticio de servicios turísticos para la demostración académica.
+ */
 public class GestorServicios {
 
+    /**
+     * Crea dos instancias de cada subclase en una lista nueva, sin persistencia.
+     *
+     * @return lista mutable con las seis instancias, en el orden de demostración
+     */
     public List<ServicioTuristico> crearServicios() {
         List<ServicioTuristico> servicios = new ArrayList<>();
 
