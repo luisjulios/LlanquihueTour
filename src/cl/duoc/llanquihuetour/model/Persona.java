@@ -38,7 +38,7 @@ public class Persona {
      * @param nombreCompleto nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setNombreCompleto(String nombreCompleto) {
+    public final void setNombreCompleto(String nombreCompleto) {
         this.nombreCompleto = Validador.validarTexto(nombreCompleto, "nombreCompleto");
     }
 
@@ -52,7 +52,7 @@ public class Persona {
      * @param email nuevo valor del atributo
      * @throws IllegalArgumentException si el texto es nulo, está en blanco o no contiene {@code @}
      */
-    public void setEmail(String email) {
+    public final void setEmail(String email) {
         String emailValidado = Validador.validarTexto(email, "email");
 
         if(!emailValidado.contains("@")){
@@ -71,7 +71,7 @@ public class Persona {
      * @param telefono nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setTelefono(String telefono) {
+    public final void setTelefono(String telefono) {
         this.telefono = Validador.validarTexto(telefono, "teléfono");
     }
 
@@ -90,7 +90,7 @@ public class Persona {
      * @param direccion nuevo valor del atributo
      * @throws IllegalArgumentException si la dirección es nula
      */
-    public void setDireccion(Direccion direccion) {
+    public final void setDireccion(Direccion direccion) {
         if (direccion == null) {
             throw new IllegalArgumentException("La dirección es requerida");
         }

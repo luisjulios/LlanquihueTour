@@ -11,7 +11,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Presenta consultas del catálogo e imprime cada servicio mediante su {@code toString()} sobrescrito.
+ * Presenta las consultas del catálogo y muestra los servicios turísticos
+ * mediante invocaciones polimórficas y su presentador de consola.
  */
 public final class MenuServicios {
 
@@ -75,7 +76,10 @@ public final class MenuServicios {
             return;
         }
 
-        resultados.forEach(servicio -> Consola.imprimir(servicio.toString()));
+        for (ServicioTuristico servicio : resultados) {
+            PresentadorServicioTuristico.mostrar(servicio.mostrarInformacion());
+        }
+
         Consola.imprimirSaltoLinea();
     }
 

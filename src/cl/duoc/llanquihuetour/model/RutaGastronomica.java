@@ -1,8 +1,6 @@
 package cl.duoc.llanquihuetour.model;
 
-import cl.duoc.llanquihuetour.utils.ColorConsola;
 import cl.duoc.llanquihuetour.utils.Validador;
-
 
 /**
  * Servicio turístico que incorpora un número positivo de paradas gastronómicas.
@@ -27,33 +25,37 @@ public class RutaGastronomica extends ServicioTuristico {
     public int getNumeroDeParadas() {
         return numeroDeParadas;
     }
+
     /**
      * Establece una cantidad de paradas estrictamente positiva.
      *
      * @param numeroDeParadas nuevo valor del atributo
      * @throws IllegalArgumentException si el número es menor o igual que cero
      */
-    public void setNumeroDeParadas(int numeroDeParadas) {
+    public final void setNumeroDeParadas(int numeroDeParadas) {
         this.numeroDeParadas = Validador.validarPositivo(numeroDeParadas, "Numero de paradas");
     }
 
+    @Override
+    public String getTipo() {
+        return "Ruta gastronómica";
+    }
+
+    @Override
+    public InformacionServicio mostrarInformacion() {
+        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), "Paradas", String.valueOf(numeroDeParadas));
+    }
+
     /**
-     * Amplía la ficha común con paradas y encabezado amarillo.
+     * Retorna los atributos comunes y específicos del servicio en texto plano.
      *
-     * @return ficha del servicio con colores ANSI y un salto de línea final
+     * @return información de la ruta gastronómica
      */
     @Override
     public String toString() {
         return """
-        %s
-        %s
-        %-20s : %d
-        %s
-        """.formatted(
-                ColorConsola.colorear("══════ RUTA GASTRONÓMICA ══════", ColorConsola.AMARILLO),
-                super.toString().stripTrailing(),
-                "Paradas", numeroDeParadas,
-                ColorConsola.colorear("════════════════════════════════", ColorConsola.AMARILLO)
-        );
+                %s
+                Paradas: %d
+                """.formatted(super.toString().stripTrailing(), numeroDeParadas);
     }
 }

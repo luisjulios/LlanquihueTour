@@ -36,7 +36,7 @@ public class Empleado extends Persona {
      * @param fechaIngreso nuevo valor del atributo
      * @throws IllegalArgumentException si la fecha es nula o futura
      */
-    public void setFechaIngreso(LocalDate fechaIngreso) {
+    public final void setFechaIngreso(LocalDate fechaIngreso) {
         if (fechaIngreso == null || fechaIngreso.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de ingreso debe ser válida y no puede ser futura");
         }

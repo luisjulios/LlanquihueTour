@@ -1,6 +1,5 @@
 package cl.duoc.llanquihuetour.model;
 
-import cl.duoc.llanquihuetour.utils.ColorConsola;
 import cl.duoc.llanquihuetour.utils.Validador;
 
 /**
@@ -26,33 +25,37 @@ public class PaseoLacustre extends ServicioTuristico {
     public String getTipoEmbarcacion() {
         return tipoEmbarcacion;
     }
+
     /**
      * Establece el tipo de embarcación obligatorio.
      *
      * @param tipoEmbarcacion nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setTipoEmbarcacion(String tipoEmbarcacion) {
+    public final void setTipoEmbarcacion(String tipoEmbarcacion) {
         this.tipoEmbarcacion = Validador.validarTexto(tipoEmbarcacion, "tipoEmbarcacion");
     }
 
+    @Override
+    public String getTipo() {
+        return "Paseo lacustre";
+    }
+
+    @Override
+    public InformacionServicio mostrarInformacion() {
+        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), "Tipo de embarcación", tipoEmbarcacion);
+    }
+
     /**
-     * Amplía la ficha común con embarcación y encabezado azul.
+     * Retorna los atributos comunes y específicos del servicio en texto plano.
      *
-     * @return ficha del servicio con colores ANSI y un salto de línea final
+     * @return información del paseo lacustre
      */
     @Override
     public String toString() {
         return """
-        %s
-        %s
-        %-20s : %s
-        %s
-        """.formatted(
-                ColorConsola.colorear("══════ PASEO LACUSTRE ══════", ColorConsola.AZUL),
-                super.toString().stripTrailing(),
-                "Tipo de embarcación", tipoEmbarcacion,
-                ColorConsola.colorear("════════════════════════════════", ColorConsola.AZUL)
-        );
+                %s
+                Tipo de embarcación: %s
+                """.formatted(super.toString().stripTrailing(), tipoEmbarcacion);
     }
 }

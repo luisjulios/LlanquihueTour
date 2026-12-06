@@ -1,14 +1,10 @@
 package cl.duoc.llanquihuetour.model;
-import java.text.NumberFormat;
-import java.util.Locale;
 
-import cl.duoc.llanquihuetour.utils.ColorConsola;
 import cl.duoc.llanquihuetour.utils.Validador;
-
 
 /**
  * Base abstracta de los servicios turísticos con nombre, duración y precio en pesos chilenos.
- * Centraliza las validaciones y la representación común utilizada por las subclases.
+ * Centraliza las validaciones y define el comportamiento común de las subclases.
  */
 public abstract class ServicioTuristico {
     private String nombre;
@@ -32,60 +28,70 @@ public abstract class ServicioTuristico {
     public String getNombre() {
         return nombre;
     }
+
     /**
      * Establece el nombre obligatorio sin recortar el texto.
      *
      * @param nombre nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setNombre(String nombre) {
+    public final void setNombre(String nombre) {
         this.nombre = Validador.validarTexto(nombre, "Nombre");
     }
 
     public double getDuracionHoras() {
         return duracionHoras;
     }
+
     /**
      * Establece una duración finita y estrictamente positiva.
      *
      * @param duracionHoras nuevo valor del atributo
      * @throws IllegalArgumentException si el valor no es finito o es menor o igual que cero
      */
-    public void setDuracionHoras(double duracionHoras) {
+    public final void setDuracionHoras(double duracionHoras) {
         this.duracionHoras = Validador.validarPositivo(duracionHoras, "Duracion Horas");
     }
 
     public int getPrecio() {
         return precio;
     }
+
     /**
      * Establece un precio entero positivo en pesos chilenos.
      *
      * @param precio nuevo valor del atributo
      * @throws IllegalArgumentException si el precio es menor o igual que cero
      */
-    public void setPrecio(int precio) {
+    public final void setPrecio(int precio) {
         this.precio = Validador.validarPositivo(precio, "Precio");
     }
 
     /**
-     * Formatea los datos comunes con precio en moneda chilena y color ANSI verde.
-     * La duración utiliza dos decimales y el locale predeterminado de la JVM.
+     * Retorna el tipo de servicio turístico.
      *
-     * @return ficha común con un salto de línea final
+     * @return nombre de la categoría del servicio
+     */
+    public abstract String getTipo();
+
+    /**
+     * Retorna los datos comunes y específicos del servicio.
+     *
+     * @return información estructurada del servicio turístico
+     */
+    public abstract InformacionServicio mostrarInformacion();
+
+    /**
+     * Retorna una representación textual de los atributos comunes.
+     *
+     * @return información común del servicio en texto plano
      */
     @Override
     public String toString() {
-        NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(Locale.of("es", "CL"));
-
         return """
-        %-20s : %s
-        %-20s : %.2f horas
-        %-20s : %s
-        """.formatted(
-                "Nombre", nombre,
-                "Duración", duracionHoras,
-                "Precio", ColorConsola.colorear(formatoMoneda.format(precio), ColorConsola.VERDE));
+                Nombre: %s
+                Duración: %s horas
+                Precio: %d
+                """.formatted(nombre, duracionHoras, precio);
     }
-
 }

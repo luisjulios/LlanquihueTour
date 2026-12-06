@@ -1,6 +1,5 @@
 package cl.duoc.llanquihuetour.model;
 
-import cl.duoc.llanquihuetour.utils.ColorConsola;
 import cl.duoc.llanquihuetour.utils.Validador;
 
 /**
@@ -26,33 +25,37 @@ public class ExcursionCultural extends ServicioTuristico {
     public String getLugarHistorico() {
         return lugarHistorico;
     }
+
     /**
      * Establece el lugar histórico obligatorio.
      *
      * @param lugarHistorico nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setLugarHistorico(String lugarHistorico) {
+    public final void setLugarHistorico(String lugarHistorico) {
         this.lugarHistorico = Validador.validarTexto(lugarHistorico, "Lugar Histórico");
     }
 
+    @Override
+    public String getTipo() {
+        return "Excursión cultural";
+    }
+
+    @Override
+    public InformacionServicio mostrarInformacion() {
+        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), "Lugar histórico", lugarHistorico);
+    }
+
     /**
-     * Amplía la ficha común con lugar histórico y encabezado magenta.
+     * Retorna los atributos comunes y específicos del servicio en texto plano.
      *
-     * @return ficha del servicio con colores ANSI y un salto de línea final
+     * @return información de la excursión cultural
      */
     @Override
     public String toString() {
         return """
-        %s
-        %s
-        %-20s : %s
-        %s
-        """.formatted(
-                ColorConsola.colorear("══════ EXCURSIÓN CULTURAL ══════", ColorConsola.MAGENTA),
-                super.toString().stripTrailing(),
-                "Lugar histórico", lugarHistorico,
-                ColorConsola.colorear("════════════════════════════════", ColorConsola.MAGENTA)
-        );
+                %s
+                Lugar histórico: %s
+                """.formatted(super.toString().stripTrailing(), lugarHistorico);
     }
 }
