@@ -38,7 +38,7 @@ public class Direccion {
      * @param calle nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setCalle(String calle) {
+    public final void setCalle(String calle) {
         this.calle = Validador.validarTexto(calle, "calle");
     }
 
@@ -52,7 +52,7 @@ public class Direccion {
      * @param numero nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setNumero(String numero) {
+    public final void setNumero(String numero) {
         this.numero = Validador.validarTexto(numero, "numero");
     }
 
@@ -66,7 +66,7 @@ public class Direccion {
      * @param ciudad nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setCiudad(String ciudad) {
+    public final void setCiudad(String ciudad) {
         this.ciudad = Validador.validarTexto(ciudad, "ciudad");
     }
 
@@ -80,7 +80,7 @@ public class Direccion {
      * @param region nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
      */
-    public void setRegion(String region) {
+    public final void setRegion(String region) {
         this.region = Validador.validarTexto(region, "region");
     }
 

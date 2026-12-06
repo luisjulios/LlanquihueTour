@@ -1,6 +1,9 @@
 package cl.duoc.llanquihuetour.data;
 
-import cl.duoc.llanquihuetour.model.*;
+import cl.duoc.llanquihuetour.model.ServicioTuristico;
+import cl.duoc.llanquihuetour.model.RutaGastronomica;
+import cl.duoc.llanquihuetour.model.PaseoLacustre;
+import cl.duoc.llanquihuetour.model.ExcursionCultural;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +27,7 @@ public class GestorServicios {
         servicios.add(new PaseoLacustre("Navegación Llanquihue", 2, 35000, "Lancha"));
         servicios.add(new ExcursionCultural("Historia de Frutillar", 3, 15000, "Museo Colonial Alemán"));
         servicios.add(new ExcursionCultural("Patrimonio de Puerto Varas", 2, 12000, "Iglesia del Sagrado Corazón"));
+
         return servicios;
     }
 }
