@@ -1,62 +1,54 @@
 ![Duoc UC](https://www.duoc.cl/wp-content/uploads/2022/09/logo-0.png)
-# 🧠 Semana 6: Creando jerarquías de clases con herencia simple – Desarrollo Orientado a Objetos I
+# 🧠 LlanquihueTour — Semana 6: Creando jerarquías de clases con herencia simple
 
-## 👤 Autor del proyecto
+## 1. Descripción del proyecto
 
-- **Nombre completo:** Luis Antonio Julio Saurith
-- **Sección:** PRY2202-004A
-- **Carrera:** Analista Programador Computacional
-- **Sede:** Online
+LlanquihueTour es una aplicación de consola en Java 21 que permite consultar empleados y servicios turísticos mediante menús interactivos. Continúa el trabajo de las semanas anteriores de Desarrollo Orientado a Objetos I de Duoc UC.
 
----
+Los datos se mantienen en memoria: los empleados se cargan desde un CSV y el catálogo se crea con datos ficticios de demostración.
 
-## Índice de contenidos
+## 2. Objetivo académico
 
-- [Descripción y objetivo](#descripcion-y-objetivo)
-- [Tecnologías utilizadas](#tecnologias-utilizadas)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Clases y responsabilidades](#clases-y-responsabilidades)
-- [Jerarquía de clases y conceptos de POO](#jerarquía-de-clases-y-conceptos-de-poo)
-- [Polimorfismo y colecciones](#polimorfismo-y-colecciones)
-- [Validaciones y manejo de excepciones](#validaciones-y-manejo-de-excepciones)
-- [Catálogo de servicios turísticos](#catálogo-de-servicios-turísticos)
-- [Presentación en consola](#presentación-en-consola)
-- [Lectura de empleados y estructura del CSV](#lectura-de-empleados-y-estructura-del-csv)
-- [Operaciones de ServicioEmpleados](#operaciones-de-servicioempleados)
-- [Evolución del proyecto](#evolución-del-proyecto)
-- [Compilar y ejecutar en IntelliJ IDEA](#compilar-y-ejecutar-en-intellij-idea)
-- [Logging del módulo de empleados](#logging-del-módulo-de-empleados)
-- [Cumplimiento de la rúbrica de la Semana 6](#cumplimiento-de-la-rúbrica-de-la-semana-6)
+La actividad formativa individual de la Semana 6 aplica herencia simple, clases abstractas, encapsulamiento, validación de atributos y polimorfismo. `ServicioTuristico` concentra nombre, duración y precio; `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural` agregan sus atributos específicos y sobrescriben `toString()` reutilizando `super`.
 
-<a name="descripcion-y-objetivo"></a>
+Se conserva el módulo de empleados de la Semana 5: organización modular, carga de archivos, colecciones, validaciones y consultas.
 
-## 📘 Descripción y objetivo
+## 3. Funcionalidades implementadas
 
-LlanquihueTour es una aplicación de consola que evoluciona desde las actividades anteriores de Desarrollo Orientado a Objetos I. Esta entrega corresponde a la **actividad formativa individual de la Semana 6: «Creando jerarquías de clases con herencia simple»** de Duoc UC.
+- **Empleados:** resumen, listado completo, búsqueda parcial por nombre o ciudad y filtrado por estado activo/inactivo.
+- **Servicios turísticos:** listado, búsqueda parcial por nombre y filtrado por categoría.
+- **Entrada:** validación de textos y opciones, con reintentos ante valores inválidos; retorno y salida mediante `0`.
+- **Presentación:** fichas polimórficas, precios en pesos chilenos, etiquetas alineadas y colores ANSI, según el soporte del terminal.
 
-El objetivo es representar distintos servicios turísticos mediante herencia simple, una superclase abstracta, reutilización de atributos y métodos, especialización mediante subclases, sobrescritura, polimorfismo y encapsulamiento con validación de atributos. El flujo actual genera seis servicios y muestra sus características en consola.
+Las búsquedas ignoran mayúsculas y espacios exteriores. Si no hay coincidencias, la aplicación lo informa en consola.
 
-Se conserva el módulo de empleados de las semanas anteriores: representa personas, direcciones y empleados, permite leer un CSV y consultar colecciones en memoria. Sus clases siguen disponibles, pero la ejecución actual de `Main` está dedicada al catálogo turístico.
+**Archivo de empleados:** `resources/empleados.csv`, en UTF-8, con encabezado y nueve columnas: nombre completo, email, teléfono, calle, número, ciudad, región, fecha de ingreso y estado activo. Contiene 12 empleados: ocho activos y cuatro inactivos. Las fechas usan `AAAA-MM-DD` y el estado se expresa como `true` o `false`.
 
-<a name="tecnologias-utilizadas"></a>
+La aplicación valida los datos y maneja las excepciones de carga: omite los registros inválidos y registra el problema. Si no puede leer el CSV, informa el error y no inicia los menús.
 
-## ⚙️ Tecnologías utilizadas
+**Catálogo:** dos servicios por categoría: Sabores de Puerto Varas y Dulces de Frutillar; Lago Todos los Santos y Navegación Llanquihue; Historia de Frutillar y Patrimonio de Puerto Varas. Cada servicio incluye nombre, duración, precio y los datos específicos de su categoría, validados al crear o modificar sus atributos.
 
-- Java 21 y su biblioteca estándar: colecciones, `java.time`, `java.nio.file`, `java.text.NumberFormat`, `java.util.Locale` y `java.util.logging` (JUL).
-- IntelliJ IDEA para compilar y ejecutar.
-- Git para el control de versiones.
+La captura muestra las seis fichas del catálogo y sus colores, en la versión anterior a los menús.
 
-No utiliza dependencias externas, frameworks, Maven ni Gradle. El repositorio no incluye pruebas automatizadas.
+![Seis servicios turísticos con nombres, duraciones, precios, atributos específicos y colores ANSI.](docs/images/catalogo-servicios.png)
 
-<a name="estructura-del-proyecto"></a>
+Ejemplo textual de una ficha, sin secuencias ANSI:
+```text
+══════ RUTA GASTRONÓMICA ══════
+Nombre               : Sabores de Puerto Varas
+Duración             : 2,50 horas
+Precio               : $25.000
+Paradas              : 3
+════════════════════════════════
+```
 
-## 🧱 Estructura del proyecto
+## 4. Estructura de paquetes
 
-```plaintext
+```text
 LlanquihueTour/
 ├── docs/
-│   └── images/
-│       └── catalogo-servicios.png
+│   └── images/catalogo-servicios.png
+├── resources/empleados.csv
 ├── src/cl/duoc/llanquihuetour/
 │   ├── data/
 │   │   ├── GestorServicios.java
@@ -70,41 +62,30 @@ LlanquihueTour/
 │   │   ├── Persona.java
 │   │   ├── RutaGastronomica.java
 │   │   └── ServicioTuristico.java
-│   ├── service/ServicioEmpleados.java
+│   ├── service/
+│   │   ├── ServicioCatalogoTuristico.java
+│   │   └── ServicioEmpleados.java
 │   ├── ui/
 │   │   ├── Consola.java
-│   │   └── Main.java
+│   │   ├── LectorConsola.java
+│   │   ├── Main.java
+│   │   ├── MenuEmpleados.java
+│   │   ├── MenuPrincipal.java
+│   │   └── MenuServicios.java
 │   └── utils/
 │       ├── ColorConsola.java
 │       └── Validador.java
-├── resources/empleados.csv
 ├── .gitignore
 └── README.md
 ```
 
-El árbol muestra las fuentes, el recurso y los archivos principales del proyecto. La configuración local de IntelliJ (`.idea/`, `*.iml`) y los archivos compilados están excluidos del control de versiones. El punto de entrada pertenece al paquete `ui`.
+`model` contiene entidades y reglas; `data` carga o crea datos; `service` consulta colecciones; `ui` coordina entrada, navegación y salida; `utils` centraliza validaciones y colores; `exceptions` define el error de texto obligatorio. `Main` construye e inyecta las dependencias una sola vez. La configuración local de IntelliJ (`.idea/`, `*.iml`), los compilados y logs están excluidos mediante `.gitignore`.
 
-## Clases y responsabilidades
+## 5. Diagramas UML
 
-| Clase                 | Responsabilidad                                                                                                                                                                    |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ServicioTuristico`   | Superclase abstracta que encapsula `nombre` (`String`), `duracionHoras` (`double`) y `precio` (`int`); valida asignaciones y proporciona la representación común con `toString()`. |
-| `RutaGastronomica`    | Extender `ServicioTuristico` con `numeroDeParadas` (`int`) y sobrescribir `toString()`.                                                                                            |
-| `PaseoLacustre`       | Extender `ServicioTuristico` con `tipoEmbarcacion` (`String`) y sobrescribir `toString()`.                                                                                         |
-| `ExcursionCultural`   | Extender `ServicioTuristico` con `lugarHistorico` (`String`) y sobrescribir `toString()`.                                                                                          |
-| `GestorServicios`     | Generar las seis instancias iniciales mediante `crearServicios()`, que devuelve `List<ServicioTuristico>`.                                                                         |
-| `Main`                | Punto de entrada actual: mostrar la bienvenida, obtener los servicios y recorrerlos para imprimirlos.                                                                              |
-| `Consola`             | Centralizar `System.out.println()` mediante `imprimir(String mensaje)` e `imprimir(String mensaje, String color)`.                                                                 |
-| `ColorConsola`        | Centralizar constantes ANSI y reutilizar el coloreado mediante `colorear(String texto, String color)`, que añade `RESET` al final.                                                 |
-| `LectorEmpleados`     | Leer líneas, separar las nueve columnas, construir empleados y omitir registros inválidos con una advertencia.                                                                     |
-| `Persona`             | Encapsular nombre, email, teléfono y dirección; validar sus asignaciones.                                                                                                          |
-| `Empleado`            | Extender `Persona` con fecha de ingreso y estado activo.                                                                                                                           |
-| `Direccion`           | Encapsular calle, número, ciudad y región.                                                                                                                                         |
-| `Validador`           | Validar textos obligatorios, convertir el estado booleano de forma estricta y validar números positivos `int` y `double`.                                                          |
-| `CampoVacioException` | Representar un texto obligatorio nulo, vacío o compuesto solo por espacios; hereda de `IllegalArgumentException`.                                                                  |
-| `ServicioEmpleados`   | Contar empleados activos y consultar empleados por nombre, estado o ciudad.                                                                                                        |
+### Jerarquía de clases y modelos
 
-## Jerarquía de clases y conceptos de POO
+`ServicioTuristico` es abstracta; sus tres especializaciones sobrescriben `toString()` para presentar sus datos propios junto con los comunes.
 
 ```mermaid
 classDiagram
@@ -113,214 +94,101 @@ classDiagram
         -String nombre
         -double duracionHoras
         -int precio
-        #ServicioTuristico(String nombre, double duracionHoras, int precio)
-        +getNombre() String
-        +setNombre(String nombre) void
-        +getDuracionHoras() double
-        +setDuracionHoras(double duracionHoras) void
-        +getPrecio() int
-        +setPrecio(int precio) void
         +toString() String
     }
     class RutaGastronomica {
         -int numeroDeParadas
-        +RutaGastronomica(String nombre, double duracionHoras, int precio, int numeroDeParadas)
-        +getNumeroDeParadas() int
-        +setNumeroDeParadas(int numeroDeParadas) void
         +toString() String
     }
     class PaseoLacustre {
         -String tipoEmbarcacion
-        +PaseoLacustre(String nombre, double duracionHoras, int precio, String tipoEmbarcacion)
-        +getTipoEmbarcacion() String
-        +setTipoEmbarcacion(String tipoEmbarcacion) void
         +toString() String
     }
     class ExcursionCultural {
         -String lugarHistorico
-        +ExcursionCultural(String nombre, double duracionHoras, int precio, String lugarHistorico)
-        +getLugarHistorico() String
-        +setLugarHistorico(String lugarHistorico) void
         +toString() String
+    }
+    class Persona {
+        -String nombreCompleto
+        -String email
+        -String telefono
+    }
+    class Empleado {
+        -LocalDate fechaIngreso
+        -boolean activo
+    }
+    class Direccion {
+        -String calle
+        -String numero
+        -String ciudad
+        -String region
     }
     ServicioTuristico <|-- RutaGastronomica
     ServicioTuristico <|-- PaseoLacustre
     ServicioTuristico <|-- ExcursionCultural
+    Persona <|-- Empleado
+    Persona --> "1" Direccion : direccion
 ```
 
-Cada subclase utiliza `extends ServicioTuristico`, por lo que tiene una única superclase directa. Su constructor llama a `super(nombre, duracionHoras, precio)` para inicializar y validar el estado común antes de asignar el atributo específico mediante su setter.
+### Arquitectura y dependencias
 
-`ServicioTuristico` es abstracta porque representa una categoría general que sirve de base a servicios concretos y no se instancia directamente. Su constructor es `protected`. No declara métodos abstractos: implementa getters, setters y `toString()` compartidos. Esta decisión permite añadir nuevos tipos mediante subclases que reutilicen las reglas comunes y especialicen sus propios datos y presentación.
+Relaciones principales: las flechas continuas representan colaboradores almacenados y las discontinuas indican uso o creación.
 
-`@Override` indica al compilador que se sobrescribe un método heredado. En cada subclase, `toString()` incorpora `super.toString().stripTrailing()` para reutilizar la presentación común, retirar el espacio final y añadir el encabezado y atributo específico.
-
-Los atributos del modelo son privados y se accede a ellos mediante getters y setters. En el módulo anterior, `Empleado extends Persona` reutiliza los datos de la persona y su `toString()`; además, `Persona` contiene una referencia a `Direccion`, modelando la composición de sus datos de ubicación.
-
-## Polimorfismo y colecciones
-
-En `GestorServicios.crearServicios()` se declara `List<ServicioTuristico> servicios = new ArrayList<>();`. La interfaz `List` actúa como contrato de colección ordenada y `ArrayList` es la implementación concreta utilizada para almacenar los elementos. Declarar la variable y el retorno mediante la interfaz evita que quienes consumen el método dependan del tipo concreto de lista.
-
-Una misma lista de la superclase almacena instancias de `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`. `Main` recorre esa lista con `forEach` e invoca `servicio.toString()`: Java resuelve dinámicamente la versión sobrescrita según la clase real de cada objeto. Así se muestra cada especialización sin seleccionar manualmente su tipo.
-
-En el módulo de empleados se utiliza `List<Empleado>` en variables y métodos, y `ArrayList<Empleado>` para almacenar empleados y resultados de consultas. `leerLineas()` devuelve `List<String>`. Las consultas crean listas de resultados sin modificar la lista recibida; contienen referencias a los mismos empleados, no copias.
-
-Estas colecciones mantienen información en memoria y no proporcionan persistencia. El catálogo se crea nuevamente en cada ejecución; el módulo de empleados lee un CSV, pero no implementa la escritura de cambios al archivo.
-
-## Validaciones y manejo de excepciones
-
-`Validador` centraliza métodos estáticos reutilizados por el modelo:
-
-| Método                                       | Regla implementada                                                                                                                                            |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `validarTexto(String texto, String tipo)`    | Rechaza `null`, cadenas vacías y textos en blanco mediante `isBlank()`; lanza `CampoVacioException`. Devuelve el texto original, sin recortarlo.              |
-| `validarPositivo(int valor, String tipo)`    | Rechaza valores negativos o iguales a cero con `IllegalArgumentException`; devuelve el entero positivo.                                                       |
-| `validarPositivo(double valor, String tipo)` | Rechaza valores negativos, cero, `NaN` e infinitos mediante `Double.isFinite()` y la comparación con cero; lanza `IllegalArgumentException`.                  |
-| `validarBooleano(String valor)`              | Rechaza `null` y cualquier texto distinto de `true` o `false` con `IllegalArgumentException`; admite mayúsculas y espacios en los extremos mediante `trim()`. |
-
-Las dos versiones de `validarPositivo()` son sobrecargas: Java selecciona la apropiada según el tipo del argumento. Los parámetros numéricos son primitivos, por lo que no admiten `null`.
-
-| Atributo de servicio | Validación aplicada por su setter               |
-| -------------------- | ----------------------------------------------- |
-| `nombre`             | Texto obligatorio mediante `validarTexto()`.    |
-| `duracionHoras`      | `double` finito y estrictamente mayor que cero. |
-| `precio`             | `int` estrictamente mayor que cero.             |
-| `numeroDeParadas`    | `int` estrictamente mayor que cero.             |
-| `tipoEmbarcacion`    | Texto obligatorio mediante `validarTexto()`.    |
-| `lugarHistorico`     | Texto obligatorio mediante `validarTexto()`.    |
-
-Los constructores llaman a estos setters, de modo que las mismas reglas se aplican al crear y al modificar los objetos. `CampoVacioException` hereda de `IllegalArgumentException`. En el flujo turístico no hay captura de estas excepciones en `Main`; los datos iniciales definidos en `GestorServicios` cumplen las validaciones.
-
-En el módulo de empleados, `Persona` exige nombre, email y teléfono no vacíos, que el email contenga `@` y que la dirección no sea `null`. No realiza una validación completa del email ni del formato telefónico. `Direccion` exige calle, número, ciudad y región no vacíos; el número es un `String`. `Empleado` exige una fecha no nula y no posterior a `LocalDate.now()`. Las búsquedas por nombre o ciudad rechazan criterios nulos o en blanco mediante `IllegalArgumentException`.
-
-Al leer el CSV, una cantidad incorrecta de columnas o una validación del modelo fallida produce `IllegalArgumentException` (incluida `CampoVacioException`). Una fecha que no se puede convertir produce `DateTimeParseException` antes de construir el empleado. El lector captura ambos casos, registra una advertencia con el número de línea, omite el registro y continúa. Los errores de acceso al archivo se propagan como `IOException` al código que invoque el lector; `Main` actualmente no lo invoca ni gestiona errores de lectura.
-
-## Catálogo de servicios turísticos
-
-`GestorServicios.crearServicios()` genera dos instancias por subclase, en el siguiente orden. Todos los valores corresponden a **datos ficticios de demostración académica**.
-
-| Categoría          | Nombre                     | Duración  | Precio (CLP) | Atributo específico                           |
-| ------------------ | -------------------------- | --------- | ------------ | --------------------------------------------- |
-| Ruta gastronómica  | Sabores de Puerto Varas    | 2,5 horas | $25.000      | `numeroDeParadas`: 3                          |
-| Ruta gastronómica  | Dulces de Frutillar        | 3 horas   | $30.000      | `numeroDeParadas`: 5                          |
-| Paseo lacustre     | Lago Todos los Santos      | 4 horas   | $45.000      | `tipoEmbarcacion`: Catamarán                  |
-| Paseo lacustre     | Navegación Llanquihue      | 2 horas   | $35.000      | `tipoEmbarcacion`: Lancha                     |
-| Excursión cultural | Historia de Frutillar      | 3 horas   | $15.000      | `lugarHistorico`: Museo Colonial Alemán       |
-| Excursión cultural | Patrimonio de Puerto Varas | 2 horas   | $12.000      | `lugarHistorico`: Iglesia del Sagrado Corazón |
-
-## Presentación en consola
-
-`ColorConsola` centraliza los códigos ANSI. `colorear(texto, color)` antepone el color y añade `RESET` al final para restablecer el estilo. `Consola.imprimir()` permite imprimir texto simple o coloreado.
-
-| Color    | Uso actual                                           |
-| -------- | ---------------------------------------------------- |
-| Cian     | Mensaje de bienvenida.                               |
-| Amarillo | Encabezados y separadores de rutas gastronómicas.    |
-| Azul     | Encabezados y separadores de paseos lacustres.       |
-| Magenta  | Encabezados y separadores de excursiones culturales. |
-| Verde    | Precios de todos los servicios.                      |
-
-La utilidad también define `ROJO` y `NEGRITA`, aunque el flujo actual no los utiliza. La visualización de colores depende del soporte ANSI del terminal o de la consola del entorno de ejecución.
-
-`ServicioTuristico.toString()` crea un `NumberFormat` mediante `NumberFormat.getCurrencyInstance(Locale.of("es", "CL"))`, que presenta el precio en pesos chilenos con símbolo monetario y separadores locales. Los bloques de texto usan `String.formatted()`: `%-20s` alinea las etiquetas a la izquierda en un ancho mínimo de 20 caracteres, `%.2f` muestra dos decimales para la duración y `%d` presenta el número de paradas. El separador decimal de la duración depende del locale predeterminado de la JVM, ya que `formatted()` no recibe el locale chileno del formato monetario.
-
-Ejemplo representativo del inicio de la salida, sin secuencias ANSI y con coma decimal en la duración; a continuación se imprimen los otros cinco servicios:
-
-```text
-¡Bienvenido a Llanquihue Tour!
-══════ RUTA GASTRONÓMICA ══════
-Nombre               : Sabores de Puerto Varas
-Duración             : 2,50 horas
-Precio               : $25.000
-Paradas              : 3
-════════════════════════════════
+```mermaid
+classDiagram
+    Main ..> LectorEmpleados : carga empleados
+    Main ..> GestorServicios : genera catálogo
+    Main ..> MenuPrincipal : inicia
+    Main ..> LectorConsola : crea lector compartido
+    Main ..> ServicioEmpleados : crea
+    Main ..> ServicioCatalogoTuristico : crea
+    MenuPrincipal --> MenuEmpleados
+    MenuPrincipal --> MenuServicios
+    MenuPrincipal --> LectorConsola
+    MenuEmpleados --> LectorConsola
+    MenuServicios --> LectorConsola
+    MenuEmpleados --> ServicioEmpleados
+    MenuServicios --> ServicioCatalogoTuristico
+    MenuEmpleados ..> Consola
+    MenuServicios ..> Consola
+    LectorConsola ..> Validador
+    Consola ..> ColorConsola
 ```
 
-### Evidencia de ejecución
+## 6. Requisitos y pasos de ejecución
 
-![Ejecución del catálogo con dos rutas gastronómicas, dos paseos lacustres y dos excursiones culturales, sus nombres, duraciones, precios en pesos chilenos y atributos específicos, con colores ANSI por categoría.](docs/images/catalogo-servicios.png)
+Se requiere **JDK 21**. El proyecto utiliza únicamente la biblioteca estándar, sin Maven, Gradle ni dependencias externas.
 
-La captura muestra la ejecución del catálogo con sus seis instancias de servicios turísticos. La presentación específica de cada subclase refleja el polimorfismo mediante la sobrescritura de `toString()`, con colores ANSI para distinguir las categorías y destacar los precios. El ejemplo textual anterior se conserva como referencia accesible.
+1. Clona el [repositorio GitHub](https://github.com/luisjulios/LlanquihueTour.git) y abre la carpeta en IntelliJ IDEA.
+2. En **Project Structure**, selecciona JDK 21, nivel de lenguaje 21 y `src` como **Sources Root**. Utiliza el SDK del proyecto en el módulo y bytecode objetivo 21.
+3. Compila con **Build → Build Project**.
+4. Ejecuta `cl.duoc.llanquihuetour.ui.Main` desde `src/cl/duoc/llanquihuetour/ui/Main.java`.
+5. Configura la raíz del proyecto como directorio de trabajo: `resources/empleados.csv` se lee del sistema de archivos, no del classpath.
+6. Selecciona las opciones en consola; la aplicación permanece abierta hasta elegir `0` en el menú principal.
 
-## Lectura de empleados y estructura del CSV
+## 7. Navegación por los menús
 
-El recurso conservado es `resources/empleados.csv`. Para utilizar este módulo, se puede invocar `new LectorEmpleados().leerEmpleados("resources/empleados.csv")` desde código que gestione `IOException`, con la raíz del proyecto como directorio de trabajo. Se lee desde el sistema de archivos, no desde el classpath. Esta carga no forma parte del flujo actual de `Main`. `LectorEmpleados.leerLineas()` usa `Files.readAllLines()` con UTF-8. `leerEmpleados()` omite la primera línea, considerada el encabezado, y procesa las siguientes en orden.
+- **Principal:** `1` empleados, `2` servicios turísticos, `0` salir.
+- **Empleados:** `1` resumen, `2` listado, `3` nombre, `4` estado, `5` ciudad, `0` volver.
+- **Estado:** `1` activos, `2` inactivos, `0` cancelar y volver a empleados.
+- **Servicios turísticos:** `1` listado, `2` nombre, `3` categoría, `0` volver.
+- **Categoría:** `1` rutas gastronómicas, `2` paseos lacustres, `3` excursiones culturales, `0` cancelar y volver a servicios.
 
-Cada registro se divide mediante `split(";", -1)`, que conserva las columnas vacías, y debe tener exactamente nueve campos:
+Utiliza `0` para salir normalmente: el fin de la entrada (EOF) todavía provoca una excepción no controlada.
 
-| Posición | Columna          | Contenido y validación                                                                        |
-| -------- | ---------------- | --------------------------------------------------------------------------------------------- |
-| 1        | `nombreCompleto` | Texto obligatorio.                                                                            |
-| 2        | `email`          | Texto obligatorio que debe contener `@`.                                                      |
-| 3        | `telefono`       | Texto obligatorio; no se valida un formato telefónico.                                        |
-| 4        | `calle`          | Texto obligatorio de la dirección.                                                            |
-| 5        | `numero`         | Texto obligatorio; se almacena como `String`.                                                 |
-| 6        | `ciudad`         | Texto obligatorio utilizado en la búsqueda por ciudad.                                        |
-| 7        | `region`         | Texto obligatorio de la dirección.                                                            |
-| 8        | `fechaIngreso`   | Fecha ISO, por ejemplo `2020-04-01`, convertida con `LocalDate.parse()`; no puede ser futura. |
-| 9        | `activo`         | `true` o `false`; admite mayúsculas y espacios al principio o al final.                       |
+## 8. Consideraciones académicas
 
-El lector separa por punto y coma; no implementa escape de separadores ni campos entrecomillados. El archivo actual contiene 12 empleados válidos: 8 activos y 4 inactivos.
+La actividad solicita una jerarquía con atributos específicos, uso de `extends` y `super(...)`, sobrescritura de `toString()`, organización por paquetes y al menos dos instancias por categoría mostradas en consola. La lista `List<ServicioTuristico>` permite visualizar las especializaciones mediante polimorfismo. Los datos son ficticios.
 
-## Operaciones de ServicioEmpleados
+Como parte de la evolución del proyecto, incorporé menús interactivos por consola considerando el feedback recibido del profesor en la evaluación anterior. Esta mejora permite realizar búsquedas y consultas con datos ingresados por el usuario, incorpora validaciones de entrada y mantiene la arquitectura previamente desarrollada. Adicionalmente, extendí esta funcionalidad al catálogo de servicios turísticos.
 
-| Método                                | Comportamiento                                                 |
-| ------------------------------------- | -------------------------------------------------------------- |
-| `contarEmpleadosActivos(empleados)`   | Cuenta los elementos obtenidos al filtrar por estado activo.   |
-| `buscarPorNombre(empleados, nombre)`  | Busca coincidencias parciales en el nombre.                    |
-| `filtrarPorEstado(empleados, activo)` | Devuelve los empleados cuyo estado coincide con el solicitado. |
-| `buscarPorCiudad(empleados, ciudad)`  | Busca coincidencias parciales en la ciudad de la dirección.    |
+Los menús y su extensión al catálogo son mejoras adicionales a la jerarquía solicitada en la Semana 6.
 
-Las búsquedas por nombre y ciudad eliminan espacios de los extremos del criterio e ignoran mayúsculas mediante `Locale.ROOT`. Conservan el orden original y devuelven una lista vacía si no encuentran coincidencias.
+## 9. Autor
 
-## Evolución del proyecto
+- **Nombre:** Luis Antonio Julio Saurith.
+- **Sección:** PRY2202-004A.
+- **Carrera:** Analista Programador Computacional.
+- **Sede:** Online.
 
-| Entrega  | Avances                                                                                                                                                     |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Semana 5 | Organización modular, carga de archivos CSV, colecciones, validaciones y consultas de empleados.                                                            |
-| Semana 6 | Jerarquía de servicios turísticos, clase abstracta, herencia simple, sobrescritura, polimorfismo y presentación en consola con colores y formato monetario. |
-
-La demostración anterior de empleados contemplaba siete casos: resumen general, listado completo, búsqueda de `Usagi`, activos, inactivos, búsqueda de `Puerto Montt` y búsqueda de `NombreInexistente`. El CSV contiene una coincidencia para `Usagi` y ninguna para esos dos últimos criterios. Estas consultas siguen siendo posibles mediante `ServicioEmpleados`, pero ya no se ejecutan automáticamente desde `Main`.
-
-## Compilar y ejecutar en IntelliJ IDEA
-
-1. Instala un JDK 21 y abre la carpeta `LlanquihueTour` en IntelliJ IDEA. Para obtener el repositorio, puedes utilizar `git clone https://github.com/luisjulios/LlanquihueTour.git`.
-2. En **File → Project Structure → Project**, selecciona JDK 21 como SDK y nivel de lenguaje 21. En **Modules**, utiliza el SDK del proyecto.
-3. Marca `src` como **Sources Root** si IntelliJ no reconoce las clases. Si no existe un módulo Java, créalo a partir de las fuentes existentes y selecciona `src` como carpeta de fuentes.
-4. En **Settings → Build, Execution, Deployment → Compiler → Java Compiler**, verifica que el bytecode objetivo sea 21.
-5. Ejecuta **Build → Build Project** y comprueba que finalice sin errores.
-6. Abre `src/cl/duoc/llanquihuetour/ui/Main.java` y ejecuta `main` desde el icono junto al método. La clase principal es **`cl.duoc.llanquihuetour.ui.Main`**.
-7. En **Run → Edit Configurations**, verifica la clase principal, JDK 21 y la raíz `LlanquihueTour` como directorio de trabajo.
-8. Revisa la consola: aparece la bienvenida en cian y se generan y muestran los seis servicios, con dos instancias de cada subclase en el orden del catálogo. La aplicación termina después del listado.
-
-La ejecución actual no requiere leer el CSV ni solicita datos por teclado. No hay un menú interactivo implementado.
-
-## Logging del módulo de empleados
-
-`LectorEmpleados` utiliza JUL sin dependencias ni configuración adicional. El formato estándar incluye fecha, origen, nivel y mensaje; cuando se adjunta una excepción también muestra su traza.
-
-- **INFO:** informa cuántos empleados fueron aceptados al completar la carga.
-- **WARNING:** informa que se omitió una línea inválida. Para validaciones se adjunta la excepción, cuyos mensajes describen reglas o campos sin incluir valores personales. Para fechas se indica `DateTimeParseException` y el formato esperado, sin adjuntar el texto recibido que esa excepción contiene.
-
-Los logs del lector no incluyen nombres, correos, teléfonos, direcciones ni registros CSV completos. `Main` conserva una declaración de logger, pero no la utiliza en su flujo actual. La salida turística se realiza mediante `Consola` y `System.out.println()`.
-
-## Cumplimiento de la rúbrica de la Semana 6
-
-| Requisito académico                                      | Implementación o evidencia disponible                                                                                                                       |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Jerarquía con herencia y atributos específicos.       | `ServicioTuristico` abstracta y tres subclases con `numeroDeParadas`, `tipoEmbarcacion` y `lugarHistorico`.                                                 |
-| 2. Uso de `super(...)` y sobrescritura de `toString()`.  | Los tres constructores invocan al constructor común; los tres `toString()` usan `@Override` y reutilizan `super.toString()`.                                |
-| 3. Organización en paquetes según responsabilidades.     | Modelos en `model`, generación de datos en `data`, presentación en `ui` y utilidades en `utils`; se conservan `service` y `exceptions` del módulo anterior. |
-| 4. Al menos dos instancias por subclase y visualización. | `crearServicios()` genera seis objetos; `Main` recorre `List<ServicioTuristico>` e imprime cada servicio.                                                   |
-| 5. Documentación y preparación del repositorio.          | README actualizado con estructura, UML, validaciones, catálogo e instrucciones; `.gitignore` excluye configuración local y compilados.                      |
-
-Esta relación describe la evidencia disponible en el proyecto; no constituye una evaluación docente ni acredita publicación o envío a AVA.
-
----
-
-**Repositorio GitHub:** https://github.com/luisjulios/LlanquihueTour.git
-
-**Actividad:** Formativa individual — Semana 6: «Creando jerarquías de clases con herencia simple»
-
-**Asignatura:** Desarrollo Orientado a Objetos I — Duoc UC
-
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Formativa Semana 6
+**Asignatura:** Desarrollo Orientado a Objetos I — Actividad formativa individual, Semana 6.
