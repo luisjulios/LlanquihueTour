@@ -1,6 +1,8 @@
 package cl.duoc.llanquihuetour.ui;
 
+import cl.duoc.llanquihuetour.model.AtributoServicio;
 import cl.duoc.llanquihuetour.model.InformacionServicio;
+import cl.duoc.llanquihuetour.model.TipoServicio;
 import cl.duoc.llanquihuetour.utils.ColorConsola;
 
 import java.text.NumberFormat;
@@ -27,32 +29,48 @@ public final class PresentadorServicioTuristico {
         Objects.requireNonNull(informacion, "La información del servicio es requerida");
 
         String color = obtenerColor(informacion.tipo());
+        String titulo = informacion.tipo().getEtiqueta().toUpperCase(Locale.ROOT);
+
         NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(LOCALE_CHILE);
 
-        String ficha = String.format(LOCALE_CHILE, """
-                %-20s : %s
-                %-20s : %.2f horas
-                %-20s : %s
-                %-20s : %s
-                """,
-                "Nombre", informacion.nombre(),
-                "Duración", informacion.duracionHoras(),
-                "Precio", ColorConsola.colorear(formatoMoneda.format(informacion.precio()), ColorConsola.VERDE),
-                informacion.atributoEspecifico(), informacion.valorEspecifico()
-        );
+        String duracion = String.format(LOCALE_CHILE, "%.2f horas", informacion.duracionHoras());
+        String precio = ColorConsola.colorear(formatoMoneda.format(informacion.precio()), ColorConsola.VERDE);
 
-        Consola.imprimir("══════ %s ══════".formatted(informacion.tipo().toUpperCase(Locale.ROOT)), color);
-        Consola.imprimir(ficha.stripTrailing());
+        Consola.imprimir("══════ %s ══════".formatted(titulo), color);
+
+        imprimirAtributo("Nombre", informacion.nombre());
+        imprimirAtributo("Duración", duracion);
+        imprimirAtributo("Precio", precio);
+
+        for (AtributoServicio atributo : informacion.atributosEspecificos()) {
+            imprimirAtributo(atributo.nombre(), atributo.valor());
+        }
+
         Consola.imprimir("═".repeat(32), color);
         Consola.imprimirSaltoLinea();
     }
 
-    private static String obtenerColor(String tipo) {
+    /**
+     * Imprime un atributo con su etiqueta y valor alineados.
+     *
+     * @param nombre etiqueta descriptiva del atributo
+     * @param valor representación textual del valor
+     */
+    private static void imprimirAtributo(String nombre, String valor) {
+        Consola.imprimir("%-20s : %s".formatted(nombre, valor));
+    }
+
+    /**
+     * Determina el color asociado a cada tipo de servicio turístico.
+     *
+     * @param tipo categoría del servicio
+     * @return código de color ANSI correspondiente
+     */
+    static String obtenerColor(TipoServicio tipo) {
         return switch (tipo) {
-            case "Ruta gastronómica" -> ColorConsola.AMARILLO;
-            case "Paseo lacustre" -> ColorConsola.AZUL;
-            case "Excursión cultural" -> ColorConsola.MAGENTA;
-            default -> ColorConsola.CIAN;
+            case RUTA_GASTRONOMICA -> ColorConsola.AMARILLO;
+            case PASEO_LACUSTRE -> ColorConsola.AZUL;
+            case EXCURSION_CULTURAL -> ColorConsola.MAGENTA;
         };
     }
 }

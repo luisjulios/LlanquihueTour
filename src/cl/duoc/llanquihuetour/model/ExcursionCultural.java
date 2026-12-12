@@ -2,6 +2,8 @@ package cl.duoc.llanquihuetour.model;
 
 import cl.duoc.llanquihuetour.utils.Validador;
 
+import java.util.List;
+
 /**
  * Servicio turístico que identifica el lugar histórico visitado.
  */
@@ -37,13 +39,19 @@ public class ExcursionCultural extends ServicioTuristico {
     }
 
     @Override
-    public String getTipo() {
-        return "Excursión cultural";
+    public TipoServicio getTipo() {
+        return TipoServicio.EXCURSION_CULTURAL;
     }
 
     @Override
     public InformacionServicio mostrarInformacion() {
-        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), "Lugar histórico", lugarHistorico);
+        return new InformacionServicio(
+                getTipo(),
+                getNombre(),
+                getDuracionHoras(),
+                getPrecio(),
+                List.of(new AtributoServicio("Lugar histórico", lugarHistorico))
+        );
     }
 
     /**
