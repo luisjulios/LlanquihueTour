@@ -2,6 +2,8 @@ package cl.duoc.llanquihuetour.model;
 
 import cl.duoc.llanquihuetour.utils.Validador;
 
+import java.util.List;
+
 /**
  * Servicio turístico que identifica el tipo de embarcación utilizado.
  */
@@ -37,13 +39,19 @@ public class PaseoLacustre extends ServicioTuristico {
     }
 
     @Override
-    public String getTipo() {
-        return "Paseo lacustre";
+    public TipoServicio getTipo() {
+        return TipoServicio.PASEO_LACUSTRE;
     }
 
     @Override
     public InformacionServicio mostrarInformacion() {
-        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), "Tipo de embarcación", tipoEmbarcacion);
+        return new InformacionServicio(
+                getTipo(),
+                getNombre(),
+                getDuracionHoras(),
+                getPrecio(),
+                List.of(new AtributoServicio("Tipo de embarcación", tipoEmbarcacion))
+        );
     }
 
     /**

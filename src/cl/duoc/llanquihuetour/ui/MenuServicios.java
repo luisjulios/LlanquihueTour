@@ -1,11 +1,8 @@
 package cl.duoc.llanquihuetour.ui;
 
 import cl.duoc.llanquihuetour.model.ServicioTuristico;
+import cl.duoc.llanquihuetour.model.TipoServicio;
 import cl.duoc.llanquihuetour.service.ServicioCatalogoTuristico;
-import cl.duoc.llanquihuetour.utils.ColorConsola;
-import cl.duoc.llanquihuetour.model.RutaGastronomica;
-import cl.duoc.llanquihuetour.model.PaseoLacustre;
-import cl.duoc.llanquihuetour.model.ExcursionCultural;
 
 import java.util.List;
 import java.util.Objects;
@@ -100,26 +97,28 @@ public final class MenuServicios {
     private void filtrarPorCategoria() {
         Consola.imprimirTitulo("FILTRAR POR CATEGORÍA");
 
-        Consola.imprimir("1. Rutas gastronómicas", ColorConsola.AMARILLO);
-        Consola.imprimir("2. Paseos lacustres", ColorConsola.AZUL);
-        Consola.imprimir("3. Excursiones culturales", ColorConsola.MAGENTA);
+        TipoServicio[] categorias = TipoServicio.values();
+
+        for (int i = 0; i < categorias.length; i++) {
+            TipoServicio categoria = categorias[i];
+
+            String opcion = "%d. %s".formatted(i + 1, categoria.getEtiqueta());
+            String color = PresentadorServicioTuristico.obtenerColor(categoria);
+
+            Consola.imprimir(opcion, color);
+        }
 
         Consola.imprimirSaltoLinea();
         Consola.imprimir("0. Volver");
         Consola.imprimirSeparador();
 
-        int opcion = lector.leerOpcion("Seleccione una opción: ", 0, 3);
+        int opcion = lector.leerOpcion("Seleccione una opción: ", 0, categorias.length);
 
         if (opcion == 0) {
             return;
         }
 
-        Class<? extends ServicioTuristico> categoria = switch (opcion) {
-            case 1 -> RutaGastronomica.class;
-            case 2 -> PaseoLacustre.class;
-            case 3 -> ExcursionCultural.class;
-            default -> throw new IllegalStateException("Categoría no válida.");
-        };
+        TipoServicio categoria = categorias[opcion - 1];
 
         List<ServicioTuristico> resultados = servicioCatalogoTuristico.filtrarPorCategoria(servicios, categoria);
 

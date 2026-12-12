@@ -70,9 +70,9 @@ public abstract class ServicioTuristico {
     /**
      * Retorna el tipo de servicio turístico.
      *
-     * @return nombre de la categoría del servicio
+     * @return categoría del servicio definida en TipoServicio
      */
-    public abstract String getTipo();
+    public abstract TipoServicio getTipo();
 
     /**
      * Retorna los datos comunes y específicos del servicio.

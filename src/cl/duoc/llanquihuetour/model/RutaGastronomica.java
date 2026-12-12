@@ -2,6 +2,8 @@ package cl.duoc.llanquihuetour.model;
 
 import cl.duoc.llanquihuetour.utils.Validador;
 
+import java.util.List;
+
 /**
  * Servicio turístico que incorpora un número positivo de paradas gastronómicas.
  */
@@ -37,13 +39,19 @@ public class RutaGastronomica extends ServicioTuristico {
     }
 
     @Override
-    public String getTipo() {
-        return "Ruta gastronómica";
+    public TipoServicio getTipo() {
+        return TipoServicio.RUTA_GASTRONOMICA;
     }
 
     @Override
     public InformacionServicio mostrarInformacion() {
-        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), "Paradas", String.valueOf(numeroDeParadas));
+        return new InformacionServicio(
+                getTipo(),
+                getNombre(),
+                getDuracionHoras(),
+                getPrecio(),
+                List.of(new AtributoServicio("Paradas", String.valueOf(numeroDeParadas)))
+        );
     }
 
     /**

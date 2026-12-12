@@ -1,11 +1,13 @@
 package cl.duoc.llanquihuetour.service;
 
 import cl.duoc.llanquihuetour.model.ServicioTuristico;
+import cl.duoc.llanquihuetour.model.TipoServicio;
 import cl.duoc.llanquihuetour.utils.Validador;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 /**
  * Consulta el catálogo en memoria sin modificar la lista de origen.
@@ -38,21 +40,23 @@ public class ServicioCatalogoTuristico {
     }
 
     /**
-     * Filtra mediante un token {@code Class<? extends ServicioTuristico>}.
-     * {@link Class#isInstance(Object)} incluye instancias de la categoría y de sus subclases;
-     * los elementos nulos no coinciden. {@code ServicioTuristico.class} selecciona todos
-     * los servicios no nulos. El resultado sigue siendo {@code List<ServicioTuristico>}.
+     * Filtra los servicios mediante su categoría, utilizando el comportamiento
+     * polimórfico definido por {@link ServicioTuristico#getTipo()}.
+     * Los elementos nulos no se incluyen en el resultado.
      *
      * @param servicios lista no nula que se recorrerá sin modificarla
-     * @param categoria clase no nula de la jerarquía turística
+     * @param categoria tipo de servicio turístico no nulo
      * @return nueva lista de coincidencias, con el orden y las referencias originales
-     * @throws NullPointerException si la lista es nula, o si la categoría es nula y la lista no está vacía
+     * @throws NullPointerException si la lista o la categoría es nula
      */
-    public List<ServicioTuristico> filtrarPorCategoria(List<ServicioTuristico> servicios, Class<? extends ServicioTuristico> categoria) {
+    public List<ServicioTuristico> filtrarPorCategoria(List<ServicioTuristico> servicios, TipoServicio categoria) {
+        Objects.requireNonNull(servicios, "La lista de servicios es requerida");
+        Objects.requireNonNull(categoria, "La categoría es requerida");
+
         List<ServicioTuristico> resultados = new ArrayList<>();
 
         for (ServicioTuristico servicio : servicios) {
-            if (categoria.isInstance(servicio)) {
+            if (servicio.getTipo() == categoria) {
                 resultados.add(servicio);
             }
         }
