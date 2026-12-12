@@ -79,7 +79,7 @@ public abstract class ServicioTuristico {
      *
      * @return información estructurada del servicio turístico
      */
-    public abstract InformacionServicio mostrarInformacion();
+    public abstract InformacionServicio obtenerInformacion();
 
     /**
      * Retorna una representación textual de los atributos comunes.

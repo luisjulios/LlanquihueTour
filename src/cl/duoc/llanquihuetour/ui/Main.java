@@ -128,7 +128,7 @@ public class Main {
         Consola.imprimirTitulo("CATÁLOGO DE SERVICIOS TURÍSTICOS");
 
         for (ServicioTuristico servicio : servicios) {
-            PresentadorServicioTuristico.mostrar(servicio.mostrarInformacion());
+            PresentadorServicioTuristico.mostrar(servicio.obtenerInformacion());
         }
     }
 

@@ -9,7 +9,7 @@ Los datos se mantienen en memoria: los empleados se cargan desde un CSV y el cat
 
 ## 2. Objetivo académico
 
-La actividad formativa individual de la Semana 7 aplica polimorfismo mediante referencias de la superclase `ServicioTuristico`. Sus especializaciones sobrescriben `getTipo()` y `mostrarInformacion()` mediante `@Override`. Una colección genérica `List<ServicioTuristico>` reúne los servicios y se recorre mediante `for-each`, invocando polimórficamente `mostrarInformacion()`.
+La actividad formativa individual de la Semana 7 aplica polimorfismo mediante referencias de la superclase `ServicioTuristico`. Sus especializaciones sobrescriben `getTipo()` y `obtenerInformacion()` mediante `@Override`. Una colección genérica `List<ServicioTuristico>` reúne los servicios y se recorre mediante `for-each`, invocando polimórficamente `obtenerInformacion()`.
 
 Cada servicio devuelve un record `InformacionServicio` con sus datos; `PresentadorServicioTuristico` se encarga de mostrarlos en consola. Esta separación mantiene el modelo independiente de la presentación y permite incorporar nuevas especializaciones sin cambiar el recorrido.
 
@@ -94,7 +94,7 @@ Los 23 archivos Java se distribuyen por responsabilidad: `model` contiene las en
 
 ### Jerarquía de clases y modelos
 
-`ServicioTuristico` declara los métodos abstractos `getTipo()` y `mostrarInformacion()`. Sus tres especializaciones devuelven datos comunes y específicos mediante `InformacionServicio`; `toString()` conserva una representación textual sin colores ni bordes. El record es inmutable, rechaza componentes de texto nulos y recibe los valores numéricos del modelo previamente validado.
+`ServicioTuristico` declara los métodos abstractos `getTipo()` y `obtenerInformacion()`. Sus tres especializaciones devuelven datos comunes y específicos mediante `InformacionServicio`; `toString()` conserva una representación textual sin colores ni bordes. El record es inmutable, rechaza componentes de texto nulos y recibe los valores numéricos del modelo previamente validado.
 
 ```mermaid
 classDiagram
@@ -104,25 +104,25 @@ classDiagram
         -double duracionHoras
         -int precio
         +getTipo() String*
-        +mostrarInformacion() InformacionServicio*
+        +obtenerInformacion() InformacionServicio*
         +toString() String
     }
     class RutaGastronomica {
         -int numeroDeParadas
         +getTipo() String
-        +mostrarInformacion() InformacionServicio
+        +obtenerInformacion() InformacionServicio
         +toString() String
     }
     class PaseoLacustre {
         -String tipoEmbarcacion
         +getTipo() String
-        +mostrarInformacion() InformacionServicio
+        +obtenerInformacion() InformacionServicio
         +toString() String
     }
     class ExcursionCultural {
         -String lugarHistorico
         +getTipo() String
-        +mostrarInformacion() InformacionServicio
+        +obtenerInformacion() InformacionServicio
         +toString() String
     }
     class InformacionServicio {
@@ -269,9 +269,9 @@ Utiliza `0` para salir desde el menú principal. Cuando termina el flujo de entr
 
 ## 8. Consideraciones académicas
 
-La implementación de la Semana 7 sobrescribe `mostrarInformacion()` en `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`. `GestorServicios` crea seis instancias, dos de cada especialización, dentro de una colección genérica `List<ServicioTuristico>`. En el modo `--catalogo`, `Main` recorre la colección mediante `for-each` e invoca el método usando referencias de la superclase. Se mantiene la organización por paquetes.
+La implementación de la Semana 7 sobrescribe `obtenerInformacion()` en `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`. `GestorServicios` crea seis instancias, dos de cada especialización, dentro de una colección genérica `List<ServicioTuristico>`. En el modo `--catalogo`, `Main` recorre la colección mediante `for-each` e invoca el método usando referencias de la superclase. Se mantiene la organización por paquetes.
 
-Una nueva especialización puede incorporarse a la colección implementando `getTipo()` y `mostrarInformacion()`, sin modificar el recorrido ni el presentador: una categoría desconocida utiliza el color predeterminado. El menú de filtrado conserva sus tres categorías explícitas.
+Una nueva especialización puede incorporarse a la colección implementando `getTipo()` y `obtenerInformacion()`, sin modificar el recorrido ni el presentador: una categoría desconocida utiliza el color predeterminado. El menú de filtrado conserva sus tres categorías explícitas.
 
 Como parte de la evolución del proyecto, y considerando el feedback recibido del profesor en la actividad anterior, separé la información de los servicios turísticos de su presentación en consola. Para ello, incorporé un record que contiene los datos de cada servicio y un presentador encargado de aplicar los colores, bordes y formatos. Esto me permitió mantener las clases del modelo independientes de la presentación y aprovechar el polimorfismo para mostrar los diferentes tipos de servicios.
 

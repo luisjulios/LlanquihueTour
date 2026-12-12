@@ -44,7 +44,7 @@ public class RutaGastronomica extends ServicioTuristico {
     }
 
     @Override
-    public InformacionServicio mostrarInformacion() {
+    public InformacionServicio obtenerInformacion() {
         return new InformacionServicio(
                 getTipo(),
                 getNombre(),

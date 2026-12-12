@@ -74,7 +74,7 @@ public final class MenuServicios {
         }
 
         for (ServicioTuristico servicio : resultados) {
-            PresentadorServicioTuristico.mostrar(servicio.mostrarInformacion());
+            PresentadorServicioTuristico.mostrar(servicio.obtenerInformacion());
         }
 
         Consola.imprimirSaltoLinea();
