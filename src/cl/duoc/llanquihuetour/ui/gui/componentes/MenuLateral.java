@@ -31,10 +31,10 @@ public final class MenuLateral extends JPanel {
 
     @Serial
     private static final long serialVersionUID = 1L;
-    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final Consumer<Vista> alNavegar;
-    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final Map<Vista, JButton> botones = new EnumMap<>(Vista.class);
     private JButton botonSeleccionado;

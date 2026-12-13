@@ -42,12 +42,12 @@ public class ServicioCatalogoTuristico {
     /**
      * Filtra los servicios mediante su categoría, utilizando el comportamiento
      * polimórfico definido por {@link ServicioTuristico#getTipo()}.
-     * Los elementos nulos no se incluyen en el resultado.
+     * La lista y sus elementos deben ser no nulos.
      *
-     * @param servicios lista no nula que se recorrerá sin modificarla
+     * @param servicios lista no nula de servicios no nulos que se recorrerá sin modificarla
      * @param categoria tipo de servicio turístico no nulo
      * @return nueva lista de coincidencias, con el orden y las referencias originales
-     * @throws NullPointerException si la lista o la categoría es nula
+     * @throws NullPointerException si la lista, la categoría o algún elemento de la lista es nulo
      */
     public List<ServicioTuristico> filtrarPorCategoria(List<ServicioTuristico> servicios, TipoServicio categoria) {
         Objects.requireNonNull(servicios, "La lista de servicios es requerida");

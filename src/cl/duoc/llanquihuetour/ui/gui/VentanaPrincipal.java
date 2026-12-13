@@ -20,7 +20,7 @@ public final class VentanaPrincipal extends JFrame {
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel panelContenido = new JPanel(cardLayout);
-    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades = new GestorEntidades();
     private final PanelInicio panelInicio = new PanelInicio(gestorEntidades, this::mostrarVista);

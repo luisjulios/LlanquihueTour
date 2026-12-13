@@ -69,6 +69,11 @@ public class GuiaTuristico extends Empleado implements Registrable {
      *                                  está vacía, contiene idiomas inválidos o supera la longitud máxima
      */
     public final void setIdiomas(List<String> idiomas) {
+        this.idiomas = validarIdiomas(idiomas);
+    }
+
+    /** Valida los idiomas y devuelve una copia no modificable. */
+    public static List<String> validarIdiomas(List<String> idiomas) {
         if (idiomas == null || idiomas.isEmpty()) {
             throw new IllegalArgumentException("Debe ingresar al menos un idioma para el guía turístico");
         }
@@ -76,7 +81,7 @@ public class GuiaTuristico extends Empleado implements Registrable {
         idiomas.forEach(idioma -> Validador.validarTexto(idioma, "Idioma"));
 
         Validador.validarTexto(String.join(",", idiomas), "Idiomas", Validador.LONGITUD_MAXIMA_TEXTO);
-        this.idiomas = List.copyOf(idiomas);
+        return List.copyOf(idiomas);
     }
 
     public int getAniosExperiencia() {

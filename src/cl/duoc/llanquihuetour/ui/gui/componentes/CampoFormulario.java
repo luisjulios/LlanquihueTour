@@ -5,11 +5,14 @@ import cl.duoc.llanquihuetour.ui.gui.tema.TemaVisual;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 import javax.swing.JTextField;
 import javax.swing.text.AbstractDocument;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Insets;
+import java.awt.Rectangle;
 import java.io.Serial;
 import java.util.Objects;
 
@@ -76,6 +79,15 @@ public final class CampoFormulario extends JPanel {
     public CampoFormulario(String texto, JTextField campo, int longitudMaxima, String patron) {
         this(texto, campo);
         ((AbstractDocument) campo.getDocument()).setDocumentFilter(new FiltroTexto(longitudMaxima, patron));
+    }
+
+    /** Muestra el error y devuelve el foco al campo, desplazándolo a la vista. */
+    public static void mostrarError(JComponent campo, String mensaje) {
+        JOptionPane.showMessageDialog(campo, mensaje, "Datos incorrectos", JOptionPane.WARNING_MESSAGE);
+        SwingUtilities.invokeLater(() -> {
+            campo.scrollRectToVisible(new Rectangle(campo.getSize()));
+            campo.requestFocusInWindow();
+        });
     }
 
     private void configurarCampo(JComponent campo) {

@@ -57,6 +57,11 @@ public class Vehiculo implements Registrable {
      * @throws IllegalArgumentException si el formato de la patente es inválido
      */
     public final void setPatente(String patente) {
+        this.patente = validarPatente(patente);
+    }
+
+    /** Valida la patente y la normaliza a mayúsculas. */
+    public static String validarPatente(String patente) {
         String patenteNormalizada = Validador.validarTexto(patente, "patente")
                 .strip()
                 .toUpperCase(Locale.ROOT);
@@ -67,7 +72,7 @@ public class Vehiculo implements Registrable {
             );
         }
 
-        this.patente = patenteNormalizada;
+        return patenteNormalizada;
     }
 
     public String getMarca() {

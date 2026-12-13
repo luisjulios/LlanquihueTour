@@ -56,12 +56,17 @@ public class Persona {
      * @throws IllegalArgumentException si el texto es nulo, está en blanco, excede 50 caracteres o no contiene {@code @}
      */
     public final void setEmail(String email) {
+        this.email = validarEmail(email);
+    }
+
+    /** Valida el correo con las mismas reglas utilizadas al asignarlo. */
+    public static String validarEmail(String email) {
         String emailValidado = Validador.validarTexto(email, "email", Validador.LONGITUD_MAXIMA_TEXTO);
 
         if (!emailValidado.contains("@")) {
             throw new IllegalArgumentException("El email no tiene un formato válido");
         }
-        this.email = emailValidado;
+        return emailValidado;
     }
 
     public String getTelefono() {

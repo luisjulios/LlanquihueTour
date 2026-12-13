@@ -39,10 +39,10 @@ public final class PanelInicio extends JPanel {
 
     @Serial
     private static final long serialVersionUID = 1L;
-    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades;
-    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final Consumer<Vista> alNavegar;
 

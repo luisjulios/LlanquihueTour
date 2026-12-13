@@ -155,6 +155,7 @@ public class Main {
                 
                   Sin argumentos  Inicia el modo interactivo.
                   --catalogo      Muestra el catálogo de servicios turísticos.
+                  --gui           Inicia la interfaz gráfica.
                   --help          Muestra esta información.
                 """.stripTrailing());
 

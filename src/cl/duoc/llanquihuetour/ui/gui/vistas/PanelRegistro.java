@@ -35,12 +35,12 @@ public final class PanelRegistro extends JPanel {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades;
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel panelFormularios = new JPanel(cardLayout);
-    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final Map<TipoEntidad, JButton> botones = new EnumMap<>(TipoEntidad.class);
 
@@ -109,7 +109,7 @@ public final class PanelRegistro extends JPanel {
 
         add(contenido, BorderLayout.CENTER);
 
-        mostrarFormulario(TipoEntidad.VEHICULO);
+        mostrarFormulario(TipoEntidad.GUIA_TURISTICO);
     }
 
     private JButton crearBotonSelector(String texto, TipoEntidad tipo, IconoVectorial.Tipo tipoIcono) {

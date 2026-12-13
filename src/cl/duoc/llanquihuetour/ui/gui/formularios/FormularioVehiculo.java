@@ -44,7 +44,7 @@ public final class FormularioVehiculo extends PanelRedondeado {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades;
 
@@ -196,42 +196,27 @@ public final class FormularioVehiculo extends PanelRedondeado {
     }
 
     private void registrarVehiculo() {
+        JTextField campoActual = campoPatente;
         try {
+            String patente = Vehiculo.validarPatente(campoPatente.getText().strip());
+            campoActual = campoMarca;
+            String marca = Validador.validarTexto(campoMarca.getText().strip(), "marca", Validador.LONGITUD_MAXIMA_TEXTO);
+            campoActual = campoModelo;
+            String modelo = Validador.validarTexto(campoModelo.getText().strip(), "modelo", Validador.LONGITUD_MAXIMA_TEXTO);
+            campoActual = editorCapacidad;
             // El formato del spinner puede aceptar parcialmente decimales o texto adicional.
             int capacidad = Integer.parseInt(editorCapacidad.getText().strip());
+            Vehiculo vehiculo = new Vehiculo(patente, marca, modelo, capacidad, campoDisponible.isSelected());
             campoCapacidad.commitEdit();
-
-            Vehiculo vehiculo = new Vehiculo(
-                    campoPatente.getText().strip(),
-                    campoMarca.getText().strip(),
-                    campoModelo.getText().strip(),
-                    capacidad,
-                    campoDisponible.isSelected()
-            );
-
             gestorEntidades.agregarEntidad(vehiculo);
-
         } catch (ParseException | NumberFormatException excepcion) {
-            JOptionPane.showMessageDialog(
-                    this,
+            CampoFormulario.mostrarError(campoActual,
                     "La capacidad de pasajeros debe ser un número entero entre "
                             + Vehiculo.CAPACIDAD_MINIMA + " y "
-                            + Vehiculo.CAPACIDAD_MAXIMA + ".",
-                    "Datos incorrectos",
-                    JOptionPane.WARNING_MESSAGE
-            );
-
-            editorCapacidad.requestFocusInWindow();
-            editorCapacidad.selectAll();
+                            + Vehiculo.CAPACIDAD_MAXIMA + ".");
             return;
         } catch (IllegalArgumentException excepcion) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    excepcion.getMessage(),
-                    "Datos incorrectos",
-                    JOptionPane.WARNING_MESSAGE
-            );
-
+            CampoFormulario.mostrarError(campoActual, excepcion.getMessage());
             return;
         }
 
