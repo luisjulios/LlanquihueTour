@@ -20,9 +20,9 @@ public final class MenuServicios {
     /**
      * Recibe las dependencias utilizadas durante toda la sesión del menú.
      *
-     * @param lector lector compartido
+     * @param lector                    lector compartido
      * @param servicioCatalogoTuristico servicio de consultas
-     * @param servicios lista del catálogo compartida, sin copia
+     * @param servicios                 lista del catálogo compartida, sin copia
      * @throws NullPointerException si alguna dependencia es nula
      */
     public MenuServicios(LectorConsola lector, ServicioCatalogoTuristico servicioCatalogoTuristico, List<ServicioTuristico> servicios) {
@@ -48,7 +48,7 @@ public final class MenuServicios {
      * Mantiene el menú activo hasta seleccionar cero y devuelve el control al menú principal.
      *
      * @throws cl.duoc.llanquihuetour.exceptions.FinEntradaException si se agota la entrada normalmente
-     * @throws java.io.UncheckedIOException si falla la lectura de consola
+     * @throws java.io.UncheckedIOException                          si falla la lectura de consola
      */
     public void mostrar() {
         while (true) {
@@ -74,7 +74,7 @@ public final class MenuServicios {
         }
 
         for (ServicioTuristico servicio : resultados) {
-            PresentadorServicioTuristico.mostrar(servicio.mostrarInformacion());
+            PresentadorServicioTuristico.mostrar(servicio.obtenerInformacion());
         }
 
         Consola.imprimirSaltoLinea();

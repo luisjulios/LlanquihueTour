@@ -31,7 +31,7 @@ public final class LectorConsola {
      *
      * @param mensaje solicitud mostrada antes de esperar la entrada
      * @return línea disponible, incluso si está vacía o no termina en salto de línea
-     * @throws FinEntradaException si no quedan líneas y no hubo un error de lectura
+     * @throws FinEntradaException  si no quedan líneas y no hubo un error de lectura
      * @throws UncheckedIOException si el Scanner registra un fallo de lectura
      */
     private String leerLinea(String mensaje) {
@@ -53,10 +53,10 @@ public final class LectorConsola {
      *
      * @param mensaje solicitud mostrada sin salto de línea
      * @return texto original, incluidos los espacios exteriores
-     * @throws FinEntradaException si se agota la entrada normalmente
-     * @throws UncheckedIOException si falla la lectura de consola
+     * @throws FinEntradaException   si se agota la entrada normalmente
+     * @throws UncheckedIOException  si falla la lectura de consola
      * @throws IllegalStateException si el Scanner está cerrado
-     * @throws NullPointerException si se construyó el lector con un Scanner nulo
+     * @throws NullPointerException  si se construyó el lector con un Scanner nulo
      */
     public String leerTexto(String mensaje) {
         while (true) {
@@ -75,10 +75,10 @@ public final class LectorConsola {
      *
      * @param mensaje solicitud mostrada sin salto de línea
      * @return entero leído
-     * @throws FinEntradaException si se agota la entrada normalmente
-     * @throws UncheckedIOException si falla la lectura de consola
+     * @throws FinEntradaException   si se agota la entrada normalmente
+     * @throws UncheckedIOException  si falla la lectura de consola
      * @throws IllegalStateException si el Scanner está cerrado
-     * @throws NullPointerException si se construyó el lector con un Scanner nulo
+     * @throws NullPointerException  si se construyó el lector con un Scanner nulo
      */
     public int leerEntero(String mensaje) {
         while (true) {
@@ -96,14 +96,14 @@ public final class LectorConsola {
      * Solicita un entero dentro de un intervalo inclusivo y reintenta si queda fuera de rango.
      *
      * @param mensaje solicitud mostrada sin salto de línea
-     * @param minimo límite inferior inclusivo
-     * @param maximo límite superior inclusivo
+     * @param minimo  límite inferior inclusivo
+     * @param maximo  límite superior inclusivo
      * @return opción dentro del intervalo indicado
      * @throws IllegalArgumentException si el mínimo supera al máximo
-     * @throws FinEntradaException si se agota la entrada normalmente
-     * @throws UncheckedIOException si falla la lectura de consola
-     * @throws IllegalStateException si el Scanner está cerrado
-     * @throws NullPointerException si se construyó el lector con un Scanner nulo
+     * @throws FinEntradaException      si se agota la entrada normalmente
+     * @throws UncheckedIOException     si falla la lectura de consola
+     * @throws IllegalStateException    si el Scanner está cerrado
+     * @throws NullPointerException     si se construyó el lector con un Scanner nulo
      */
     public int leerOpcion(String mensaje, int minimo, int maximo) {
         if (minimo > maximo) {

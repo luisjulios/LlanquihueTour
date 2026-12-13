@@ -13,9 +13,9 @@ public class RutaGastronomica extends ServicioTuristico {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param nombre nombre obligatorio del servicio
-     * @param duracionHoras duración finita y mayor que cero, en horas
-     * @param precio precio entero mayor que cero, en pesos chilenos
+     * @param nombre          nombre obligatorio del servicio
+     * @param duracionHoras   duración finita y mayor que cero, en horas
+     * @param precio          precio entero mayor que cero, en pesos chilenos
      * @param numeroDeParadas cantidad de paradas, mayor que cero
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
@@ -44,14 +44,8 @@ public class RutaGastronomica extends ServicioTuristico {
     }
 
     @Override
-    public InformacionServicio mostrarInformacion() {
-        return new InformacionServicio(
-                getTipo(),
-                getNombre(),
-                getDuracionHoras(),
-                getPrecio(),
-                List.of(new AtributoServicio("Paradas", String.valueOf(numeroDeParadas)))
-        );
+    public InformacionServicio obtenerInformacion() {
+        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), List.of(new AtributoServicio("Paradas", String.valueOf(numeroDeParadas))));
     }
 
     /**
