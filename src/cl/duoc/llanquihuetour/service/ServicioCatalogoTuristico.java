@@ -20,10 +20,10 @@ public class ServicioCatalogoTuristico {
      * Normaliza el criterio con {@link String#strip()} y {@link Locale#ROOT}.
      *
      * @param servicios lista no nula de servicios no nulos
-     * @param nombre criterio no nulo ni en blanco
+     * @param nombre    criterio no nulo ni en blanco
      * @return nueva lista de coincidencias; puede estar vacía
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el criterio es nulo o está en blanco
-     * @throws NullPointerException si la lista o alguno de sus elementos es nulo
+     * @throws NullPointerException                                  si la lista o alguno de sus elementos es nulo
      */
     public List<ServicioTuristico> buscarPorNombre(List<ServicioTuristico> servicios, String nombre) {
         String criterio = Validador.validarTexto(nombre, "Nombre").strip().toLowerCase(Locale.ROOT);

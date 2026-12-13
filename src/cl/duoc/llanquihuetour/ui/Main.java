@@ -7,7 +7,10 @@ import cl.duoc.llanquihuetour.model.Empleado;
 import cl.duoc.llanquihuetour.model.ServicioTuristico;
 import cl.duoc.llanquihuetour.service.ServicioEmpleados;
 import cl.duoc.llanquihuetour.service.ServicioCatalogoTuristico;
+import cl.duoc.llanquihuetour.ui.gui.VentanaPrincipal;
+import cl.duoc.llanquihuetour.ui.gui.tema.ConfiguracionVisual;
 
+import javax.swing.*;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
@@ -63,6 +66,15 @@ public class Main {
                 }
                 case "--help" -> {
                     mostrarAyuda();
+                    yield EXIT_SUCCESS;
+                }
+                case "--gui" -> {
+                    SwingUtilities.invokeLater(() -> {
+                        ConfiguracionVisual.aplicar();
+                        VentanaPrincipal ventana = new VentanaPrincipal();
+                        ventana.setVisible(true);
+                    });
+
                     yield EXIT_SUCCESS;
                 }
                 default -> informarArgumentosInvalidos();
@@ -140,7 +152,7 @@ public class Main {
 
         Consola.imprimir("""
                 Argumentos disponibles:
-
+                
                   Sin argumentos  Inicia el modo interactivo.
                   --catalogo      Muestra el catálogo de servicios turísticos.
                   --help          Muestra esta información.
@@ -162,4 +174,5 @@ public class Main {
 
         return EXIT_INVALID_ARGUMENTS;
     }
+
 }

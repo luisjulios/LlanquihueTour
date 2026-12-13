@@ -61,27 +61,16 @@ public class LectorEmpleados {
     }
 
     private Empleado convertirEmpleado(String linea) {
-        String[] campos = linea.split(";" , -1);
+        String[] campos = linea.split(";", -1);
 
         if (campos.length != 9) {
-            throw new IllegalArgumentException("Se esperaban 9 campos, pero se encontraron " + campos.length);        }
+            throw new IllegalArgumentException("Se esperaban 9 campos, pero se encontraron " + campos.length);
+        }
 
         String estado = campos[8];
 
-        Direccion direccion = new Direccion(
-                campos[3],
-                campos[4],
-                campos[5],
-                campos[6]
-        );
+        Direccion direccion = new Direccion(campos[3], campos[4], campos[5], campos[6]);
 
-        return new Empleado(
-                campos[0],
-                campos[1],
-                campos[2],
-                direccion,
-                LocalDate.parse(campos[7]),
-                Validador.validarBooleano(estado)
-        );
+        return new Empleado(campos[0], campos[1], campos[2], direccion, LocalDate.parse(campos[7]), Validador.validarBooleano(estado));
     }
 }

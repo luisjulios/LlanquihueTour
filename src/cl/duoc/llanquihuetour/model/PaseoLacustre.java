@@ -13,9 +13,9 @@ public class PaseoLacustre extends ServicioTuristico {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param nombre nombre obligatorio del servicio
-     * @param duracionHoras duración finita y mayor que cero, en horas
-     * @param precio precio entero mayor que cero, en pesos chilenos
+     * @param nombre          nombre obligatorio del servicio
+     * @param duracionHoras   duración finita y mayor que cero, en horas
+     * @param precio          precio entero mayor que cero, en pesos chilenos
      * @param tipoEmbarcacion tipo de embarcación obligatorio
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
@@ -45,13 +45,7 @@ public class PaseoLacustre extends ServicioTuristico {
 
     @Override
     public InformacionServicio obtenerInformacion() {
-        return new InformacionServicio(
-                getTipo(),
-                getNombre(),
-                getDuracionHoras(),
-                getPrecio(),
-                List.of(new AtributoServicio("Tipo de embarcación", tipoEmbarcacion))
-        );
+        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), List.of(new AtributoServicio("Tipo de embarcación", tipoEmbarcacion)));
     }
 
     /**

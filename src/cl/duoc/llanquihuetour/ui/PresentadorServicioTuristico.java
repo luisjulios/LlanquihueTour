@@ -54,7 +54,7 @@ public final class PresentadorServicioTuristico {
      * Imprime un atributo con su etiqueta y valor alineados.
      *
      * @param nombre etiqueta descriptiva del atributo
-     * @param valor representación textual del valor
+     * @param valor  representación textual del valor
      */
     private static void imprimirAtributo(String nombre, String valor) {
         Consola.imprimir("%-20s : %s".formatted(nombre, valor));

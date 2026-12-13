@@ -19,9 +19,9 @@ public final class MenuEmpleados {
     /**
      * Recibe las dependencias utilizadas durante toda la sesión del menú.
      *
-     * @param lector lector compartido
+     * @param lector            lector compartido
      * @param servicioEmpleados servicio de consultas
-     * @param empleados lista de empleados compartida, sin copia
+     * @param empleados         lista de empleados compartida, sin copia
      * @throws NullPointerException si alguna dependencia es nula
      */
     public MenuEmpleados(LectorConsola lector, ServicioEmpleados servicioEmpleados, List<Empleado> empleados) {
@@ -49,7 +49,7 @@ public final class MenuEmpleados {
      * Mantiene el menú activo hasta seleccionar cero y devuelve el control al menú principal.
      *
      * @throws cl.duoc.llanquihuetour.exceptions.FinEntradaException si se agota la entrada normalmente
-     * @throws java.io.UncheckedIOException si falla la lectura de consola
+     * @throws java.io.UncheckedIOException                          si falla la lectura de consola
      */
     public void mostrar() {
         while (true) {

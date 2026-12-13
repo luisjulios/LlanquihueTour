@@ -14,9 +14,9 @@ public abstract class ServicioTuristico {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param nombre nombre obligatorio del servicio
+     * @param nombre        nombre obligatorio del servicio
      * @param duracionHoras duración finita y mayor que cero, en horas
-     * @param precio precio entero mayor que cero, en pesos chilenos
+     * @param precio        precio entero mayor que cero, en pesos chilenos
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
     protected ServicioTuristico(String nombre, double duracionHoras, int precio) {

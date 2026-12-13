@@ -13,14 +13,14 @@ public class Empleado extends Persona {
      * Inicializa los atributos y aplica sus reglas de validación.
      *
      * @param nombreCompleto nombre obligatorio
-     * @param email correo obligatorio que contenga {@code @}
-     * @param telefono teléfono obligatorio, sin validación de formato
-     * @param direccion dirección no nula, almacenada por referencia
-     * @param fechaIngreso fecha no nula ni posterior a hoy
-     * @param activo estado inicial del empleado
+     * @param email          correo obligatorio que contenga {@code @}
+     * @param telefono       teléfono obligatorio, sin validación de formato
+     * @param direccion      dirección no nula, almacenada por referencia
+     * @param fechaIngreso   fecha no nula ni posterior a hoy
+     * @param activo         estado inicial del empleado
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
-    public Empleado (String nombreCompleto, String email, String telefono, Direccion direccion, LocalDate fechaIngreso, boolean activo) {
+    public Empleado(String nombreCompleto, String email, String telefono, Direccion direccion, LocalDate fechaIngreso, boolean activo) {
         super(nombreCompleto, email, telefono, direccion);
         setFechaIngreso(fechaIngreso);
         this.activo = activo;
@@ -58,10 +58,6 @@ public class Empleado extends Persona {
                 Empleado:
                     Fecha de ingreso: %s
                     Activo: %s
-                """.formatted(
-                        super.toString().stripTrailing(),
-                        fechaIngreso,
-                        activo
-        );
+                """.formatted(super.toString().stripTrailing(), fechaIngreso, isActivo() ? "Activo" : "Inactivo");
     }
 }

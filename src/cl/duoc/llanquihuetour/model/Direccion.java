@@ -15,13 +15,13 @@ public class Direccion {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param calle calle obligatoria
+     * @param calle  calle obligatoria
      * @param numero número de domicilio como texto obligatorio
      * @param ciudad ciudad obligatoria
      * @param region región obligatoria
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
-    public Direccion (String calle, String numero, String ciudad, String region){
+    public Direccion(String calle, String numero, String ciudad, String region) {
         setCalle(calle);
         setNumero(numero);
         setCiudad(ciudad);

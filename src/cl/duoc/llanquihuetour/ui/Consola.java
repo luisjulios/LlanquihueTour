@@ -18,7 +18,7 @@ public final class Consola {
      * Imprime una línea coloreada y restablece el estilo al terminar el mensaje.
      *
      * @param mensaje contenido que se mostrará
-     * @param color código ANSI aplicado al contenido
+     * @param color   código ANSI aplicado al contenido
      */
     public static void imprimir(String mensaje, String color) {
         imprimir(ColorConsola.colorear(mensaje, color));

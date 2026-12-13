@@ -16,9 +16,9 @@ public class Persona {
      * Inicializa los atributos y aplica sus reglas de validación.
      *
      * @param nombreCompleto nombre obligatorio
-     * @param email correo obligatorio que contenga {@code @}
-     * @param telefono teléfono obligatorio, sin validación de formato
-     * @param direccion dirección no nula, almacenada por referencia
+     * @param email          correo obligatorio que contenga {@code @}
+     * @param telefono       teléfono obligatorio, sin validación de formato
+     * @param direccion      dirección no nula, almacenada por referencia
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
     public Persona(String nombreCompleto, String email, String telefono, Direccion direccion) {
@@ -55,7 +55,7 @@ public class Persona {
     public final void setEmail(String email) {
         String emailValidado = Validador.validarTexto(email, "email");
 
-        if(!emailValidado.contains("@")){
+        if (!emailValidado.contains("@")) {
             throw new IllegalArgumentException("El email no tiene un formato válido");
         }
         this.email = emailValidado;
@@ -98,7 +98,7 @@ public class Persona {
     }
 
     @Override
-    public String  toString(){
+    public String toString() {
         return """
                 Persona:
                     Nombre: %s

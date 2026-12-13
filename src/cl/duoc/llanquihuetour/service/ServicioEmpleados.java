@@ -22,15 +22,16 @@ public class ServicioEmpleados {
     public int contarEmpleadosActivos(List<Empleado> empleados) {
         return filtrarPorEstado(empleados, true).size();
     }
+
     /**
      * Busca coincidencias parciales en el nombre.
      * Recorta el criterio con {@link String#trim()} e ignora mayúsculas con {@link Locale#ROOT}.
      *
      * @param empleados lista no nula de empleados no nulos
-     * @param nombre criterio no nulo ni en blanco
+     * @param nombre    criterio no nulo ni en blanco
      * @return nueva lista de coincidencias, vacía si no hay resultados
      * @throws IllegalArgumentException si el criterio es nulo o está en blanco
-     * @throws NullPointerException si la lista o alguno de sus elementos es nulo
+     * @throws NullPointerException     si la lista o alguno de sus elementos es nulo
      */
     public List<Empleado> buscarPorNombre(List<Empleado> empleados, String nombre) {
         List<Empleado> resultados = new ArrayList<>();
@@ -49,11 +50,12 @@ public class ServicioEmpleados {
 
         return resultados;
     }
+
     /**
      * Selecciona empleados cuyo estado coincide con el solicitado.
      *
      * @param empleados lista no nula de empleados no nulos
-     * @param activo {@code true} para activos y {@code false} para inactivos
+     * @param activo    {@code true} para activos y {@code false} para inactivos
      * @return nueva lista de coincidencias; puede estar vacía
      * @throws NullPointerException si la lista o alguno de sus elementos es nulo
      */
@@ -68,15 +70,16 @@ public class ServicioEmpleados {
 
         return resultados;
     }
+
     /**
      * Busca coincidencias parciales en el ciudad de la dirección.
      * Recorta el criterio con {@link String#trim()} e ignora mayúsculas con {@link Locale#ROOT}.
      *
      * @param empleados lista no nula de empleados no nulos
-     * @param ciudad criterio no nulo ni en blanco
+     * @param ciudad    criterio no nulo ni en blanco
      * @return nueva lista de coincidencias, vacía si no hay resultados
      * @throws IllegalArgumentException si el criterio es nulo o está en blanco
-     * @throws NullPointerException si la lista o alguno de sus elementos es nulo
+     * @throws NullPointerException     si la lista o alguno de sus elementos es nulo
      */
     public List<Empleado> buscarPorCiudad(List<Empleado> empleados, String ciudad) {
         if (ciudad == null || ciudad.isBlank()) {
