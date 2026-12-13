@@ -35,3 +35,6 @@ bin/
 
 # Archivos de registro
 *.log
+
+# Archivos generados por Maven
+/target/
