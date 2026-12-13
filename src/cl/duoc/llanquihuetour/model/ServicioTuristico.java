@@ -14,9 +14,9 @@ public abstract class ServicioTuristico {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param nombre nombre obligatorio del servicio
+     * @param nombre        nombre obligatorio del servicio
      * @param duracionHoras duración finita y mayor que cero, en horas
-     * @param precio precio entero mayor que cero, en pesos chilenos
+     * @param precio        precio entero mayor que cero, en pesos chilenos
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
     protected ServicioTuristico(String nombre, double duracionHoras, int precio) {
@@ -70,16 +70,16 @@ public abstract class ServicioTuristico {
     /**
      * Retorna el tipo de servicio turístico.
      *
-     * @return nombre de la categoría del servicio
+     * @return categoría del servicio definida en TipoServicio
      */
-    public abstract String getTipo();
+    public abstract TipoServicio getTipo();
 
     /**
      * Retorna los datos comunes y específicos del servicio.
      *
      * @return información estructurada del servicio turístico
      */
-    public abstract InformacionServicio mostrarInformacion();
+    public abstract InformacionServicio obtenerInformacion();
 
     /**
      * Retorna una representación textual de los atributos comunes.

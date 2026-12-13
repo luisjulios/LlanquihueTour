@@ -1,22 +1,29 @@
 ![Duoc UC](https://www.duoc.cl/wp-content/uploads/2022/09/logo-0.png)
-# 🧠 LlanquihueTour — Semana 7: Aplicando polimorfismo y colecciones genéricas
+# 🧠 LlanquihueTour — Semana 8: Evaluación sumativa de Programación Orientada a Objetos
 
 ## 1. Descripción del proyecto
 
-LlanquihueTour es una aplicación de consola en Java 21 para la gestión y consulta de empleados y un catálogo de servicios turísticos. Ofrece un modo interactivo con menús y un modo independiente de demostración del catálogo. Continúa el trabajo de las semanas anteriores de Desarrollo Orientado a Objetos I de Duoc UC.
+LlanquihueTour es una aplicación en Java 21 para el registro de entidades turísticas y la consulta de empleados y servicios turísticos. Incorpora una interfaz gráfica con Swing para registrar guías turísticos, vehículos y colaboradores externos, además de conservar los menús de consola y la demostración del catálogo de las semanas anteriores de Desarrollo Orientado a Objetos I de Duoc UC.
 
-Los datos se mantienen en memoria: los empleados se cargan desde un CSV y el catálogo se crea con datos ficticios de demostración.
+Los datos se mantienen en memoria. La consola carga empleados desde un CSV y crea un catálogo ficticio de demostración. La interfaz gráfica comienza sin entidades registradas y conserva los registros únicamente durante la sesión, sin guardarlos en archivos ni en una base de datos.
 
 ## 2. Objetivo académico
 
-La actividad formativa individual de la Semana 7 aplica polimorfismo mediante referencias de la superclase `ServicioTuristico`. Sus especializaciones sobrescriben `getTipo()` y `mostrarInformacion()` mediante `@Override`. Una colección genérica `List<ServicioTuristico>` reúne los servicios y se recorre mediante `for-each`, invocando polimórficamente `mostrarInformacion()`.
+La evaluación sumativa de la Semana 8 integra los conceptos de Programación Orientada a Objetos en una aplicación con registro, validación y consulta de entidades mediante una interfaz gráfica.
 
-Cada servicio devuelve un record `InformacionServicio` con sus datos; `PresentadorServicioTuristico` se encarga de mostrarlos en consola. Esta separación mantiene el modelo independiente de la presentación y permite incorporar nuevas especializaciones sin cambiar el recorrido.
-
-Se conservan la herencia, el encapsulamiento y las validaciones desarrolladas anteriormente, junto con el módulo de empleados de la Semana 5: carga de archivos, colecciones y consultas.
+- **Encapsulamiento:** los atributos privados se consultan mediante métodos de acceso y se modifican aplicando validaciones. El gestor entrega una copia no modificable de su colección.
+- **Herencia:** `Empleado` extiende `Persona`, `GuiaTuristico` extiende `Empleado` y `ColaboradorExterno` extiende `Persona`. Los servicios turísticos mantienen sus tres especializaciones.
+- **Abstracción:** `ServicioTuristico` reúne los datos comunes y declara los métodos abstractos `getTipo()` y `obtenerInformacion()`.
+- **Interfaces:** `Registrable` define `mostrarResumen()` para guías, vehículos y colaboradores externos, aunque pertenezcan a distintas jerarquías.
+- **Polimorfismo:** `GestorEntidades` obtiene los resúmenes mediante referencias `Registrable`; el catálogo invoca `obtenerInformacion()` mediante referencias `ServicioTuristico`.
+- **ArrayList:** el gestor almacena las entidades en una colección dinámica `List<Registrable>` implementada con `ArrayList`.
+- **instanceof:** el gestor identifica cada tipo de entidad y consulta su estado para contar guías activos y colaboradores disponibles, y sumar la capacidad de los vehículos disponibles.
 
 ## 3. Funcionalidades implementadas
 
+- **Registro gráfico:** formularios para guías turísticos (datos personales, dirección y antecedentes profesionales), vehículos (identificación, capacidad y disponibilidad) y colaboradores externos (datos personales, dirección, especialidad, empresa, tarifa y disponibilidad). Incluyen validación, mensajes de resultado y limpieza de campos.
+- **Panel de inicio:** cantidad de guías activos, capacidad total de pasajeros de los vehículos disponibles, cantidad de colaboradores disponibles, total de entidades y sus resúmenes. El contenido se actualiza al volver a Inicio.
+- **Navegación gráfica:** acceso a Inicio y Registrar entidad, con selección del tipo de formulario.
 - **Empleados:** resumen, listado completo, búsqueda parcial por nombre o ciudad y filtrado por estado activo/inactivo.
 - **Servicios turísticos:** listado, búsqueda parcial por nombre y filtrado por categoría.
 - **Entrada:** validación de textos y opciones, con reintentos ante valores inválidos; retorno y salida mediante `0`.
@@ -51,50 +58,131 @@ Paradas              : 3
 
 ```text
 LlanquihueTour/
-├── docs/
-│   └── images/catalogo-servicios.png
+├── docs/images/catalogo-servicios.png
 ├── resources/empleados.csv
 ├── src/cl/duoc/llanquihuetour/
 │   ├── data/
+│   │   ├── GestorEntidades.java
 │   │   ├── GestorServicios.java
 │   │   └── LectorEmpleados.java
 │   ├── exceptions/
-│   │   ├── CampoVacioException.java
-│   │   └── FinEntradaException.java
 │   ├── model/
+│   │   ├── Persona.java
 │   │   ├── Direccion.java
 │   │   ├── Empleado.java
-│   │   ├── ExcursionCultural.java
-│   │   ├── InformacionServicio.java
-│   │   ├── PaseoLacustre.java
-│   │   ├── Persona.java
+│   │   ├── GuiaTuristico.java
+│   │   ├── ColaboradorExterno.java
+│   │   ├── Vehiculo.java
+│   │   ├── Registrable.java
+│   │   ├── ServicioTuristico.java
 │   │   ├── RutaGastronomica.java
-│   │   └── ServicioTuristico.java
+│   │   ├── PaseoLacustre.java
+│   │   ├── ExcursionCultural.java
+│   │   ├── TipoServicio.java
+│   │   ├── InformacionServicio.java
+│   │   └── AtributoServicio.java
 │   ├── service/
 │   │   ├── ServicioCatalogoTuristico.java
 │   │   └── ServicioEmpleados.java
 │   ├── ui/
-│   │   ├── Consola.java
-│   │   ├── LectorConsola.java
 │   │   ├── Main.java
-│   │   ├── MenuEmpleados.java
 │   │   ├── MenuPrincipal.java
+│   │   ├── MenuEmpleados.java
 │   │   ├── MenuServicios.java
-│   │   └── PresentadorServicioTuristico.java
+│   │   ├── PresentadorServicioTuristico.java
+│   │   └── gui/
+│   │       ├── VentanaPrincipal.java
+│   │       ├── vistas/
+│   │       │   ├── PanelInicio.java
+│   │       │   └── PanelRegistro.java
+│   │       ├── formularios/
+│   │       │   ├── FormularioGuiaTuristico.java
+│   │       │   ├── FormularioVehiculo.java
+│   │       │   ├── FormularioColaboradorExterno.java
+│   │       │   └── FormularioDireccion.java
+│   │       ├── componentes/
+│   │       ├── navegacion/
+│   │       └── tema/
 │   └── utils/
 │       ├── ColorConsola.java
 │       └── Validador.java
-├── .gitignore
+├── pom.xml
 └── README.md
 ```
 
-Los 23 archivos Java se distribuyen por responsabilidad: `model` contiene las entidades, sus validaciones y el record de información; `data` carga empleados o crea el catálogo; `service` consulta las colecciones; `ui` coordina entrada, menús y presentación; `utils` centraliza validaciones y códigos de color; `exceptions` define el error de texto obligatorio y la señal de EOF. `Main` selecciona el modo de ejecución y construye las dependencias necesarias. Los compilados y las configuraciones locales están excluidos mediante `.gitignore`.
+El árbol muestra los archivos principales. `model` contiene las entidades y contratos; `data` gestiona registros y carga datos; `service` realiza las consultas de consola; `ui` organiza los modos de presentación; `utils` centraliza validaciones y colores; `exceptions` define las excepciones propias. Dentro de `ui/gui` se separan vistas, formularios, componentes compartidos, navegación y tema visual. `Main` selecciona el modo de ejecución.
 
 ## 5. Diagramas UML
 
 ### Jerarquía de clases y modelos
 
-`ServicioTuristico` declara los métodos abstractos `getTipo()` y `mostrarInformacion()`. Sus tres especializaciones devuelven datos comunes y específicos mediante `InformacionServicio`; `toString()` conserva una representación textual sin colores ni bordes. El record es inmutable, rechaza componentes de texto nulos y recibe los valores numéricos del modelo previamente validado.
+Los diagramas resumen las relaciones del dominio y sus operaciones principales; omiten constructores y métodos de acceso. Las entidades registrables comparten un contrato para generar resúmenes y se almacenan juntas en `GestorEntidades`.
+
+```mermaid
+classDiagram
+    class Persona {
+        -String nombreCompleto
+        -String email
+        -String telefono
+    }
+    class Direccion {
+        -String calle
+        -String numero
+        -String ciudad
+        -String region
+    }
+    class Empleado {
+        -LocalDate fechaIngreso
+        -boolean activo
+    }
+    class GuiaTuristico {
+        -String especialidad
+        -List~String~ idiomas
+        -int aniosExperiencia
+        +mostrarResumen() String
+    }
+    class ColaboradorExterno {
+        -String especialidad
+        -String empresa
+        -int tarifaPorServicio
+        -boolean disponible
+        +mostrarResumen() String
+    }
+    class Vehiculo {
+        -String patente
+        -String marca
+        -String modelo
+        -int capacidadPasajeros
+        -boolean disponible
+        +mostrarResumen() String
+    }
+    class Registrable {
+        <<interface>>
+        +mostrarResumen() String
+    }
+    class GestorEntidades {
+        -List~Registrable~ entidades
+        +agregarEntidad(Registrable entidad) void
+        +obtenerEntidades() List~Registrable~
+        +obtenerResumenes() List~String~
+        +contarGuiasActivos() int
+        +calcularCapacidadTransporteDisponible() int
+        +contarColaboradoresDisponibles() int
+    }
+    Persona <|-- Empleado
+    Empleado <|-- GuiaTuristico
+    Persona <|-- ColaboradorExterno
+    Persona --> "1" Direccion : direccion
+    Registrable <|.. GuiaTuristico
+    Registrable <|.. ColaboradorExterno
+    Registrable <|.. Vehiculo
+    GestorEntidades --> "0..*" Registrable : entidades
+    GestorEntidades ..> GuiaTuristico : cuenta activos
+    GestorEntidades ..> Vehiculo : suma capacidad disponible
+    GestorEntidades ..> ColaboradorExterno : cuenta disponibles
+```
+
+El catálogo conserva una jerarquía independiente. `getTipo()` devuelve el enum `TipoServicio`; `obtenerInformacion()` devuelve un record con los datos comunes y una lista inmutable de `AtributoServicio`. El presentador utiliza esos datos para generar las fichas de consola.
 
 ```mermaid
 classDiagram
@@ -103,133 +191,117 @@ classDiagram
         -String nombre
         -double duracionHoras
         -int precio
-        +getTipo() String*
-        +mostrarInformacion() InformacionServicio*
+        +getTipo() TipoServicio*
+        +obtenerInformacion() InformacionServicio*
         +toString() String
     }
     class RutaGastronomica {
         -int numeroDeParadas
-        +getTipo() String
-        +mostrarInformacion() InformacionServicio
-        +toString() String
+        +getTipo() TipoServicio
+        +obtenerInformacion() InformacionServicio
     }
     class PaseoLacustre {
         -String tipoEmbarcacion
-        +getTipo() String
-        +mostrarInformacion() InformacionServicio
-        +toString() String
+        +getTipo() TipoServicio
+        +obtenerInformacion() InformacionServicio
     }
     class ExcursionCultural {
         -String lugarHistorico
-        +getTipo() String
-        +mostrarInformacion() InformacionServicio
-        +toString() String
+        +getTipo() TipoServicio
+        +obtenerInformacion() InformacionServicio
+    }
+    class TipoServicio {
+        <<enumeration>>
+        RUTA_GASTRONOMICA
+        PASEO_LACUSTRE
+        EXCURSION_CULTURAL
+        +getEtiqueta() String
     }
     class InformacionServicio {
         <<record>>
-        -String tipo
+        -TipoServicio tipo
         -String nombre
         -double duracionHoras
         -int precio
-        -String atributoEspecifico
-        -String valorEspecifico
+        -List~AtributoServicio~ atributosEspecificos
     }
-    class Persona {
-        -String nombreCompleto
-        -String email
-        -String telefono
-    }
-    class Empleado {
-        -LocalDate fechaIngreso
-        -boolean activo
-    }
-    class Direccion {
-        -String calle
-        -String numero
-        -String ciudad
-        -String region
+    class AtributoServicio {
+        <<record>>
+        -String nombre
+        -String valor
     }
     ServicioTuristico <|-- RutaGastronomica
     ServicioTuristico <|-- PaseoLacustre
     ServicioTuristico <|-- ExcursionCultural
-    Persona <|-- Empleado
-    Persona --> "1" Direccion : direccion
+    ServicioTuristico ..> TipoServicio : retorna
     ServicioTuristico ..> InformacionServicio : retorna
-    RutaGastronomica ..> InformacionServicio : crea
-    PaseoLacustre ..> InformacionServicio : crea
-    ExcursionCultural ..> InformacionServicio : crea
+    InformacionServicio --> "1" TipoServicio : tipo
+    InformacionServicio --> "0..*" AtributoServicio : atributosEspecificos
 ```
 
 ### Arquitectura y dependencias
 
-Relaciones principales: las flechas continuas representan colaboradores almacenados y las discontinuas indican uso o creación.
+Relaciones principales: las flechas continuas representan colaboradores almacenados y las discontinuas indican uso o creación. La ventana comparte un gestor entre el panel de inicio y los formularios de registro. Se omiten los componentes gráficos auxiliares.
 
 ```mermaid
 classDiagram
-    Main ..> LectorEmpleados : carga empleados
-    Main ..> GestorServicios : genera catálogo
-    Main ..> MenuPrincipal : inicia
+    Main ..> VentanaPrincipal : inicia con --gui
+    VentanaPrincipal --> GestorEntidades
+    VentanaPrincipal --> PanelInicio
+    VentanaPrincipal ..> PanelRegistro : crea
+    PanelInicio --> GestorEntidades
+    PanelRegistro --> GestorEntidades
+    PanelRegistro ..> FormularioGuiaTuristico : crea
+    PanelRegistro ..> FormularioVehiculo : crea
+    PanelRegistro ..> FormularioColaboradorExterno : crea
+    FormularioGuiaTuristico --> GestorEntidades
+    FormularioVehiculo --> GestorEntidades
+    FormularioColaboradorExterno --> GestorEntidades
+    FormularioGuiaTuristico ..> GuiaTuristico : registra
+    FormularioVehiculo ..> Vehiculo : registra
+    FormularioColaboradorExterno ..> ColaboradorExterno : registra
+    Main ..> LectorEmpleados : carga CSV
+    Main ..> GestorServicios : crea catálogo
+    Main ..> MenuPrincipal : inicia consola
     Main ..> MenuEmpleados : crea
     Main ..> MenuServicios : crea
-    Main ..> ServicioTuristico : recorre catálogo
-    Main ..> PresentadorServicioTuristico : muestra fichas
-    Main ..> FinEntradaException : captura EOF
-    Main ..> Consola : mensajes y ayuda
-    GestorServicios ..> ServicioTuristico : devuelve lista
-    GestorServicios ..> RutaGastronomica : crea
-    GestorServicios ..> PaseoLacustre : crea
-    GestorServicios ..> ExcursionCultural : crea
-    Main ..> LectorConsola : crea lector compartido
     Main ..> ServicioEmpleados : crea
     Main ..> ServicioCatalogoTuristico : crea
+    Main ..> PresentadorServicioTuristico : muestra catálogo
     MenuPrincipal --> MenuEmpleados
     MenuPrincipal --> MenuServicios
-    MenuPrincipal --> LectorConsola
-    MenuEmpleados --> LectorConsola
-    MenuServicios --> LectorConsola
     MenuEmpleados --> ServicioEmpleados
     MenuServicios --> ServicioCatalogoTuristico
-    MenuEmpleados --> "0..*" Empleado : empleados
-    MenuServicios --> "0..*" ServicioTuristico : servicios
+    MenuEmpleados --> "0..*" Empleado
+    MenuServicios --> "0..*" ServicioTuristico
     LectorEmpleados ..> Empleado : crea
-    LectorEmpleados ..> Direccion : crea
-    LectorEmpleados ..> Validador
+    GestorServicios ..> ServicioTuristico : devuelve lista
     ServicioEmpleados ..> Empleado : consulta
     ServicioCatalogoTuristico ..> ServicioTuristico : consulta
-    ServicioCatalogoTuristico ..> Validador
-    MenuPrincipal ..> Consola
-    MenuServicios ..> PresentadorServicioTuristico : muestra fichas
-    MenuServicios ..> ColorConsola : opciones de categorías
-    ServicioTuristico ..> InformacionServicio : retorna
-    PresentadorServicioTuristico ..> InformacionServicio : recibe datos
-    PresentadorServicioTuristico ..> Consola : imprime
-    PresentadorServicioTuristico ..> ColorConsola : aplica colores
-    MenuEmpleados ..> Consola
-    MenuServicios ..> Consola
-    LectorConsola ..> Validador
-    LectorConsola ..> Consola
-    LectorConsola ..> FinEntradaException : señala EOF
-    Consola ..> ColorConsola
+    ServicioCatalogoTuristico ..> TipoServicio : filtra categoría
+    MenuServicios ..> PresentadorServicioTuristico
+    PresentadorServicioTuristico ..> InformacionServicio : presenta
 ```
 
 ## 6. Requisitos y pasos de ejecución
 
-Se requiere **JDK 21**. El proyecto utiliza únicamente la biblioteca estándar, sin Maven, Gradle ni dependencias externas.
+Se requiere **JDK 21** y un entorno de escritorio para ejecutar la interfaz gráfica Swing. La aplicación utiliza únicamente la biblioteca estándar de Java. Puede compilarse directamente con `javac` o mediante Maven con el `pom.xml` incluido.
 
 1. Clona el [repositorio GitHub](https://github.com/luisjulios/LlanquihueTour.git) y abre la carpeta en IntelliJ IDEA.
 2. En **Project Structure**, selecciona JDK 21, nivel de lenguaje 21 y `src` como **Sources Root**. Utiliza el SDK del proyecto en el módulo y bytecode objetivo 21.
 3. Compila con **Build → Build Project**.
 4. Ejecuta `cl.duoc.llanquihuetour.ui.Main` desde `src/cl/duoc/llanquihuetour/ui/Main.java`.
-5. En **Run → Edit Configurations**, selecciona la configuración de `Main` y establece la raíz del proyecto como **Working directory**. En **Program arguments**, deja el campo vacío para el modo interactivo o escribe únicamente `--catalogo` o `--help`.
-6. Ejecuta la configuración. En modo interactivo, selecciona las opciones en consola y utiliza `0` para volver o salir.
+5. En **Run → Edit Configurations**, selecciona la configuración de `Main` y establece la raíz del proyecto como **Working directory**. En **Program arguments**, escribe `--gui` para la interfaz gráfica, deja el campo vacío para la consola o utiliza `--catalogo` o `--help`. Introduce un solo argumento por ejecución.
+6. Ejecuta la configuración. En la interfaz gráfica, utiliza Inicio y Registrar entidad; en consola, selecciona las opciones numéricas y utiliza `0` para volver o salir.
 
 | Argumentos | Modo |
 |---|---|
+| `--gui` | Abre la interfaz gráfica de registro y el panel de inicio. |
 | Sin argumentos | Menús interactivos de empleados y servicios turísticos. |
 | `--catalogo` | Muestra los seis servicios mediante el recorrido polimórfico de `Main` y finaliza. |
 | `--help` | Muestra las instrucciones de uso y finaliza. |
 
-Únicamente el modo interactivo requiere `resources/empleados.csv` y debe ejecutarse desde la raíz del proyecto: el archivo se lee del sistema de archivos, no del classpath. Los argumentos desconocidos o las combinaciones de varios argumentos muestran un error y la ayuda.
+Únicamente el modo interactivo de consola requiere `resources/empleados.csv` y debe ejecutarse desde la raíz del proyecto: el archivo se lee del sistema de archivos, no del classpath. Los argumentos desconocidos o las combinaciones de varios argumentos muestran un error y la ayuda.
 
 ### Ejecución desde terminal
 
@@ -238,16 +310,28 @@ Con JDK 21 disponible en `PATH`, ejecuta desde la raíz del proyecto estos coman
 ```sh
 mkdir -p out/terminal
 find src -name '*.java' -print > out/terminal/fuentes.txt
-javac --release 21 -encoding UTF-8 -d out/terminal @out/terminal/fuentes.txt
+javac --release 21 -Xlint:all -Werror -encoding UTF-8 -d out/terminal @out/terminal/fuentes.txt
 ```
 
 El directorio `out/` está excluido de Git. Una vez compilado, elige uno de los modos:
 
 ```sh
+java -cp out/terminal cl.duoc.llanquihuetour.ui.Main --gui
 java -cp out/terminal cl.duoc.llanquihuetour.ui.Main
 java -cp out/terminal cl.duoc.llanquihuetour.ui.Main --catalogo
 java -cp out/terminal cl.duoc.llanquihuetour.ui.Main --help
 ```
+
+### Ejecución con Maven
+
+Con Maven instalado y configurado para usar JDK 21 (`mvn -version`), ejecuta desde la raíz del proyecto:
+
+```sh
+mvn package
+java -jar target/llanquihuetour-1.0.0.jar --gui
+```
+
+El JAR admite también `--catalogo`, `--help` o ningún argumento para la consola. El CSV de empleados permanece como archivo externo: para usar los menús de consola, ejecuta el JAR desde la raíz del proyecto, donde está `resources/empleados.csv`.
 
 ### Códigos de salida
 
@@ -259,6 +343,10 @@ java -cp out/terminal cl.duoc.llanquihuetour.ui.Main --help
 
 ## 7. Navegación por los menús
 
+En la interfaz gráfica, selecciona **Registrar entidad**, elige Guía turístico, Vehículo o Colaborador externo y completa el formulario. Tras registrar, vuelve a **Inicio** para consultar los indicadores y resúmenes actualizados. Cerrar la ventana finaliza la sesión y descarta los registros en memoria.
+
+En consola se mantienen las siguientes opciones:
+
 - **Principal:** `1` empleados, `2` servicios turísticos, `0` salir.
 - **Empleados:** `1` resumen, `2` listado, `3` nombre, `4` estado, `5` ciudad, `0` volver.
 - **Estado:** `1` activos, `2` inactivos, `0` cancelar y volver a empleados.
@@ -269,13 +357,11 @@ Utiliza `0` para salir desde el menú principal. Cuando termina el flujo de entr
 
 ## 8. Consideraciones académicas
 
-La implementación de la Semana 7 sobrescribe `mostrarInformacion()` en `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural`. `GestorServicios` crea seis instancias, dos de cada especialización, dentro de una colección genérica `List<ServicioTuristico>`. En el modo `--catalogo`, `Main` recorre la colección mediante `for-each` e invoca el método usando referencias de la superclase. Se mantiene la organización por paquetes.
+En la Semana 8 integré el registro gráfico con una colección común de entidades. La interfaz `Registrable` me permitió obtener resúmenes mediante polimorfismo, mientras que `instanceof` me permitió consultar los atributos específicos necesarios para calcular los indicadores del panel de inicio.
 
-Una nueva especialización puede incorporarse a la colección implementando `getTipo()` y `mostrarInformacion()`, sin modificar el recorrido ni el presentador: una categoría desconocida utiliza el color predeterminado. El menú de filtrado conserva sus tres categorías explícitas.
+Mantuve las validaciones en el modelo y separé los formularios de la gestión de la colección. Con ello reforcé la aplicación de encapsulamiento, herencia, abstracción, interfaces y colecciones genéricas, junto con el manejo de eventos de Swing.
 
-Como parte de la evolución del proyecto, y considerando el feedback recibido del profesor en la actividad anterior, separé la información de los servicios turísticos de su presentación en consola. Para ello, incorporé un record que contiene los datos de cada servicio y un presentador encargado de aplicar los colores, bordes y formatos. Esto me permitió mantener las clases del modelo independientes de la presentación y aprovechar el polimorfismo para mostrar los diferentes tipos de servicios.
-
-Se conservan los menús interactivos incorporados en la Semana 6. La ayuda, la validación de argumentos, el manejo de EOF, los códigos de salida y el formato regional uniforme son mejoras técnicas adicionales que acompañan los requisitos de polimorfismo y colecciones genéricas.
+Como continuidad del trabajo anterior y del feedback recibido del profesor, conservé la separación entre los datos del catálogo y su presentación en consola. El alcance de esta entrega se centra en registrar y consultar entidades durante la sesión, manteniendo las funcionalidades de las semanas anteriores.
 
 ## 9. Autor
 
@@ -284,4 +370,4 @@ Se conservan los menús interactivos incorporados en la Semana 6. La ayuda, la v
 - **Carrera:** Analista Programador Computacional.
 - **Sede:** Online.
 
-**Asignatura:** Desarrollo Orientado a Objetos I — Actividad formativa individual, Semana 7.
+**Asignatura:** Desarrollo Orientado a Objetos I — Evaluación sumativa, Semana 8.

@@ -2,6 +2,8 @@ package cl.duoc.llanquihuetour.model;
 
 import cl.duoc.llanquihuetour.utils.Validador;
 
+import java.util.List;
+
 /**
  * Servicio turístico que identifica el lugar histórico visitado.
  */
@@ -11,9 +13,9 @@ public class ExcursionCultural extends ServicioTuristico {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param nombre nombre obligatorio del servicio
-     * @param duracionHoras duración finita y mayor que cero, en horas
-     * @param precio precio entero mayor que cero, en pesos chilenos
+     * @param nombre         nombre obligatorio del servicio
+     * @param duracionHoras  duración finita y mayor que cero, en horas
+     * @param precio         precio entero mayor que cero, en pesos chilenos
      * @param lugarHistorico lugar histórico obligatorio
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
@@ -37,13 +39,13 @@ public class ExcursionCultural extends ServicioTuristico {
     }
 
     @Override
-    public String getTipo() {
-        return "Excursión cultural";
+    public TipoServicio getTipo() {
+        return TipoServicio.EXCURSION_CULTURAL;
     }
 
     @Override
-    public InformacionServicio mostrarInformacion() {
-        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), "Lugar histórico", lugarHistorico);
+    public InformacionServicio obtenerInformacion() {
+        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), List.of(new AtributoServicio("Lugar histórico", lugarHistorico)));
     }
 
     /**

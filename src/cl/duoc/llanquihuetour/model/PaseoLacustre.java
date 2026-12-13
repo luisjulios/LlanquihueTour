@@ -2,6 +2,8 @@ package cl.duoc.llanquihuetour.model;
 
 import cl.duoc.llanquihuetour.utils.Validador;
 
+import java.util.List;
+
 /**
  * Servicio turístico que identifica el tipo de embarcación utilizado.
  */
@@ -11,9 +13,9 @@ public class PaseoLacustre extends ServicioTuristico {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param nombre nombre obligatorio del servicio
-     * @param duracionHoras duración finita y mayor que cero, en horas
-     * @param precio precio entero mayor que cero, en pesos chilenos
+     * @param nombre          nombre obligatorio del servicio
+     * @param duracionHoras   duración finita y mayor que cero, en horas
+     * @param precio          precio entero mayor que cero, en pesos chilenos
      * @param tipoEmbarcacion tipo de embarcación obligatorio
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
@@ -37,13 +39,13 @@ public class PaseoLacustre extends ServicioTuristico {
     }
 
     @Override
-    public String getTipo() {
-        return "Paseo lacustre";
+    public TipoServicio getTipo() {
+        return TipoServicio.PASEO_LACUSTRE;
     }
 
     @Override
-    public InformacionServicio mostrarInformacion() {
-        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), "Tipo de embarcación", tipoEmbarcacion);
+    public InformacionServicio obtenerInformacion() {
+        return new InformacionServicio(getTipo(), getNombre(), getDuracionHoras(), getPrecio(), List.of(new AtributoServicio("Tipo de embarcación", tipoEmbarcacion)));
     }
 
     /**
