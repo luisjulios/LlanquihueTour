@@ -1,5 +1,7 @@
 package cl.duoc.llanquihuetour.ui.gui.componentes;
 
+import cl.duoc.llanquihuetour.ui.gui.tema.TemaVisual;
+
 import javax.swing.Icon;
 import java.awt.Component;
 import java.awt.Graphics;
@@ -14,7 +16,7 @@ import java.util.Objects;
  * Utiliza Java 2D para dibujar figuras escalables sin depender
  * de imágenes ni bibliotecas externas.
  */
-public final class IconoMenu implements Icon {
+public final class IconoVectorial implements Icon {
 
     /**
      * Define los tipos de iconos disponibles para la navegación.
@@ -24,7 +26,9 @@ public final class IconoMenu implements Icon {
         REGISTRO,
         ENTIDADES,
         INDICADORES,
-        ACERCA_DE
+        ACERCA_DE,
+        TRANSPORTE,
+        COLABORADORES
     }
 
     private final Tipo tipo;
@@ -38,7 +42,7 @@ public final class IconoMenu implements Icon {
      * @throws NullPointerException     si el tipo es nulo
      * @throws IllegalArgumentException si el tamaño no es positivo
      */
-    public IconoMenu(Tipo tipo, int tamanio) {
+    public IconoVectorial(Tipo tipo, int tamanio) {
         this.tipo = Objects.requireNonNull(tipo);
 
         if (tamanio <= 0) {
@@ -75,7 +79,7 @@ public final class IconoMenu implements Icon {
             g2.translate(x, y);
             g2.scale(tamanio / 24.0, tamanio / 24.0);
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(componente.getForeground());
+            g2.setColor(componente != null ? componente.getForeground() : TemaVisual.TEXTO);
             g2.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
             switch (tipo) {
@@ -84,6 +88,8 @@ public final class IconoMenu implements Icon {
                 case ENTIDADES -> dibujarEntidades(g2);
                 case INDICADORES -> dibujarIndicadores(g2);
                 case ACERCA_DE -> dibujarAcercaDe(g2);
+                case TRANSPORTE -> dibujarTransporte(g2);
+                case COLABORADORES -> dibujarColaboradores(g2);
             }
         } finally {
             g2.dispose();
@@ -130,4 +136,36 @@ public final class IconoMenu implements Icon {
         g2.fillOval(11, 7, 2, 2);
         g2.drawLine(12, 11, 12, 17);
     }
+
+    private void dibujarTransporte(Graphics2D g2) {
+        g2.drawRoundRect(4, 3, 16, 16, 4, 4);
+        g2.drawLine(4, 12, 20, 12);
+        g2.drawLine(12, 3, 12, 12);
+        g2.fillOval(7, 15, 2, 2);
+        g2.fillOval(15, 15, 2, 2);
+        g2.drawLine(7, 19, 7, 22);
+        g2.drawLine(17, 19, 17, 22);
+    }
+
+    private void dibujarColaboradores(Graphics2D g2) {
+        Path2D figura = new Path2D.Double();
+
+        figura.moveTo(2, 9);
+        figura.lineTo(6, 5);
+        figura.lineTo(10, 7);
+        figura.lineTo(14, 5);
+        figura.lineTo(22, 11);
+        figura.lineTo(18, 17);
+        figura.lineTo(12, 21);
+        figura.lineTo(2, 13);
+        figura.closePath();
+
+        g2.draw(figura);
+        g2.drawLine(10, 7, 7, 11);
+        g2.drawLine(7, 11, 10, 13);
+        g2.drawLine(10, 13, 14, 10);
+        g2.drawLine(14, 10, 19, 15);
+    }
+
+
 }

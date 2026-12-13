@@ -82,7 +82,7 @@ public class BotonRedondeado extends JButton {
 
         try {
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(TemaVisual.PRIMARIO_CLARO);
+            g2.setColor(getForeground());
             g2.setStroke(new BasicStroke(2f));
 
             g2.drawRoundRect(2, 2, getWidth() - 4, getHeight() - 4, TemaVisual.RADIO_BORDE * 2, TemaVisual.RADIO_BORDE * 2);

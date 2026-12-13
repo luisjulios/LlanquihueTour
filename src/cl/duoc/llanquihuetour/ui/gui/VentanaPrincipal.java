@@ -2,6 +2,10 @@ package cl.duoc.llanquihuetour.ui.gui;
 
 import cl.duoc.llanquihuetour.ui.gui.tema.TemaVisual;
 import cl.duoc.llanquihuetour.ui.gui.componentes.MenuLateral;
+import cl.duoc.llanquihuetour.ui.gui.vistas.PanelInicio;
+import cl.duoc.llanquihuetour.data.GestorEntidades;
+import cl.duoc.llanquihuetour.ui.gui.navegacion.Vista;
+import cl.duoc.llanquihuetour.ui.gui.vistas.PanelRegistro;
 
 import javax.swing.JFrame;
 import java.awt.Dimension;
@@ -10,8 +14,6 @@ import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import javax.swing.JLabel;
-import javax.swing.JButton;
-import javax.swing.BoxLayout;
 
 public class VentanaPrincipal extends JFrame {
     @Serial
@@ -19,12 +21,15 @@ public class VentanaPrincipal extends JFrame {
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel panelContenido = new JPanel(cardLayout);
+    private final GestorEntidades gestorEntidades = new GestorEntidades();
+    private final PanelInicio panelInicio = new PanelInicio(gestorEntidades, this::mostrarVista);
+    private final MenuLateral menuLateral = new MenuLateral(this::mostrarVista);
 
     public VentanaPrincipal() {
         configurarVentana();
         configurarDistribucion();
         configurarVistas();
-        mostrarVista("INICIO");
+        mostrarVista(Vista.INICIO);
     }
 
     private void configurarVentana() {
@@ -39,17 +44,16 @@ public class VentanaPrincipal extends JFrame {
     private void configurarDistribucion() {
         setLayout(new BorderLayout());
 
-        MenuLateral menuLateral = new MenuLateral(this::mostrarVista);
         add(menuLateral, BorderLayout.WEST);
         add(panelContenido, BorderLayout.CENTER);
     }
 
     private void configurarVistas() {
-        panelContenido.add(crearVistaProvisional("Inicio"), "INICIO");
-        panelContenido.add(crearVistaProvisional("Registro"), "REGISTRO");
-        panelContenido.add(crearVistaProvisional("Entidades"), "ENTIDADES");
-        panelContenido.add(crearVistaProvisional("Indicadores"), "INDICADORES");
-        panelContenido.add(crearVistaProvisional("Acerca de"), "ACERCA_DE");
+        panelContenido.add(panelInicio, Vista.INICIO.name());
+        panelContenido.add(new PanelRegistro(gestorEntidades), Vista.REGISTRO.name());
+        panelContenido.add(crearVistaProvisional("Entidades"), Vista.ENTIDADES.name());
+        panelContenido.add(crearVistaProvisional("Indicadores"), Vista.INDICADORES.name());
+        panelContenido.add(crearVistaProvisional("Acerca de"), Vista.ACERCA_DE.name());
     }
 
     private JPanel crearVistaProvisional(String titulo) {
@@ -63,8 +67,13 @@ public class VentanaPrincipal extends JFrame {
         return panel;
     }
 
-    private void mostrarVista(String nombreVista) {
-        cardLayout.show(panelContenido, nombreVista);
+    private void mostrarVista(Vista vista) {
+        if (vista == Vista.INICIO) {
+            panelInicio.actualizarContenido();
+        }
+
+        cardLayout.show(panelContenido, vista.name());
+        menuLateral.seleccionarVista(vista);
     }
 
 }

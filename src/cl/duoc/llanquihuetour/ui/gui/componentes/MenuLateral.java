@@ -1,7 +1,10 @@
 package cl.duoc.llanquihuetour.ui.gui.componentes;
 
 import cl.duoc.llanquihuetour.ui.gui.tema.TemaVisual;
+import cl.duoc.llanquihuetour.ui.gui.navegacion.Vista;
 
+import java.util.EnumMap;
+import java.util.Map;
 import javax.swing.JPanel;
 import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
@@ -27,7 +30,8 @@ public class MenuLateral extends JPanel {
 
     @Serial
     private static final long serialVersionUID = 1L;
-    private final Consumer<String> alNavegar;
+    private final Consumer<Vista> alNavegar;
+    private final Map<Vista, JButton> botones = new EnumMap<>(Vista.class);
     private JButton botonSeleccionado;
 
 
@@ -36,7 +40,7 @@ public class MenuLateral extends JPanel {
      *
      * @param alNavegar función que recibe el identificador de la vista seleccionada
      */
-    public MenuLateral(Consumer<String> alNavegar) {
+    public MenuLateral(Consumer<Vista> alNavegar) {
         this.alNavegar = alNavegar;
 
         configurarPanel();
@@ -86,10 +90,10 @@ public class MenuLateral extends JPanel {
      * @param tipoIcono   tipo de icono que acompaña al texto
      * @return botón de navegación configurado
      */
-    private JButton crearBoton(String texto, String nombreVista, IconoMenu.Tipo tipoIcono) {
+    private JButton crearBoton(String texto, Vista vista, IconoVectorial.Tipo tipoIcono) {
         JButton boton = new BotonRedondeado(texto);
 
-        boton.setIcon(new IconoMenu(tipoIcono, TemaVisual.TAMANIO_ICONO));
+        boton.setIcon(new IconoVectorial(tipoIcono, TemaVisual.TAMANIO_ICONO));
         boton.setIconTextGap(TemaVisual.ESPACIO_SM);
 
         boton.setFont(TemaVisual.FUENTE_BOTON);
@@ -104,10 +108,7 @@ public class MenuLateral extends JPanel {
         boton.setMaximumSize(new Dimension(Integer.MAX_VALUE, TemaVisual.ALTO_BOTON));
         boton.setPreferredSize(new Dimension(0, TemaVisual.ALTO_BOTON));
 
-        boton.addActionListener(evento -> {
-            alNavegar.accept(nombreVista);
-            seleccionarBoton(boton);
-        });
+        boton.addActionListener(evento -> alNavegar.accept(vista));
         boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         boton.addMouseListener(new MouseAdapter() {
@@ -126,7 +127,7 @@ public class MenuLateral extends JPanel {
                 }
             }
         });
-
+        botones.put(vista, boton);
         return boton;
     }
 
@@ -145,23 +146,28 @@ public class MenuLateral extends JPanel {
         botonSeleccionado.setBackground(TemaVisual.PRIMARIO);
     }
 
+    public void seleccionarVista(Vista vista) {
+        JButton boton = botones.get(vista);
+
+        if (boton != null) {
+            seleccionarBoton(boton);
+        }
+    }
+    
     private void configurarBotones() {
-        JButton botonInicio = crearBoton("Inicio", "INICIO", IconoMenu.Tipo.INICIO);
-
-        add(botonInicio);
-        seleccionarBoton(botonInicio);
-
+        add(crearBoton("Inicio", Vista.INICIO, IconoVectorial.Tipo.INICIO));
         add(Box.createVerticalStrut(TemaVisual.ESPACIO_SM));
-        add(crearBoton("Registrar", "REGISTRO", IconoMenu.Tipo.REGISTRO));
 
+        add(crearBoton("Registrar", Vista.REGISTRO, IconoVectorial.Tipo.REGISTRO));
         add(Box.createVerticalStrut(TemaVisual.ESPACIO_SM));
-        add(crearBoton("Entidades", "ENTIDADES", IconoMenu.Tipo.ENTIDADES));
 
+        add(crearBoton("Entidades", Vista.ENTIDADES, IconoVectorial.Tipo.ENTIDADES));
         add(Box.createVerticalStrut(TemaVisual.ESPACIO_SM));
-        add(crearBoton("Indicadores", "INDICADORES", IconoMenu.Tipo.INDICADORES));
 
+        add(crearBoton("Indicadores", Vista.INDICADORES, IconoVectorial.Tipo.INDICADORES));
         add(Box.createVerticalStrut(TemaVisual.ESPACIO_SM));
-        add(crearBoton("Acerca de", "ACERCA_DE", IconoMenu.Tipo.ACERCA_DE));
+
+        add(crearBoton("Acerca de", Vista.ACERCA_DE, IconoVectorial.Tipo.ACERCA_DE));
     }
 
     private void configurarPie() {

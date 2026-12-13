@@ -51,6 +51,7 @@ public final class TemaVisual {
     public static final int RADIO_BORDE = 8;
 
     public static final int TAMANIO_ICONO = 20;
+    public static final int ALTO_CAMPO = 50;
 
     /**
      * Impide la instanciación de esta clase utilitaria.

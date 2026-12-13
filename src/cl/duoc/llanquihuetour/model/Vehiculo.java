@@ -3,6 +3,8 @@ package cl.duoc.llanquihuetour.model;
 import cl.duoc.llanquihuetour.utils.Validador;
 import cl.duoc.llanquihuetour.exceptions.CampoVacioException;
 
+import java.util.Locale;
+
 /**
  * Representa un vehículo de transporte de la agencia turística.
  * <p>
@@ -10,6 +12,12 @@ import cl.duoc.llanquihuetour.exceptions.CampoVacioException;
  * e implementa {@link Registrable} para proporcionar un resumen descriptivo.
  */
 public class Vehiculo implements Registrable {
+    public static final int CAPACIDAD_MINIMA = 1;
+    public static final int CAPACIDAD_MAXIMA = 100;
+
+    private static final int LONGITUD_MAXIMA_TEXTO = 50;
+    private static final String PATRON_PATENTE = "[A-Z0-9]{5,8}";
+
     private String patente;
     private String marca;
     private String modelo;
@@ -19,10 +27,10 @@ public class Vehiculo implements Registrable {
     /**
      * Inicializa un vehículo aplicando las reglas de validación.
      *
-     * @param patente            patente obligatoria del vehículo
-     * @param marca              marca obligatoria
-     * @param modelo             modelo obligatorio
-     * @param capacidadPasajeros capacidad de pasajeros mayor que cero
+     * @param patente            patente de entre 5 y 8 caracteres alfanuméricos
+     * @param marca              marca obligatoria de hasta 50 caracteres
+     * @param modelo             modelo obligatorio de hasta 50 caracteres
+     * @param capacidadPasajeros capacidad entre 1 y 100 pasajeros
      * @param disponible         estado inicial de disponibilidad
      * @throws IllegalArgumentException si algún atributo no cumple
      *                                  las reglas de validación
@@ -40,14 +48,25 @@ public class Vehiculo implements Registrable {
     }
 
     /**
-     * Establece la patente del vehículo.
+     * Valida y normaliza la patente del vehículo a mayúsculas.
      *
-     * @param patente patente obligatoria del vehículo
-     * @throws CampoVacioException si la patente es nula,
-     *                             está vacía o contiene solo espacios
+     * @param patente patente de entre 5 y 8 caracteres alfanuméricos
+     * @throws CampoVacioException      si la patente es nula,
+     *                                  está vacía o contiene solo espacios
+     * @throws IllegalArgumentException si el formato de la patente es inválido
      */
     public final void setPatente(String patente) {
-        this.patente = Validador.validarTexto(patente, "Patente");
+        String patenteNormalizada = Validador.validarTexto(patente, "patente")
+                .strip()
+                .toUpperCase(Locale.ROOT);
+
+        if (!patenteNormalizada.matches(PATRON_PATENTE)) {
+            throw new IllegalArgumentException(
+                    "La patente debe contener entre 5 y 8 caracteres alfanuméricos."
+            );
+        }
+
+        this.patente = patenteNormalizada;
     }
 
     public String getMarca() {
@@ -57,12 +76,13 @@ public class Vehiculo implements Registrable {
     /**
      * Establece la marca del vehículo.
      *
-     * @param marca marca obligatoria del vehículo
-     * @throws CampoVacioException si la marca es nula,
-     *                             está vacía o contiene solo espacios
+     * @param marca marca obligatoria de hasta 50 caracteres
+     * @throws CampoVacioException      si la marca es nula,
+     *                                  está vacía o contiene solo espacios
+     * @throws IllegalArgumentException si supera la longitud máxima permitida
      */
     public final void setMarca(String marca) {
-        this.marca = Validador.validarTexto(marca, "Marca");
+        this.marca = validarDescripcion(marca, "marca");
     }
 
     public String getModelo() {
@@ -72,12 +92,13 @@ public class Vehiculo implements Registrable {
     /**
      * Establece el modelo del vehículo.
      *
-     * @param modelo modelo obligatorio del vehículo
-     * @throws CampoVacioException si el modelo es nulo,
-     *                             está vacío o contiene solo espacios
+     * @param modelo modelo obligatorio de hasta 50 caracteres
+     * @throws CampoVacioException      si el modelo es nulo,
+     *                                  está vacío o contiene solo espacios
+     * @throws IllegalArgumentException si supera la longitud máxima permitida
      */
     public final void setModelo(String modelo) {
-        this.modelo = Validador.validarTexto(modelo, "Modelo");
+        this.modelo = validarDescripcion(modelo, "modelo");
     }
 
     public int getCapacidadPasajeros() {
@@ -87,11 +108,19 @@ public class Vehiculo implements Registrable {
     /**
      * Establece la capacidad de pasajeros del vehículo.
      *
-     * @param capacidadPasajeros capacidad mayor que cero
-     * @throws IllegalArgumentException si la capacidad no es positiva
+     * @param capacidadPasajeros capacidad entre {@link #CAPACIDAD_MINIMA}
+     *                           y {@link #CAPACIDAD_MAXIMA}
+     * @throws IllegalArgumentException si la capacidad está fuera del rango permitido
      */
     public final void setCapacidadPasajeros(int capacidadPasajeros) {
-        this.capacidadPasajeros = Validador.validarPositivo(capacidadPasajeros, "Capacidad de pasajeros");
+        if (capacidadPasajeros < CAPACIDAD_MINIMA || capacidadPasajeros > CAPACIDAD_MAXIMA) {
+            throw new IllegalArgumentException(
+                    "La capacidad de pasajeros debe estar entre "
+                            + CAPACIDAD_MINIMA + " y " + CAPACIDAD_MAXIMA + "."
+            );
+        }
+
+        this.capacidadPasajeros = capacidadPasajeros;
     }
 
     public boolean isDisponible() {
@@ -105,6 +134,19 @@ public class Vehiculo implements Registrable {
      */
     public final void setDisponible(boolean disponible) {
         this.disponible = disponible;
+    }
+
+    private String validarDescripcion(String valor, String campo) {
+        String texto = Validador.validarTexto(valor, campo).strip();
+
+        if (texto.length() > LONGITUD_MAXIMA_TEXTO) {
+            throw new IllegalArgumentException(
+                    "El campo " + campo + " no puede superar los "
+                            + LONGITUD_MAXIMA_TEXTO + " caracteres."
+            );
+        }
+
+        return texto;
     }
 
     /**
