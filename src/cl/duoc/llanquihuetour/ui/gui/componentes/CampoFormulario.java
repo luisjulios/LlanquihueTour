@@ -6,6 +6,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.text.AbstractDocument;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Insets;
@@ -19,7 +20,7 @@ import java.util.Objects;
  * Aplica una configuración visual uniforme a los campos
  * de los formularios y facilita su accesibilidad.
  */
-public class CampoFormulario extends JPanel {
+public final class CampoFormulario extends JPanel {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -46,6 +47,35 @@ public class CampoFormulario extends JPanel {
         add(etiqueta, BorderLayout.NORTH);
         configurarCampo(campo);
         add(campo, BorderLayout.CENTER);
+    }
+
+    /**
+     * Construye un campo de texto limitado sin restringir sus caracteres.
+     *
+     * @param texto etiqueta del campo
+     * @param campo control de texto
+     * @param longitudMaxima longitud máxima positiva
+     * @throws NullPointerException si la etiqueta o el control son nulos
+     * @throws IllegalArgumentException si la longitud no es positiva
+     */
+    public CampoFormulario(String texto, JTextField campo, int longitudMaxima) {
+        this(texto, campo, longitudMaxima, null);
+    }
+
+    /**
+     * Construye un campo con restricciones de longitud y caracteres.
+     * Utiliza el documento estándar de Swing para cubrir escritura, pegado y reemplazo.
+     *
+     * @param texto etiqueta del campo
+     * @param campo control de texto con un documento derivado de AbstractDocument
+     * @param longitudMaxima longitud máxima positiva
+     * @param patron expresión regular admitida, o null para no restringir caracteres
+     * @throws NullPointerException si la etiqueta o el control son nulos
+     * @throws IllegalArgumentException si la longitud o el patrón no son válidos
+     */
+    public CampoFormulario(String texto, JTextField campo, int longitudMaxima, String patron) {
+        this(texto, campo);
+        ((AbstractDocument) campo.getDocument()).setDocumentFilter(new FiltroTexto(longitudMaxima, patron));
     }
 
     private void configurarCampo(JComponent campo) {

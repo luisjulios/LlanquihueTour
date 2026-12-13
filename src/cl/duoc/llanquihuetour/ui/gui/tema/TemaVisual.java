@@ -42,7 +42,7 @@ public final class TemaVisual {
 
     //DIMENSIONES
     public static final int ANCHO_VENTANA = 1200;
-    public static final int ALTO_VENTANA = 800;
+    public static final int ALTO_VENTANA = 1200;
     public static final int ANCHO_MINIMO_VENTANA = 1000;
     public static final int ALTO_MINIMO_VENTANA = 650;
     public static final int ANCHO_MENU_LATERAL = 220;

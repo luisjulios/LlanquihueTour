@@ -22,14 +22,14 @@ public class GuiaTuristico extends Empleado implements Registrable {
      * Inicializa un guía turístico con sus datos personales,
      * laborales y profesionales, aplicando las reglas de validación.
      *
-     * @param nombreCompleto   nombre obligatorio del guía
-     * @param email            correo electrónico
-     * @param telefono         teléfono de contacto
+     * @param nombreCompleto   nombre obligatorio del guía de hasta 50 caracteres
+     * @param email            correo obligatorio de hasta 50 caracteres que contenga {@code @}
+     * @param telefono         teléfono obligatorio de hasta 9 dígitos
      * @param direccion        dirección no nula
      * @param fechaIngreso     fecha de ingreso válida y no futura
      * @param activo           estado inicial del guía
-     * @param especialidad     especialidad turística obligatoria
-     * @param idiomas          lista no vacía de idiomas válidos
+     * @param especialidad     especialidad turística obligatoria de hasta 50 caracteres
+     * @param idiomas          lista no vacía de idiomas válidos, hasta 50 caracteres contando las comas
      * @param aniosExperiencia años de experiencia no negativos
      * @throws IllegalArgumentException si algún atributo no cumple
      *                                  las reglas de validación
@@ -48,11 +48,12 @@ public class GuiaTuristico extends Empleado implements Registrable {
     /**
      * Establece la especialidad del guía.
      *
-     * @param especialidad Debe ser un string
+     * @param especialidad texto obligatorio de hasta 50 caracteres
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException Si no tiene un valor válido.
+     * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setEspecialidad(String especialidad) {
-        this.especialidad = Validador.validarTexto(especialidad, "Especialidad");
+        this.especialidad = Validador.validarTexto(especialidad, "Especialidad", Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
     public List<String> getIdiomas() {
@@ -61,10 +62,11 @@ public class GuiaTuristico extends Empleado implements Registrable {
 
     /**
      * Establece los idiomas del guía mediante una copia inmodificable.
+     * La lista completa, unida por comas sin espacios añadidos, admite hasta 50 caracteres.
      *
-     * @param idiomas lista no vacía de idiomas válidos
+     * @param idiomas lista no vacía de idiomas válidos, hasta 50 caracteres contando las comas
      * @throws IllegalArgumentException si la lista es nula,
-     *                                  está vacía o contiene idiomas inválidos
+     *                                  está vacía, contiene idiomas inválidos o supera la longitud máxima
      */
     public final void setIdiomas(List<String> idiomas) {
         if (idiomas == null || idiomas.isEmpty()) {
@@ -73,6 +75,7 @@ public class GuiaTuristico extends Empleado implements Registrable {
 
         idiomas.forEach(idioma -> Validador.validarTexto(idioma, "Idioma"));
 
+        Validador.validarTexto(String.join(",", idiomas), "Idiomas", Validador.LONGITUD_MAXIMA_TEXTO);
         this.idiomas = List.copyOf(idiomas);
     }
 

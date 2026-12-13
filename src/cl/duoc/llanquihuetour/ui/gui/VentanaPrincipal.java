@@ -13,14 +13,15 @@ import java.io.Serial;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
-import javax.swing.JLabel;
 
-public class VentanaPrincipal extends JFrame {
+public final class VentanaPrincipal extends JFrame {
     @Serial
     private static final long serialVersionUID = 1L;
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel panelContenido = new JPanel(cardLayout);
+    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades = new GestorEntidades();
     private final PanelInicio panelInicio = new PanelInicio(gestorEntidades, this::mostrarVista);
     private final MenuLateral menuLateral = new MenuLateral(this::mostrarVista);
@@ -51,20 +52,6 @@ public class VentanaPrincipal extends JFrame {
     private void configurarVistas() {
         panelContenido.add(panelInicio, Vista.INICIO.name());
         panelContenido.add(new PanelRegistro(gestorEntidades), Vista.REGISTRO.name());
-        panelContenido.add(crearVistaProvisional("Entidades"), Vista.ENTIDADES.name());
-        panelContenido.add(crearVistaProvisional("Indicadores"), Vista.INDICADORES.name());
-        panelContenido.add(crearVistaProvisional("Acerca de"), Vista.ACERCA_DE.name());
-    }
-
-    private JPanel crearVistaProvisional(String titulo) {
-        JPanel panel = new JPanel();
-
-        JLabel etiquetaTitulo = new JLabel(titulo);
-        etiquetaTitulo.setFont(TemaVisual.FUENTE_TITULO);
-
-        panel.add(etiquetaTitulo);
-
-        return panel;
     }
 
     private void mostrarVista(Vista vista) {

@@ -19,7 +19,7 @@ import java.util.Objects;
  * Delega el comportamiento de los botones mediante acciones
  * proporcionadas externamente, sin depender del modelo de negocio.
  */
-public class AccionesFormulario extends JPanel {
+public final class AccionesFormulario extends JPanel {
 
     @Serial
     private static final long serialVersionUID = 1L;

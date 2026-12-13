@@ -7,6 +7,7 @@ import cl.duoc.llanquihuetour.ui.gui.componentes.CampoFormulario;
 import cl.duoc.llanquihuetour.ui.gui.componentes.IconoVectorial;
 import cl.duoc.llanquihuetour.ui.gui.componentes.PanelRedondeado;
 import cl.duoc.llanquihuetour.ui.gui.tema.TemaVisual;
+import cl.duoc.llanquihuetour.utils.Validador;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -16,6 +17,7 @@ import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
@@ -34,12 +36,16 @@ import java.util.Objects;
  * Permite capturar los datos del vehículo, gestionar su disponibilidad
  * y registrar la entidad mediante un gestor compartido.
  * Delega las validaciones de negocio al modelo {@link Vehiculo}.
+ * El contenido admite desplazamiento vertical para conservar la altura
+ * de los campos en el tamaño mínimo de la ventana.
  */
-public class FormularioVehiculo extends PanelRedondeado {
+public final class FormularioVehiculo extends PanelRedondeado {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
+    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades;
 
     private final JTextField campoPatente = new JTextField();
@@ -145,7 +151,17 @@ public class FormularioVehiculo extends PanelRedondeado {
         contenido.add(campoDisponible);
         contenido.add(Box.createVerticalGlue());
 
-        add(contenido, BorderLayout.CENTER);
+        JPanel contenedor = new JPanel(new BorderLayout());
+        contenedor.setOpaque(false);
+        contenedor.setMinimumSize(new Dimension(0, 0));
+        contenedor.add(contenido, BorderLayout.NORTH);
+
+        JScrollPane desplazamiento = new JScrollPane(contenedor);
+        desplazamiento.setBorder(BorderFactory.createEmptyBorder());
+        desplazamiento.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        desplazamiento.getViewport().setBackground(TemaVisual.SUPERFICIE);
+        desplazamiento.getVerticalScrollBar().setUnitIncrement(TemaVisual.ESPACIO_MD);
+        add(desplazamiento, BorderLayout.CENTER);
     }
 
     private void configurarAcciones() {
@@ -171,9 +187,9 @@ public class FormularioVehiculo extends PanelRedondeado {
         JPanel campos = new JPanel(new GridLayout(2, 2, TemaVisual.ESPACIO_LG, TemaVisual.ESPACIO_LG));
         campos.setOpaque(false);
 
-        campos.add(new CampoFormulario("Patente", campoPatente));
-        campos.add(new CampoFormulario("Marca", campoMarca));
-        campos.add(new CampoFormulario("Modelo", campoModelo));
+        campos.add(new CampoFormulario("Patente", campoPatente, Vehiculo.LONGITUD_MAXIMA_PATENTE, Vehiculo.PATRON_CARACTERES_PATENTE));
+        campos.add(new CampoFormulario("Marca", campoMarca, Validador.LONGITUD_MAXIMA_TEXTO));
+        campos.add(new CampoFormulario("Modelo", campoModelo, Validador.LONGITUD_MAXIMA_TEXTO));
         campos.add(new CampoFormulario("Capacidad de pasajeros", campoCapacidad));
 
         return campos;
@@ -181,19 +197,21 @@ public class FormularioVehiculo extends PanelRedondeado {
 
     private void registrarVehiculo() {
         try {
+            // El formato del spinner puede aceptar parcialmente decimales o texto adicional.
+            int capacidad = Integer.parseInt(editorCapacidad.getText().strip());
             campoCapacidad.commitEdit();
 
             Vehiculo vehiculo = new Vehiculo(
                     campoPatente.getText().strip(),
                     campoMarca.getText().strip(),
                     campoModelo.getText().strip(),
-                    (Integer) campoCapacidad.getValue(),
+                    capacidad,
                     campoDisponible.isSelected()
             );
 
             gestorEntidades.agregarEntidad(vehiculo);
 
-        } catch (ParseException excepcion) {
+        } catch (ParseException | NumberFormatException excepcion) {
             JOptionPane.showMessageDialog(
                     this,
                     "La capacidad de pasajeros debe ser un número entero entre "

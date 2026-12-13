@@ -6,6 +6,8 @@ import cl.duoc.llanquihuetour.utils.Validador;
  * Agrupa los datos obligatorios de una dirección; el número se conserva como texto.
  */
 public class Direccion {
+    public static final int LONGITUD_MAXIMA_NUMERO = 6;
+
     private String calle;
     private String numero;
     private String ciudad;
@@ -15,10 +17,10 @@ public class Direccion {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param calle  calle obligatoria
-     * @param numero número de domicilio como texto obligatorio
-     * @param ciudad ciudad obligatoria
-     * @param region región obligatoria
+     * @param calle  calle obligatoria de hasta 50 caracteres
+     * @param numero número obligatorio de hasta 6 dígitos, conservado como texto
+     * @param ciudad ciudad obligatoria de hasta 50 caracteres
+     * @param region región obligatoria de hasta 50 caracteres
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
     public Direccion(String calle, String numero, String ciudad, String region) {
@@ -33,13 +35,14 @@ public class Direccion {
     }
 
     /**
-     * Establece la calle obligatoria.
+     * Establece la calle obligatoria de hasta 50 caracteres.
      *
      * @param calle nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setCalle(String calle) {
-        this.calle = Validador.validarTexto(calle, "calle");
+        this.calle = Validador.validarTexto(calle, "calle", Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
     public String getNumero() {
@@ -47,13 +50,14 @@ public class Direccion {
     }
 
     /**
-     * Establece el número como texto obligatorio, sin exigir un formato numérico.
+     * Establece el número como texto obligatorio, de hasta 6 dígitos.
      *
      * @param numero nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     * @throws IllegalArgumentException si excede 6 dígitos o contiene otros caracteres
      */
     public final void setNumero(String numero) {
-        this.numero = Validador.validarTexto(numero, "numero");
+        this.numero = Validador.validarDigitos(numero, "número de domicilio", LONGITUD_MAXIMA_NUMERO);
     }
 
     public String getCiudad() {
@@ -61,13 +65,14 @@ public class Direccion {
     }
 
     /**
-     * Establece la ciudad obligatoria.
+     * Establece la ciudad obligatoria de hasta 50 caracteres.
      *
      * @param ciudad nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setCiudad(String ciudad) {
-        this.ciudad = Validador.validarTexto(ciudad, "ciudad");
+        this.ciudad = Validador.validarTexto(ciudad, "ciudad", Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
     public String getRegion() {
@@ -75,13 +80,14 @@ public class Direccion {
     }
 
     /**
-     * Establece la región obligatoria.
+     * Establece la región obligatoria de hasta 50 caracteres.
      *
      * @param region nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setRegion(String region) {
-        this.region = Validador.validarTexto(region, "region");
+        this.region = Validador.validarTexto(region, "region", Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
     @Override

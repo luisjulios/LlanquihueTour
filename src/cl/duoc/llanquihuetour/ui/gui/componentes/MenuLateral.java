@@ -5,6 +5,7 @@ import cl.duoc.llanquihuetour.ui.gui.navegacion.Vista;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Objects;
 import javax.swing.JPanel;
 import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
@@ -26,11 +27,15 @@ import java.awt.event.MouseEvent;
  * Organiza las opciones de navegación, administra su estado visual
  * y comunica los cambios de vista mediante una función de callback.
  */
-public class MenuLateral extends JPanel {
+public final class MenuLateral extends JPanel {
 
     @Serial
     private static final long serialVersionUID = 1L;
+    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    @SuppressWarnings("serial")
     private final Consumer<Vista> alNavegar;
+    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    @SuppressWarnings("serial")
     private final Map<Vista, JButton> botones = new EnumMap<>(Vista.class);
     private JButton botonSeleccionado;
 
@@ -39,9 +44,10 @@ public class MenuLateral extends JPanel {
      * Crea el menú lateral y configura sus componentes visuales.
      *
      * @param alNavegar función que recibe el identificador de la vista seleccionada
+     * @throws NullPointerException si la acción de navegación es nula
      */
     public MenuLateral(Consumer<Vista> alNavegar) {
-        this.alNavegar = alNavegar;
+        this.alNavegar = Objects.requireNonNull(alNavegar, "La acción de navegación no puede ser nula");
 
         configurarPanel();
         configurarEncabezado();
@@ -85,9 +91,9 @@ public class MenuLateral extends JPanel {
      * Crea un botón de navegación con icono, estilo personalizado
      * y eventos de interacción.
      *
-     * @param texto       texto visible del botón
-     * @param nombreVista identificador de la vista asociada
-     * @param tipoIcono   tipo de icono que acompaña al texto
+     * @param texto     texto visible del botón
+     * @param vista     identificador de la vista asociada
+     * @param tipoIcono tipo de icono que acompaña al texto
      * @return botón de navegación configurado
      */
     private JButton crearBoton(String texto, Vista vista, IconoVectorial.Tipo tipoIcono) {
@@ -158,16 +164,7 @@ public class MenuLateral extends JPanel {
         add(crearBoton("Inicio", Vista.INICIO, IconoVectorial.Tipo.INICIO));
         add(Box.createVerticalStrut(TemaVisual.ESPACIO_SM));
 
-        add(crearBoton("Registrar", Vista.REGISTRO, IconoVectorial.Tipo.REGISTRO));
-        add(Box.createVerticalStrut(TemaVisual.ESPACIO_SM));
-
-        add(crearBoton("Entidades", Vista.ENTIDADES, IconoVectorial.Tipo.ENTIDADES));
-        add(Box.createVerticalStrut(TemaVisual.ESPACIO_SM));
-
-        add(crearBoton("Indicadores", Vista.INDICADORES, IconoVectorial.Tipo.INDICADORES));
-        add(Box.createVerticalStrut(TemaVisual.ESPACIO_SM));
-
-        add(crearBoton("Acerca de", Vista.ACERCA_DE, IconoVectorial.Tipo.ACERCA_DE));
+        add(crearBoton("Registrar entidad", Vista.REGISTRO, IconoVectorial.Tipo.REGISTRO));
     }
 
     private void configurarPie() {

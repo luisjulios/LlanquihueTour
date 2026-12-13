@@ -11,7 +11,7 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.io.Serial;
 
-public class TarjetaIndicador extends PanelRedondeado {
+public final class TarjetaIndicador extends PanelRedondeado {
     @Serial
     private static final long serialVersionUID = 1L;
 

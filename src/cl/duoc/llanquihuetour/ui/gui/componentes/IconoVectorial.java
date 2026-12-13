@@ -12,21 +12,19 @@ import java.awt.geom.Path2D;
 import java.util.Objects;
 
 /**
- * Representa un icono vectorial para las opciones del menú lateral.
+ * Representa un icono vectorial para la navegación, los formularios y los indicadores.
  * Utiliza Java 2D para dibujar figuras escalables sin depender
  * de imágenes ni bibliotecas externas.
  */
 public final class IconoVectorial implements Icon {
 
     /**
-     * Define los tipos de iconos disponibles para la navegación.
+     * Define los tipos de iconos disponibles para los componentes gráficos.
      */
     public enum Tipo {
         INICIO,
         REGISTRO,
         ENTIDADES,
-        INDICADORES,
-        ACERCA_DE,
         TRANSPORTE,
         COLABORADORES
     }
@@ -86,8 +84,6 @@ public final class IconoVectorial implements Icon {
                 case INICIO -> dibujarInicio(g2);
                 case REGISTRO -> dibujarRegistro(g2);
                 case ENTIDADES -> dibujarEntidades(g2);
-                case INDICADORES -> dibujarIndicadores(g2);
-                case ACERCA_DE -> dibujarAcercaDe(g2);
                 case TRANSPORTE -> dibujarTransporte(g2);
                 case COLABORADORES -> dibujarColaboradores(g2);
             }
@@ -123,18 +119,6 @@ public final class IconoVectorial implements Icon {
         g2.drawArc(13, 3, 7, 7, -90, 180);
         g2.drawArc(14, 13, 8, 12, 0, 90);
         g2.drawLine(22, 19, 22, 21);
-    }
-
-    private void dibujarIndicadores(Graphics2D g2) {
-        g2.drawRoundRect(3, 13, 4, 8, 2, 2);
-        g2.drawRoundRect(10, 8, 4, 13, 2, 2);
-        g2.drawRoundRect(17, 3, 4, 18, 2, 2);
-    }
-
-    private void dibujarAcercaDe(Graphics2D g2) {
-        g2.drawOval(3, 3, 18, 18);
-        g2.fillOval(11, 7, 2, 2);
-        g2.drawLine(12, 11, 12, 17);
     }
 
     private void dibujarTransporte(Graphics2D g2) {

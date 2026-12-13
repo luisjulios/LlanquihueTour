@@ -13,6 +13,8 @@ public class PanelRedondeado extends JPanel {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    // Configuración estándar de Swing; las subclases no redefinen estos métodos.
+    @SuppressWarnings("this-escape")
     public PanelRedondeado() {
         setOpaque(false);
         setBackground(TemaVisual.SUPERFICIE);

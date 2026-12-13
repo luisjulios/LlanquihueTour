@@ -29,17 +29,21 @@ import java.util.function.Consumer;
 /**
  * Representa la vista principal del sistema de gestión turística.
  * <p>
- * Presenta los indicadores operativos, los accesos rápidos y los
+ * Presenta los indicadores operativos, el acceso al registro y los
  * resúmenes de las entidades registradas en el sistema.
  * <p>
  * Utiliza un gestor de entidades compartido y delega las solicitudes
  * de navegación mediante una acción proporcionada externamente.
  */
-public class PanelInicio extends JPanel {
+public final class PanelInicio extends JPanel {
 
     @Serial
     private static final long serialVersionUID = 1L;
+    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades;
+    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    @SuppressWarnings("serial")
     private final Consumer<Vista> alNavegar;
 
     private final TarjetaIndicador tarjetaGuias = new TarjetaIndicador(
@@ -177,12 +181,10 @@ public class PanelInicio extends JPanel {
         titulo.setFont(TemaVisual.FUENTE_SUBTITULO);
         titulo.setForeground(TemaVisual.TEXTO);
 
-        JPanel botones = new JPanel(new GridLayout(1, 3, TemaVisual.ESPACIO_MD, 0));
+        JPanel botones = new JPanel(new GridLayout(1, 1, TemaVisual.ESPACIO_MD, 0));
         botones.setOpaque(false);
 
-        botones.add(crearBotonAccesoRapido("Registrar entidad", Vista.REGISTRO, IconoVectorial.Tipo.REGISTRO, true));
-        botones.add(crearBotonAccesoRapido("Consultar entidades", Vista.ENTIDADES, IconoVectorial.Tipo.ENTIDADES, false));
-        botones.add(crearBotonAccesoRapido("Ver indicadores", Vista.INDICADORES, IconoVectorial.Tipo.INDICADORES, false));
+        botones.add(crearBotonAccesoRapido("Registrar entidad", Vista.REGISTRO, IconoVectorial.Tipo.REGISTRO));
 
         panel.add(titulo, BorderLayout.NORTH);
         panel.add(botones, BorderLayout.CENTER);
@@ -262,7 +264,7 @@ public class PanelInicio extends JPanel {
         return desplazamiento;
     }
     
-    private JButton crearBotonAccesoRapido(String texto, Vista vista, IconoVectorial.Tipo tipoIcono, boolean principal) {
+    private JButton crearBotonAccesoRapido(String texto, Vista vista, IconoVectorial.Tipo tipoIcono) {
         JButton boton = new BotonRedondeado(texto);
 
         boton.setBorder(BorderFactory.createEmptyBorder(
@@ -273,8 +275,8 @@ public class PanelInicio extends JPanel {
         ));
 
         boton.setFont(TemaVisual.FUENTE_BOTON);
-        boton.setBackground(principal ? TemaVisual.PRIMARIO : TemaVisual.PRIMARIO_CLARO);
-        boton.setForeground(principal ? TemaVisual.SUPERFICIE : TemaVisual.PRIMARIO);
+        boton.setBackground(TemaVisual.PRIMARIO);
+        boton.setForeground(TemaVisual.SUPERFICIE);
         boton.setIcon(new IconoVectorial(tipoIcono, TemaVisual.TAMANIO_ICONO));
         boton.setIconTextGap(TemaVisual.ESPACIO_SM);
         boton.setPreferredSize(new Dimension(

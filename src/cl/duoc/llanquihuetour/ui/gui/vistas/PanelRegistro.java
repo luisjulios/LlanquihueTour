@@ -7,6 +7,8 @@ import cl.duoc.llanquihuetour.ui.gui.componentes.BotonRedondeado;
 import cl.duoc.llanquihuetour.ui.gui.componentes.PanelRedondeado;
 import cl.duoc.llanquihuetour.ui.gui.formularios.TipoEntidad;
 import cl.duoc.llanquihuetour.ui.gui.formularios.FormularioVehiculo;
+import cl.duoc.llanquihuetour.ui.gui.formularios.FormularioGuiaTuristico;
+import cl.duoc.llanquihuetour.ui.gui.formularios.FormularioColaboradorExterno;
 
 import javax.swing.JButton;
 import java.awt.CardLayout;
@@ -25,17 +27,30 @@ import java.awt.BorderLayout;
 import java.io.Serial;
 import java.util.Objects;
 
-public class PanelRegistro extends JPanel {
+/**
+ * Presenta los tres formularios de registro con un gestor de entidades compartido.
+ */
+public final class PanelRegistro extends JPanel {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
+    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades;
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel panelFormularios = new JPanel(cardLayout);
+    // Referencia de sesión: los componentes gráficos no se persisten mediante serialización.
+    @SuppressWarnings("serial")
     private final Map<TipoEntidad, JButton> botones = new EnumMap<>(TipoEntidad.class);
 
 
+    /**
+     * Construye el selector y los formularios de las entidades registrables.
+     *
+     * @param gestorEntidades gestor compartido durante la sesión
+     * @throws NullPointerException si el gestor es nulo
+     */
     public PanelRegistro(GestorEntidades gestorEntidades) {
         this.gestorEntidades = Objects.requireNonNull(gestorEntidades, "El gestor de entidades no puede ser nulo");
 
@@ -84,9 +99,10 @@ public class PanelRegistro extends JPanel {
 
         panelFormularios.setOpaque(false);
 
-        panelFormularios.add(crearFormularioProvisional(), TipoEntidad.GUIA_TURISTICO.name());
+        panelFormularios.add(new FormularioGuiaTuristico(gestorEntidades), TipoEntidad.GUIA_TURISTICO.name());
         panelFormularios.add(new FormularioVehiculo(gestorEntidades), TipoEntidad.VEHICULO.name());
-        panelFormularios.add(crearFormularioProvisional(), TipoEntidad.COLABORADOR_EXTERNO.name());
+
+        panelFormularios.add(new FormularioColaboradorExterno(gestorEntidades), TipoEntidad.COLABORADOR_EXTERNO.name());
 
         contenido.add(crearSelectorEntidades(), BorderLayout.NORTH);
         contenido.add(panelFormularios, BorderLayout.CENTER);
@@ -138,15 +154,10 @@ public class PanelRegistro extends JPanel {
 
         selector.add(crearBotonSelector("Guía turístico", TipoEntidad.GUIA_TURISTICO, IconoVectorial.Tipo.ENTIDADES));
         selector.add(crearBotonSelector("Vehículo", TipoEntidad.VEHICULO, IconoVectorial.Tipo.TRANSPORTE));
+
         selector.add(crearBotonSelector("Colaborador externo", TipoEntidad.COLABORADOR_EXTERNO, IconoVectorial.Tipo.COLABORADORES));
 
         return selector;
-    }
-
-    private JPanel crearFormularioProvisional() {
-        JPanel panel = new PanelRedondeado();
-
-        return panel;
     }
 
     private void mostrarFormulario(TipoEntidad tipo) {

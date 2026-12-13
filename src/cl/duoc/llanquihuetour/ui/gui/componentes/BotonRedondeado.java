@@ -14,7 +14,7 @@ import java.awt.BasicStroke;
  * Conserva el comportamiento estándar de JButton y adapta su apariencia
  * al tema visual de la aplicación.
  */
-public class BotonRedondeado extends JButton {
+public final class BotonRedondeado extends JButton {
 
     @Serial
     private static final long serialVersionUID = 1L;

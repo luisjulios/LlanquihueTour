@@ -12,9 +12,9 @@ public class Empleado extends Persona {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param nombreCompleto nombre obligatorio
-     * @param email          correo obligatorio que contenga {@code @}
-     * @param telefono       teléfono obligatorio, sin validación de formato
+     * @param nombreCompleto nombre obligatorio de hasta 50 caracteres
+     * @param email          correo obligatorio de hasta 50 caracteres que contenga {@code @}
+     * @param telefono       teléfono obligatorio de hasta 9 dígitos
      * @param direccion      dirección no nula, almacenada por referencia
      * @param fechaIngreso   fecha no nula ni posterior a hoy
      * @param activo         estado inicial del empleado

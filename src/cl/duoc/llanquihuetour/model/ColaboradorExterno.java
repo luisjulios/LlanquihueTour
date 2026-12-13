@@ -22,12 +22,12 @@ public class ColaboradorExterno extends Persona implements Registrable {
      * Inicializa un colaborador externo con sus datos personales
      * y profesionales, aplicando las reglas de validación.
      *
-     * @param nombreCompleto    nombre obligatorio del colaborador
-     * @param email             correo electrónico
-     * @param telefono          teléfono de contacto
+     * @param nombreCompleto    nombre obligatorio del colaborador de hasta 50 caracteres
+     * @param email             correo obligatorio de hasta 50 caracteres que contenga {@code @}
+     * @param telefono          teléfono obligatorio de hasta 9 dígitos
      * @param direccion         dirección no nula
-     * @param especialidad      especialidad profesional obligatoria
-     * @param empresa           empresa a la que pertenece
+     * @param especialidad      especialidad profesional obligatoria de hasta 50 caracteres
+     * @param empresa           empresa obligatoria de hasta 50 caracteres
      * @param tarifaPorServicio tarifa por servicio en pesos chilenos,
      *                          mayor que cero
      * @param disponible        estado inicial de disponibilidad
@@ -49,12 +49,13 @@ public class ColaboradorExterno extends Persona implements Registrable {
     /**
      * Establece la especialidad profesional del colaborador externo.
      *
-     * @param especialidad especialidad profesional obligatoria
+     * @param especialidad especialidad profesional obligatoria de hasta 50 caracteres
      * @throws CampoVacioException si la especialidad es nula,
      *                             está vacía o contiene solo espacios
+     * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setEspecialidad(String especialidad) {
-        this.especialidad = Validador.validarTexto(especialidad, "Especialidad");
+        this.especialidad = Validador.validarTexto(especialidad, "Especialidad", Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
     public String getEmpresa() {
@@ -64,12 +65,13 @@ public class ColaboradorExterno extends Persona implements Registrable {
     /**
      * Establece la empresa a la que pertenece el colaborador externo.
      *
-     * @param empresa nombre obligatorio de la empresa
+     * @param empresa nombre obligatorio de la empresa de hasta 50 caracteres
      * @throws CampoVacioException si la empresa es nula,
      *                             está vacía o contiene solo espacios
+     * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setEmpresa(String empresa) {
-        this.empresa = Validador.validarTexto(empresa, "Empresa");
+        this.empresa = Validador.validarTexto(empresa, "Empresa", Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
     public int getTarifaPorServicio() {

@@ -15,8 +15,9 @@ public class Vehiculo implements Registrable {
     public static final int CAPACIDAD_MINIMA = 1;
     public static final int CAPACIDAD_MAXIMA = 100;
 
-    private static final int LONGITUD_MAXIMA_TEXTO = 50;
-    private static final String PATRON_PATENTE = "[A-Z0-9]{5,8}";
+    public static final int LONGITUD_MAXIMA_PATENTE = 8;
+    public static final String PATRON_CARACTERES_PATENTE = "[A-Za-z0-9]+";
+    private static final String PATRON_PATENTE = "[A-Z0-9]{5," + LONGITUD_MAXIMA_PATENTE + "}";
 
     private String patente;
     private String marca;
@@ -139,14 +140,7 @@ public class Vehiculo implements Registrable {
     private String validarDescripcion(String valor, String campo) {
         String texto = Validador.validarTexto(valor, campo).strip();
 
-        if (texto.length() > LONGITUD_MAXIMA_TEXTO) {
-            throw new IllegalArgumentException(
-                    "El campo " + campo + " no puede superar los "
-                            + LONGITUD_MAXIMA_TEXTO + " caracteres."
-            );
-        }
-
-        return texto;
+        return Validador.validarTexto(texto, campo, Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
     /**

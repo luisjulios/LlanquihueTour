@@ -4,9 +4,11 @@ import cl.duoc.llanquihuetour.utils.Validador;
 
 /**
  * Encapsula los datos de contacto de una persona y una dirección no nula.
- * La validación del correo exige únicamente que contenga el carácter {@code @}.
+ * El correo admite hasta 50 caracteres y su formato exige que contenga {@code @}.
  */
 public class Persona {
+    public static final int LONGITUD_MAXIMA_TELEFONO = 9;
+
     private String nombreCompleto;
     private String email;
     private String telefono;
@@ -15,9 +17,9 @@ public class Persona {
     /**
      * Inicializa los atributos y aplica sus reglas de validación.
      *
-     * @param nombreCompleto nombre obligatorio
-     * @param email          correo obligatorio que contenga {@code @}
-     * @param telefono       teléfono obligatorio, sin validación de formato
+     * @param nombreCompleto nombre obligatorio de hasta 50 caracteres
+     * @param email          correo obligatorio de hasta 50 caracteres que contenga {@code @}
+     * @param telefono       teléfono obligatorio de hasta 9 dígitos
      * @param direccion      dirección no nula, almacenada por referencia
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
@@ -33,13 +35,14 @@ public class Persona {
     }
 
     /**
-     * Establece el nombre obligatorio.
+     * Establece el nombre obligatorio de hasta 50 caracteres.
      *
      * @param nombreCompleto nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = Validador.validarTexto(nombreCompleto, "nombreCompleto");
+        this.nombreCompleto = Validador.validarTexto(nombreCompleto, "nombreCompleto", Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
     public String getEmail() {
@@ -47,13 +50,13 @@ public class Persona {
     }
 
     /**
-     * Establece un correo no vacío que contenga {@code @}; no valida su formato completo.
+     * Establece un correo de hasta 50 caracteres que contenga {@code @}; no valida su formato completo.
      *
      * @param email nuevo valor del atributo
-     * @throws IllegalArgumentException si el texto es nulo, está en blanco o no contiene {@code @}
+     * @throws IllegalArgumentException si el texto es nulo, está en blanco, excede 50 caracteres o no contiene {@code @}
      */
     public final void setEmail(String email) {
-        String emailValidado = Validador.validarTexto(email, "email");
+        String emailValidado = Validador.validarTexto(email, "email", Validador.LONGITUD_MAXIMA_TEXTO);
 
         if (!emailValidado.contains("@")) {
             throw new IllegalArgumentException("El email no tiene un formato válido");
@@ -66,13 +69,14 @@ public class Persona {
     }
 
     /**
-     * Establece un teléfono obligatorio, sin comprobar su formato.
+     * Establece un teléfono obligatorio de hasta 9 dígitos, sin espacios ni prefijos con signos.
      *
      * @param telefono nuevo valor del atributo
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException si el texto es nulo o está en blanco
+     * @throws IllegalArgumentException si excede 9 dígitos o contiene otros caracteres
      */
     public final void setTelefono(String telefono) {
-        this.telefono = Validador.validarTexto(telefono, "teléfono");
+        this.telefono = Validador.validarDigitos(telefono, "teléfono", LONGITUD_MAXIMA_TELEFONO);
     }
 
     /**
