@@ -54,7 +54,7 @@ public class Main {
      */
     private static int ejecutar(String[] args) {
         if (args.length == 0) {
-            return ejecutarModoInteractivo();
+            return ejecutar(new String[]{"--gui"});
         }
 
         if (args.length == 1) {
@@ -68,6 +68,7 @@ public class Main {
                     mostrarAyuda();
                     yield EXIT_SUCCESS;
                 }
+                case "--consola" -> ejecutarModoInteractivo();
                 case "--gui" -> {
                     SwingUtilities.invokeLater(() -> {
                         ConfiguracionVisual.aplicar();
@@ -153,7 +154,8 @@ public class Main {
         Consola.imprimir("""
                 Argumentos disponibles:
                 
-                  Sin argumentos  Inicia el modo interactivo.
+                  Sin argumentos  Inicia la interfaz gráfica.
+                  --consola       Inicia el modo interactivo de consola.
                   --catalogo      Muestra el catálogo de servicios turísticos.
                   --gui           Inicia la interfaz gráfica.
                   --help          Muestra esta información.
