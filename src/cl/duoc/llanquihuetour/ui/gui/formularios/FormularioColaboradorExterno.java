@@ -4,10 +4,8 @@ import cl.duoc.llanquihuetour.data.GestorEntidades;
 import cl.duoc.llanquihuetour.model.Persona;
 import cl.duoc.llanquihuetour.model.Direccion;
 import cl.duoc.llanquihuetour.model.ColaboradorExterno;
-import cl.duoc.llanquihuetour.ui.gui.componentes.AccionesFormulario;
 import cl.duoc.llanquihuetour.ui.gui.componentes.CampoFormulario;
 import cl.duoc.llanquihuetour.ui.gui.componentes.IconoVectorial;
-import cl.duoc.llanquihuetour.ui.gui.componentes.PanelRedondeado;
 import cl.duoc.llanquihuetour.ui.gui.tema.TemaVisual;
 import cl.duoc.llanquihuetour.utils.Validador;
 
@@ -16,18 +14,15 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JSeparator;
 import javax.swing.JTextField;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.io.Serial;
-import java.util.Objects;
 
 /**
  * Captura los datos del colaborador externo y registra la entidad en el gestor compartido.
@@ -35,14 +30,10 @@ import java.util.Objects;
  * las entradas cuando la conversión o validación falla.
  * El contenido se desplaza verticalmente con encabezado y acciones fijos.
  */
-public final class FormularioColaboradorExterno extends PanelRedondeado {
+public final class FormularioColaboradorExterno extends FormularioEntidad {
 
     @Serial
     private static final long serialVersionUID = 1L;
-
-    // Este componente gráfico no se serializa.
-    @SuppressWarnings("serial")
-    private final GestorEntidades gestorEntidades;
 
     private final JTextField campoNombreCompleto = new JTextField();
     private final JTextField campoEmail = new JTextField();
@@ -60,54 +51,13 @@ public final class FormularioColaboradorExterno extends PanelRedondeado {
      * @throws NullPointerException si el gestor es nulo
      */
     public FormularioColaboradorExterno(GestorEntidades gestorEntidades) {
-        this.gestorEntidades = Objects.requireNonNull(gestorEntidades, "El gestor de entidades no puede ser nulo");
-
-        configurarPanel();
-        configurarEncabezado();
-        configurarContenido();
-        configurarAcciones();
+        super(gestorEntidades);
+        construir("Información del colaborador externo", "Completa los datos personales y profesionales.",
+                IconoVectorial.Tipo.COLABORADORES, "Registrar colaborador");
     }
 
-    private void configurarPanel() {
-        setLayout(new BorderLayout(0, TemaVisual.ESPACIO_LG));
-        setBorder(BorderFactory.createEmptyBorder(
-                TemaVisual.ESPACIO_LG,
-                TemaVisual.ESPACIO_LG,
-                TemaVisual.ESPACIO_LG,
-                TemaVisual.ESPACIO_LG
-        ));
-    }
-
-    private void configurarEncabezado() {
-        JPanel encabezado = new JPanel(new BorderLayout(TemaVisual.ESPACIO_MD, 0));
-        encabezado.setOpaque(false);
-
-        JLabel icono = new JLabel(new IconoVectorial(IconoVectorial.Tipo.COLABORADORES, 32));
-        icono.setForeground(TemaVisual.PRIMARIO);
-
-        JPanel textos = new JPanel();
-        textos.setLayout(new BoxLayout(textos, BoxLayout.Y_AXIS));
-        textos.setOpaque(false);
-
-        JLabel titulo = new JLabel("Información del colaborador externo");
-        titulo.setFont(TemaVisual.FUENTE_SUBTITULO);
-        titulo.setForeground(TemaVisual.TEXTO);
-        titulo.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel descripcion = new JLabel("Completa los datos personales y profesionales.");
-        descripcion.setFont(TemaVisual.FUENTE_CUERPO);
-        descripcion.setForeground(TemaVisual.TEXTO_SECUNDARIO);
-        descripcion.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        textos.add(titulo);
-        textos.add(Box.createVerticalStrut(TemaVisual.ESPACIO_XS));
-        textos.add(descripcion);
-        encabezado.add(icono, BorderLayout.WEST);
-        encabezado.add(textos, BorderLayout.CENTER);
-        add(encabezado, BorderLayout.NORTH);
-    }
-
-    private void configurarContenido() {
+    @Override
+    protected JComponent crearContenido() {
         JPanel contenido = new JPanel();
         contenido.setLayout(new BoxLayout(contenido, BoxLayout.Y_AXIS));
         contenido.setOpaque(false);
@@ -136,36 +86,7 @@ public final class FormularioColaboradorExterno extends PanelRedondeado {
         desplazamiento.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         desplazamiento.getViewport().setBackground(TemaVisual.SUPERFICIE);
         desplazamiento.getVerticalScrollBar().setUnitIncrement(TemaVisual.ESPACIO_MD);
-        add(desplazamiento, BorderLayout.CENTER);
-    }
-
-    private void configurarAcciones() {
-        JPanel acciones = new JPanel(new BorderLayout(0, TemaVisual.ESPACIO_MD));
-        acciones.setOpaque(false);
-
-        JSeparator separador = new JSeparator();
-        separador.setForeground(TemaVisual.BORDE);
-        acciones.add(separador, BorderLayout.NORTH);
-        acciones.add(new AccionesFormulario(
-                "Registrar colaborador",
-                this::limpiarFormulario,
-                this::registrarColaboradorExterno
-        ), BorderLayout.CENTER);
-        add(acciones, BorderLayout.SOUTH);
-    }
-
-    private JPanel crearSeccion(String texto, JPanel campos) {
-        JPanel seccion = new JPanel(new BorderLayout(0, TemaVisual.ESPACIO_MD));
-        seccion.setOpaque(false);
-        seccion.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel titulo = new JLabel(texto);
-        titulo.setFont(TemaVisual.FUENTE_BOTON);
-        titulo.setForeground(TemaVisual.TEXTO);
-        seccion.add(titulo, BorderLayout.NORTH);
-        seccion.add(campos, BorderLayout.CENTER);
-        seccion.setMaximumSize(new Dimension(Integer.MAX_VALUE, seccion.getPreferredSize().height));
-        return seccion;
+        return desplazamiento;
     }
 
     private JPanel crearCamposPersonales() {
@@ -186,7 +107,8 @@ public final class FormularioColaboradorExterno extends PanelRedondeado {
         return campos;
     }
 
-    private void registrarColaboradorExterno() {
+    @Override
+    protected void registrar() {
         JComponent campoActual = campoNombreCompleto;
         try {
             String nombre = Validador.validarTexto(campoNombreCompleto.getText().strip(), "nombre completo", Validador.LONGITUD_MAXIMA_TEXTO);
@@ -225,7 +147,8 @@ public final class FormularioColaboradorExterno extends PanelRedondeado {
         limpiarFormulario();
     }
 
-    private void limpiarFormulario() {
+    @Override
+    protected void limpiarFormulario() {
         campoNombreCompleto.setText("");
         campoEmail.setText("");
         campoTelefono.setText("");
