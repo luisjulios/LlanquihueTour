@@ -59,7 +59,8 @@ reutilizables. `TemaVisual` centraliza colores, tipografías y espaciados. La GU
 
 - **Registro gráfico:** formularios para guías turísticos (datos personales, dirección y antecedentes profesionales),
   vehículos (identificación, capacidad y disponibilidad), colaboradores externos (datos personales, dirección,
-  especialidad, empresa, tarifa y disponibilidad) y clientes (datos personales y dirección). Incluyen validación, mensajes de resultado y limpieza de campos.
+  especialidad, empresa, tarifa y disponibilidad) y clientes (datos personales y dirección). Incluyen validación,
+  mensajes de resultado y limpieza de campos.
 - **Reservas:** selección de un cliente registrado y un servicio del catálogo, fecha actual o futura y cantidad
   entera positiva de participantes. El selector de clientes se actualiza al entrar al formulario y conserva la
   selección disponible. El precio por participante y el total se actualizan al cambiar servicio o cantidad.
@@ -84,7 +85,8 @@ reutilizables. `TemaVisual` centraliza colores, tipografías y espaciados. La GU
 
 Las búsquedas ignoran mayúsculas y espacios exteriores. Si no hay coincidencias, la aplicación lo informa en consola.
 
-**Archivo de empleados:** `resources/empleados.txt`, en UTF-8, con encabezado y nueve columnas separadas por punto y coma: nombre completo, email,
+**Archivo de empleados:** `resources/empleados.txt`, en UTF-8, con encabezado y nueve columnas separadas por punto y
+coma: nombre completo, email,
 teléfono, calle, número, ciudad, región, fecha de ingreso y estado activo. Contiene 12 empleados: ocho activos y cuatro
 inactivos. Las fechas usan `AAAA-MM-DD` y el estado se expresa como `true` o `false`.
 
@@ -226,19 +228,19 @@ componentes compartidos, navegación y tema visual. `Main` selecciona el modo de
 
 ### Clases principales
 
-| Clase o grupo | Responsabilidad |
-|---|---|
-| `Cliente` y `Reserva` | Datos del cliente y asociación de cliente, servicio, fecha y participantes; cálculo del importe |
-| `Registrable` y `GestorEntidades` | Contrato de resumen, colección heterogénea, consultas por tipo e indicadores |
-| `GestorServicios` | Construcción del catálogo de demostración utilizado por consola y reservas |
-| `ServicioTuristico` y subclases | Datos y validaciones comunes; especializaciones gastronómica, lacustre y cultural |
-| `FormularioEntidad` | Template Method de construcción y acciones comunes |
-| `FormularioDireccion` | Captura y validación reutilizable de la dirección |
-| `FormularioCliente` y `FormularioReserva` | Captura, validación, registro y limpieza de los nuevos tipos |
-| `PanelInicio` y `PanelRegistro` | Composición del dashboard y navegación entre formularios |
-| `TablaEntidades` | Filas, selección, estilos y apertura del detalle; recibe entidades sin conocer al gestor |
-| `DialogoDetalleEntidad` | Presentación modal del resumen con título e icono por tipo |
-| `TemaVisual` | Constantes del sistema de diseño |
+| Clase o grupo                             | Responsabilidad                                                                                 |
+|-------------------------------------------|-------------------------------------------------------------------------------------------------|
+| `Cliente` y `Reserva`                     | Datos del cliente y asociación de cliente, servicio, fecha y participantes; cálculo del importe |
+| `Registrable` y `GestorEntidades`         | Contrato de resumen, colección heterogénea, consultas por tipo e indicadores                    |
+| `GestorServicios`                         | Construcción del catálogo de demostración utilizado por consola y reservas                      |
+| `ServicioTuristico` y subclases           | Datos y validaciones comunes; especializaciones gastronómica, lacustre y cultural               |
+| `FormularioEntidad`                       | Template Method de construcción y acciones comunes                                              |
+| `FormularioDireccion`                     | Captura y validación reutilizable de la dirección                                               |
+| `FormularioCliente` y `FormularioReserva` | Captura, validación, registro y limpieza de los nuevos tipos                                    |
+| `PanelInicio` y `PanelRegistro`           | Composición del dashboard y navegación entre formularios                                        |
+| `TablaEntidades`                          | Filas, selección, estilos y apertura del detalle; recibe entidades sin conocer al gestor        |
+| `DialogoDetalleEntidad`                   | Presentación modal del resumen con título e icono por tipo                                      |
+| `TemaVisual`                              | Constantes del sistema de diseño                                                                |
 
 `TipoServicio` identifica las categorías del catálogo; `TipoEntidad` selecciona los formularios y `Vista` las
 vistas principales. Los records `InformacionServicio` y `AtributoServicio` transportan la información del catálogo
@@ -334,15 +336,15 @@ classDiagram
     Persona <|-- Cliente
     Persona <|-- ColaboradorExterno
     Empleado <|-- GuiaTuristico
-    Persona --> "1" Direccion : direccion
+    Persona --> "1" Direccion: direccion
     Registrable <|.. Cliente
     Registrable <|.. Reserva
     Registrable <|.. GuiaTuristico
     Registrable <|.. ColaboradorExterno
     Registrable <|.. Vehiculo
-    GestorEntidades --> "0..*" Registrable : entidades
-    Reserva --> "1" Cliente : cliente
-    Reserva --> "1" ServicioTuristico : servicio
+    GestorEntidades --> "0..*" Registrable: entidades
+    Reserva --> "1" Cliente: cliente
+    Reserva --> "1" ServicioTuristico: servicio
     ServicioTuristico <|-- RutaGastronomica
     ServicioTuristico <|-- PaseoLacustre
     ServicioTuristico <|-- ExcursionCultural
@@ -368,15 +370,15 @@ classDiagram
         #registrar() void
         #limpiarFormulario() void
     }
-    VentanaPrincipal --> GestorEntidades : comparte
+    VentanaPrincipal --> GestorEntidades: comparte
     VentanaPrincipal --> PanelInicio
-    VentanaPrincipal ..> PanelRegistro : crea
-    PanelInicio --> GestorEntidades : consulta
+    VentanaPrincipal ..> PanelRegistro: crea
+    PanelInicio --> GestorEntidades: consulta
     PanelInicio *-- TablaEntidades
-    TablaEntidades ..> DialogoDetalleEntidad : abre
-    DialogoDetalleEntidad ..> Registrable : mostrarResumen
+    TablaEntidades ..> DialogoDetalleEntidad: abre
+    DialogoDetalleEntidad ..> Registrable: mostrarResumen
     PanelRegistro --> GestorEntidades
-    PanelRegistro ..> FormularioEntidad : crea formularios concretos
+    PanelRegistro ..> FormularioEntidad: crea formularios concretos
     FormularioEntidad --> GestorEntidades
     FormularioEntidad <|-- FormularioGuiaTuristico
     FormularioEntidad <|-- FormularioVehiculo
@@ -411,7 +413,8 @@ cd LlanquihueTour
 3. Compila con **Build → Build Project**.
 4. Ejecuta `cl.duoc.llanquihuetour.ui.Main` desde `src/cl/duoc/llanquihuetour/ui/Main.java`.
 5. En **Run → Edit Configurations**, selecciona la configuración de `Main` y establece la raíz del proyecto como
-   **Working directory**. En **Program arguments**, deja el campo vacío o escribe `--gui` para la interfaz gráfica; usa `--consola` para
+   **Working directory**. En **Program arguments**, deja el campo vacío o escribe `--gui` para la interfaz gráfica; usa
+   `--consola` para
    la consola o utiliza `--catalogo` o `--help`. Introduce un solo argumento por ejecución.
 6. Ejecuta la configuración. En la interfaz gráfica, utiliza Inicio y Registrar entidad; en consola, selecciona las
    opciones numéricas y utiliza `0` para volver o salir.
@@ -419,8 +422,8 @@ cd LlanquihueTour
 | Argumentos     | Modo                                                                               |
 |----------------|------------------------------------------------------------------------------------|
 | `--gui`        | Abre la interfaz gráfica de registro y el panel de inicio.                         |
-| Sin argumentos | Abre la interfaz gráfica de forma predeterminada. |
-| `--consola` | Menús interactivos de empleados y servicios turísticos. |
+| Sin argumentos | Abre la interfaz gráfica de forma predeterminada.                                  |
+| `--consola`    | Menús interactivos de empleados y servicios turísticos.                            |
 | `--catalogo`   | Muestra los seis servicios mediante el recorrido polimórfico de `Main` y finaliza. |
 | `--help`       | Muestra las instrucciones de uso y finaliza.                                       |
 
@@ -481,8 +484,10 @@ archivo externo: para usar los menús de consola, ejecuta el JAR desde la raíz 
 
 ## 7. Navegación por los menús
 
-En la interfaz gráfica, selecciona **Registrar entidad**, elige Guía turístico, Vehículo, Colaborador externo, Cliente o Reserva y
-completa el formulario. Tras registrar, vuelve a **Inicio** para consultar los indicadores y la tabla actualizados. Haz doble clic en una fila para abrir su detalle.
+En la interfaz gráfica, selecciona **Registrar entidad**, elige Guía turístico, Vehículo, Colaborador externo, Cliente o
+Reserva y
+completa el formulario. Tras registrar, vuelve a **Inicio** para consultar los indicadores y la tabla actualizados. Haz
+doble clic en una fila para abrir su detalle.
 Para crear una reserva, registra primero un cliente y selecciona un servicio del catálogo.
 Cerrar la ventana finaliza la sesión y descarta los registros en memoria.
 
@@ -498,20 +503,7 @@ En consola se mantienen las siguientes opciones:
 Utiliza `0` para salir desde el menú principal. Cuando termina el flujo de entrada (EOF), la aplicación también finaliza
 de forma controlada, incluso desde un submenú o durante una solicitud de texto.
 
-## 8. Consideraciones académicas
-
-El proyecto evolucionó desde la lectura de empleados y la consulta polimórfica de servicios en consola hasta una
-interfaz gráfica modular. En la EFT incorporé clientes y reservas reutilizando la jerarquía de personas, el catálogo,
-las validaciones y la colección de entidades registrables.
-
-Apliqué Template Method para compartir la estructura de los cinco formularios y mantuve separadas la composición
-del dashboard, la tabla y el diálogo de detalle. Esta evolución integra encapsulamiento, composición de objetos,
-herencia, abstracción, interfaces, colecciones y manejo de eventos Swing, conservando las funcionalidades anteriores.
-
-El alcance sigue siendo académico: registrar y consultar información durante la sesión, con reglas de dominio
-explícitas y componentes reutilizables como base para futuras extensiones.
-
-## 9. Autor
+## 8. Autor
 
 - **Nombre:** Luis Antonio Julio Saurith.
 - **Sección:** PRY2202-004A.
