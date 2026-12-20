@@ -90,15 +90,20 @@ public class Direccion {
         this.region = Validador.validarTexto(region, "region", Validador.LONGITUD_MAXIMA_TEXTO);
     }
 
+    public String mostrarResumen() {
+        return """
+            Dirección:
+                Calle: %s
+                Número: %s
+                Ciudad: %s
+                Región: %s
+            """.formatted(calle, numero, ciudad, region);
+    }
+
     @Override
     public String toString() {
-        return """
-                Dirección:
-                    Calle: %s
-                    Número: %s
-                    Ciudad: %s
-                    Region: %s
-                """.formatted(calle, numero, ciudad, region);
+        return "Direccion{calle='%s', numero='%s', ciudad='%s', region='%s'}"
+                .formatted(calle, numero, ciudad, region);
     }
 }
 

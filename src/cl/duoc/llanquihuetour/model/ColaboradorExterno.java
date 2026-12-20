@@ -50,8 +50,8 @@ public class ColaboradorExterno extends Persona implements Registrable {
      * Establece la especialidad profesional del colaborador externo.
      *
      * @param especialidad especialidad profesional obligatoria de hasta 50 caracteres
-     * @throws CampoVacioException si la especialidad es nula,
-     *                             está vacía o contiene solo espacios
+     * @throws CampoVacioException      si la especialidad es nula,
+     *                                  está vacía o contiene solo espacios
      * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setEspecialidad(String especialidad) {
@@ -66,8 +66,8 @@ public class ColaboradorExterno extends Persona implements Registrable {
      * Establece la empresa a la que pertenece el colaborador externo.
      *
      * @param empresa nombre obligatorio de la empresa de hasta 50 caracteres
-     * @throws CampoVacioException si la empresa es nula,
-     *                             está vacía o contiene solo espacios
+     * @throws CampoVacioException      si la empresa es nula,
+     *                                  está vacía o contiene solo espacios
      * @throws IllegalArgumentException si supera los 50 caracteres
      */
     public final void setEmpresa(String empresa) {
@@ -114,5 +114,11 @@ public class ColaboradorExterno extends Persona implements Registrable {
                     Tarifa por servicio: $%d CLP
                     Estado: %s
                 """.formatted(getNombreCompleto(), especialidad, empresa, tarifaPorServicio, isDisponible() ? "Disponible" : "No disponible");
+    }
+
+    @Override
+    public String toString() {
+        return "ColaboradorExterno{super=%s, especialidad='%s', empresa='%s', tarifaPorServicio=%d, disponible=%b}"
+                .formatted(super.toString(), especialidad, empresa, tarifaPorServicio, disponible);
     }
 }

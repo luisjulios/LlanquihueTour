@@ -19,8 +19,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Inicializa los datos y las dependencias compartidas de los menús de Llanquihue Tour.
- * Permite demostrar el comportamiento polimórfico del catálogo turístico.
+ * Punto de entrada de Llanquihue Tour.
+ * Inicializa los datos y las dependencias según el modo de ejecución.
+ * Permite utilizar la interfaz gráfica, los menús interactivos de consola
+ * y la demostración polimórfica del catálogo turístico.
  * Mantiene un único {@link Scanner} durante la sesión interactiva.
  *
  * @author Luis Antonio Julio Saurith
@@ -54,7 +56,7 @@ public class Main {
      */
     private static int ejecutar(String[] args) {
         if (args.length == 0) {
-            return ejecutarModoInteractivo();
+            return ejecutar(new String[]{"--gui"});
         }
 
         if (args.length == 1) {
@@ -68,10 +70,15 @@ public class Main {
                     mostrarAyuda();
                     yield EXIT_SUCCESS;
                 }
+                case "--consola" -> ejecutarModoInteractivo();
                 case "--gui" -> {
                     SwingUtilities.invokeLater(() -> {
                         ConfiguracionVisual.aplicar();
-                        VentanaPrincipal ventana = new VentanaPrincipal();
+
+                        GestorServicios gestorServicios = new GestorServicios();
+                        List<ServicioTuristico> servicios = gestorServicios.crearServicios();
+
+                        VentanaPrincipal ventana = new VentanaPrincipal(servicios);
                         ventana.setVisible(true);
                     });
 
@@ -96,7 +103,7 @@ public class Main {
             LectorEmpleados lectorEmpleados = new LectorEmpleados();
             GestorServicios gestorServicios = new GestorServicios();
 
-            List<Empleado> empleados = lectorEmpleados.leerEmpleados("resources/empleados.csv");
+            List<Empleado> empleados = lectorEmpleados.leerEmpleados("resources/empleados.txt");
             List<ServicioTuristico> servicios = gestorServicios.crearServicios();
 
             ServicioEmpleados servicioEmpleados = new ServicioEmpleados();
@@ -153,7 +160,8 @@ public class Main {
         Consola.imprimir("""
                 Argumentos disponibles:
                 
-                  Sin argumentos  Inicia el modo interactivo.
+                  Sin argumentos  Inicia la interfaz gráfica.
+                  --consola       Inicia el modo interactivo de consola.
                   --catalogo      Muestra el catálogo de servicios turísticos.
                   --gui           Inicia la interfaz gráfica.
                   --help          Muestra esta información.

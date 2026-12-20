@@ -4,6 +4,8 @@ import cl.duoc.llanquihuetour.model.ColaboradorExterno;
 import cl.duoc.llanquihuetour.model.GuiaTuristico;
 import cl.duoc.llanquihuetour.model.Registrable;
 import cl.duoc.llanquihuetour.model.Vehiculo;
+import cl.duoc.llanquihuetour.model.Cliente;
+import cl.duoc.llanquihuetour.model.Reserva;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +44,44 @@ public class GestorEntidades {
      */
     public List<Registrable> obtenerEntidades() {
         return List.copyOf(entidades);
+    }
+
+    /**
+     * Obtiene los clientes registrados mediante la identificación
+     * de su tipo dentro de la colección de entidades.
+     *
+     * @return lista no modificable de clientes en orden de registro,
+     * vacía si no existen clientes registrados
+     */
+    public List<Cliente> obtenerClientes() {
+        List<Cliente> clientes = new ArrayList<>();
+
+        for (Registrable entidad : entidades) {
+            if (entidad instanceof Cliente cliente) {
+                clientes.add(cliente);
+            }
+        }
+
+        return List.copyOf(clientes);
+    }
+
+    /**
+     * Obtiene las reservas registradas mediante la identificación
+     * de su tipo dentro de la colección de entidades.
+     *
+     * @return lista no modificable de reservas en orden de registro,
+     * vacía si no existen reservas registradas
+     */
+    public List<Reserva> obtenerReservas() {
+        List<Reserva> reservas = new ArrayList<>();
+
+        for (Registrable entidad : entidades) {
+            if (entidad instanceof Reserva reserva) {
+                reservas.add(reserva);
+            }
+        }
+
+        return List.copyOf(reservas);
     }
 
     /**

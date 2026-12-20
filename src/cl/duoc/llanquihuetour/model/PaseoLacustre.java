@@ -55,9 +55,7 @@ public class PaseoLacustre extends ServicioTuristico {
      */
     @Override
     public String toString() {
-        return """
-                %s
-                Tipo de embarcación: %s
-                """.formatted(super.toString().stripTrailing(), tipoEmbarcacion);
+        return "PaseoLacustre{super=%s, tipoEmbarcacion='%s'}"
+                .formatted(super.toString(), tipoEmbarcacion);
     }
 }

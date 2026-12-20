@@ -50,7 +50,7 @@ public class GuiaTuristico extends Empleado implements Registrable {
      *
      * @param especialidad texto obligatorio de hasta 50 caracteres
      * @throws cl.duoc.llanquihuetour.exceptions.CampoVacioException Si no tiene un valor válido.
-     * @throws IllegalArgumentException si supera los 50 caracteres
+     * @throws IllegalArgumentException                              si supera los 50 caracteres
      */
     public final void setEspecialidad(String especialidad) {
         this.especialidad = Validador.validarTexto(especialidad, "Especialidad", Validador.LONGITUD_MAXIMA_TEXTO);
@@ -72,7 +72,9 @@ public class GuiaTuristico extends Empleado implements Registrable {
         this.idiomas = validarIdiomas(idiomas);
     }
 
-    /** Valida los idiomas y devuelve una copia no modificable. */
+    /**
+     * Valida los idiomas y devuelve una copia no modificable.
+     */
     public static List<String> validarIdiomas(List<String> idiomas) {
         if (idiomas == null || idiomas.isEmpty()) {
             throw new IllegalArgumentException("Debe ingresar al menos un idioma para el guía turístico");
@@ -117,5 +119,9 @@ public class GuiaTuristico extends Empleado implements Registrable {
                 """.formatted(getNombreCompleto(), especialidad, String.join(", ", idiomas), aniosExperiencia, isActivo() ? "Activo" : "Inactivo");
     }
 
-
+    @Override
+    public String toString() {
+        return "GuiaTuristico{super=%s, especialidad='%s', idiomas=%s, aniosExperiencia=%d}"
+                .formatted(super.toString(), especialidad, idiomas, aniosExperiencia);
+    }
 }

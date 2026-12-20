@@ -87,7 +87,7 @@ public final class MenuEmpleados {
             Consola.imprimirAdvertencia("No se encontraron empleados.");
             return;
         }
-        resultados.forEach(empleado -> Consola.imprimir(empleado.toString()));
+        resultados.forEach(empleado -> Consola.imprimir(empleado.mostrarResumen()));
         Consola.imprimirSaltoLinea();
     }
 

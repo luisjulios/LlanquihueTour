@@ -2,10 +2,8 @@ package cl.duoc.llanquihuetour.ui.gui.formularios;
 
 import cl.duoc.llanquihuetour.data.GestorEntidades;
 import cl.duoc.llanquihuetour.model.Vehiculo;
-import cl.duoc.llanquihuetour.ui.gui.componentes.AccionesFormulario;
 import cl.duoc.llanquihuetour.ui.gui.componentes.CampoFormulario;
 import cl.duoc.llanquihuetour.ui.gui.componentes.IconoVectorial;
-import cl.duoc.llanquihuetour.ui.gui.componentes.PanelRedondeado;
 import cl.duoc.llanquihuetour.ui.gui.tema.TemaVisual;
 import cl.duoc.llanquihuetour.utils.Validador;
 
@@ -13,12 +11,11 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JCheckBox;
+import javax.swing.JComponent;
 import javax.swing.JFormattedTextField;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JSeparator;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
@@ -28,7 +25,6 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.io.Serial;
 import java.text.ParseException;
-import java.util.Objects;
 
 /**
  * Formulario gráfico para el registro de vehículos de transporte turístico.
@@ -39,14 +35,10 @@ import java.util.Objects;
  * El contenido admite desplazamiento vertical para conservar la altura
  * de los campos en el tamaño mínimo de la ventana.
  */
-public final class FormularioVehiculo extends PanelRedondeado {
+public final class FormularioVehiculo extends FormularioEntidad {
 
     @Serial
     private static final long serialVersionUID = 1L;
-
-    // Este componente gráfico no se serializa.
-    @SuppressWarnings("serial")
-    private final GestorEntidades gestorEntidades;
 
     private final JTextField campoPatente = new JTextField();
     private final JTextField campoMarca = new JTextField();
@@ -73,24 +65,10 @@ public final class FormularioVehiculo extends PanelRedondeado {
      * @throws NullPointerException si el gestor de entidades es nulo
      */
     public FormularioVehiculo(GestorEntidades gestorEntidades) {
-        this.gestorEntidades = Objects.requireNonNull(gestorEntidades, "El gestor de entidades no puede ser nulo");
-
-        configurarPanel();
+        super(gestorEntidades);
         configurarCampos();
-        configurarEncabezado();
-        configurarContenido();
-        configurarAcciones();
-    }
-
-    private void configurarPanel() {
-        setLayout(new BorderLayout(0, TemaVisual.ESPACIO_LG));
-
-        setBorder(BorderFactory.createEmptyBorder(
-                TemaVisual.ESPACIO_LG,
-                TemaVisual.ESPACIO_LG,
-                TemaVisual.ESPACIO_LG,
-                TemaVisual.ESPACIO_LG
-        ));
+        construir("Información del vehículo", "Completa los datos del recurso de transporte.",
+                IconoVectorial.Tipo.TRANSPORTE, "Registrar vehículo");
     }
 
     /**
@@ -101,38 +79,8 @@ public final class FormularioVehiculo extends PanelRedondeado {
         editorCapacidad.setFocusLostBehavior(JFormattedTextField.PERSIST);
     }
 
-    private void configurarEncabezado() {
-        JPanel encabezado = new JPanel(new BorderLayout(TemaVisual.ESPACIO_MD, 0));
-        encabezado.setOpaque(false);
-
-        JLabel icono = new JLabel(new IconoVectorial(IconoVectorial.Tipo.TRANSPORTE, 32));
-        icono.setForeground(TemaVisual.PRIMARIO);
-
-        JPanel textos = new JPanel();
-        textos.setLayout(new BoxLayout(textos, BoxLayout.Y_AXIS));
-        textos.setOpaque(false);
-
-        JLabel titulo = new JLabel("Información del vehículo");
-        titulo.setFont(TemaVisual.FUENTE_SUBTITULO);
-        titulo.setForeground(TemaVisual.TEXTO);
-        titulo.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel descripcion = new JLabel("Completa los datos del recurso de transporte.");
-        descripcion.setFont(TemaVisual.FUENTE_CUERPO);
-        descripcion.setForeground(TemaVisual.TEXTO_SECUNDARIO);
-        descripcion.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        textos.add(titulo);
-        textos.add(Box.createVerticalStrut(TemaVisual.ESPACIO_XS));
-        textos.add(descripcion);
-
-        encabezado.add(icono, BorderLayout.WEST);
-        encabezado.add(textos, BorderLayout.CENTER);
-
-        add(encabezado, BorderLayout.NORTH);
-    }
-
-    private void configurarContenido() {
+    @Override
+    protected JComponent crearContenido() {
         JPanel contenido = new JPanel();
         contenido.setLayout(new BoxLayout(contenido, BoxLayout.Y_AXIS));
         contenido.setOpaque(false);
@@ -161,26 +109,7 @@ public final class FormularioVehiculo extends PanelRedondeado {
         desplazamiento.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         desplazamiento.getViewport().setBackground(TemaVisual.SUPERFICIE);
         desplazamiento.getVerticalScrollBar().setUnitIncrement(TemaVisual.ESPACIO_MD);
-        add(desplazamiento, BorderLayout.CENTER);
-    }
-
-    private void configurarAcciones() {
-        JPanel acciones = new JPanel(new BorderLayout(0, TemaVisual.ESPACIO_MD));
-        acciones.setOpaque(false);
-
-        JSeparator separador = new JSeparator();
-        separador.setForeground(TemaVisual.BORDE);
-
-        AccionesFormulario botones = new AccionesFormulario(
-                "Registrar vehículo",
-                this::limpiarFormulario,
-                this::registrarVehiculo
-        );
-
-        acciones.add(separador, BorderLayout.NORTH);
-        acciones.add(botones, BorderLayout.CENTER);
-
-        add(acciones, BorderLayout.SOUTH);
+        return desplazamiento;
     }
 
     private JPanel crearPanelCampos() {
@@ -195,7 +124,8 @@ public final class FormularioVehiculo extends PanelRedondeado {
         return campos;
     }
 
-    private void registrarVehiculo() {
+    @Override
+    protected void registrar() {
         JTextField campoActual = campoPatente;
         try {
             String patente = Vehiculo.validarPatente(campoPatente.getText().strip());
@@ -230,7 +160,8 @@ public final class FormularioVehiculo extends PanelRedondeado {
         limpiarFormulario();
     }
 
-    private void limpiarFormulario() {
+    @Override
+    protected void limpiarFormulario() {
         campoPatente.setText("");
         campoMarca.setText("");
         campoModelo.setText("");
