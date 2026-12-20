@@ -26,7 +26,9 @@ public final class IconoVectorial implements Icon {
         REGISTRO,
         ENTIDADES,
         TRANSPORTE,
-        COLABORADORES
+        COLABORADORES,
+        CLIENTES,
+        RESERVAS
     }
 
     private final Tipo tipo;
@@ -86,6 +88,8 @@ public final class IconoVectorial implements Icon {
                 case ENTIDADES -> dibujarEntidades(g2);
                 case TRANSPORTE -> dibujarTransporte(g2);
                 case COLABORADORES -> dibujarColaboradores(g2);
+                case CLIENTES -> dibujarClientes(g2);
+                case RESERVAS -> dibujarReservas(g2);
             }
         } finally {
             g2.dispose();
@@ -149,6 +153,20 @@ public final class IconoVectorial implements Icon {
         g2.drawLine(7, 11, 10, 13);
         g2.drawLine(10, 13, 14, 10);
         g2.drawLine(14, 10, 19, 15);
+    }
+
+    private void dibujarClientes(Graphics2D g2) {
+        g2.drawOval(8, 3, 8, 8);
+        g2.drawRoundRect(4, 14, 16, 8, 6, 6);
+    }
+
+    private void dibujarReservas(Graphics2D g2) {
+        g2.drawRoundRect(3, 5, 18, 16, 4, 4);
+        g2.drawLine(7, 2, 7, 8);
+        g2.drawLine(17, 2, 17, 8);
+        g2.drawLine(3, 10, 21, 10);
+        g2.drawLine(8, 15, 11, 18);
+        g2.drawLine(11, 18, 16, 13);
     }
 
 

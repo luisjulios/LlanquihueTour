@@ -55,9 +55,7 @@ public class RutaGastronomica extends ServicioTuristico {
      */
     @Override
     public String toString() {
-        return """
-                %s
-                Paradas: %d
-                """.formatted(super.toString().stripTrailing(), numeroDeParadas);
+        return "RutaGastronomica{super=%s, numeroDeParadas=%d}"
+                .formatted(super.toString(), numeroDeParadas);
     }
 }

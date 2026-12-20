@@ -16,7 +16,7 @@ public abstract class ServicioTuristico {
      *
      * @param nombre        nombre obligatorio del servicio
      * @param duracionHoras duración finita y mayor que cero, en horas
-     * @param precio        precio entero mayor que cero, en pesos chilenos
+     * @param precio        precio entero por participante, mayor que cero, en pesos chilenos
      * @throws IllegalArgumentException si un atributo no cumple las reglas indicadas
      */
     protected ServicioTuristico(String nombre, double duracionHoras, int precio) {
@@ -60,7 +60,7 @@ public abstract class ServicioTuristico {
     /**
      * Establece un precio entero positivo en pesos chilenos.
      *
-     * @param precio nuevo valor del atributo
+     * @param precio precio entero por participante, mayor que cero, en pesos chilenos
      * @throws IllegalArgumentException si el precio es menor o igual que cero
      */
     public final void setPrecio(int precio) {
@@ -88,10 +88,7 @@ public abstract class ServicioTuristico {
      */
     @Override
     public String toString() {
-        return """
-                Nombre: %s
-                Duración: %s horas
-                Precio: %d
-                """.formatted(nombre, duracionHoras, precio);
+        return "ServicioTuristico{nombre='%s', duracionHoras=%s, precio=%d}"
+                .formatted(nombre, duracionHoras, precio);
     }
 }

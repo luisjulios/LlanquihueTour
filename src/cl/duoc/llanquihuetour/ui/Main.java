@@ -19,8 +19,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Inicializa los datos y las dependencias compartidas de los menús de Llanquihue Tour.
- * Permite demostrar el comportamiento polimórfico del catálogo turístico.
+ * Punto de entrada de Llanquihue Tour.
+ * Inicializa los datos y las dependencias según el modo de ejecución.
+ * Permite utilizar la interfaz gráfica, los menús interactivos de consola
+ * y la demostración polimórfica del catálogo turístico.
  * Mantiene un único {@link Scanner} durante la sesión interactiva.
  *
  * @author Luis Antonio Julio Saurith
@@ -72,7 +74,11 @@ public class Main {
                 case "--gui" -> {
                     SwingUtilities.invokeLater(() -> {
                         ConfiguracionVisual.aplicar();
-                        VentanaPrincipal ventana = new VentanaPrincipal();
+
+                        GestorServicios gestorServicios = new GestorServicios();
+                        List<ServicioTuristico> servicios = gestorServicios.crearServicios();
+
+                        VentanaPrincipal ventana = new VentanaPrincipal(servicios);
                         ventana.setVisible(true);
                     });
 
@@ -97,7 +103,7 @@ public class Main {
             LectorEmpleados lectorEmpleados = new LectorEmpleados();
             GestorServicios gestorServicios = new GestorServicios();
 
-            List<Empleado> empleados = lectorEmpleados.leerEmpleados("resources/empleados.csv");
+            List<Empleado> empleados = lectorEmpleados.leerEmpleados("resources/empleados.txt");
             List<ServicioTuristico> servicios = gestorServicios.crearServicios();
 
             ServicioEmpleados servicioEmpleados = new ServicioEmpleados();

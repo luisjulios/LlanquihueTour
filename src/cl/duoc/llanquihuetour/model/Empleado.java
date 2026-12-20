@@ -40,7 +40,9 @@ public class Empleado extends Persona {
         this.fechaIngreso = validarFechaIngreso(fechaIngreso);
     }
 
-    /** Valida que la fecha de ingreso no sea nula ni futura. */
+    /**
+     * Valida que la fecha de ingreso no sea nula ni futura.
+     */
     public static LocalDate validarFechaIngreso(LocalDate fechaIngreso) {
         if (fechaIngreso == null || fechaIngreso.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de ingreso debe ser válida y no puede ser futura");
@@ -57,12 +59,18 @@ public class Empleado extends Persona {
     }
 
     @Override
-    public String toString() {
+    public String mostrarResumen() {
         return """
                 %s
                 Empleado:
                     Fecha de ingreso: %s
-                    Activo: %s
-                """.formatted(super.toString().stripTrailing(), fechaIngreso, isActivo() ? "Activo" : "Inactivo");
+                    Estado: %s
+                """.formatted(super.mostrarResumen().stripTrailing(), fechaIngreso, activo ? "Activo" : "Inactivo");
+    }
+
+    @Override
+    public String toString() {
+        return "Empleado{super=%s, fechaIngreso=%s, activo=%b}"
+                .formatted(super.toString(), fechaIngreso, activo);
     }
 }

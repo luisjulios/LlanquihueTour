@@ -1,10 +1,12 @@
 package cl.duoc.llanquihuetour.ui.gui.vistas;
 
 import cl.duoc.llanquihuetour.data.GestorEntidades;
+import cl.duoc.llanquihuetour.model.Registrable;
 import cl.duoc.llanquihuetour.ui.gui.componentes.BotonRedondeado;
 import cl.duoc.llanquihuetour.ui.gui.componentes.IconoVectorial;
 import cl.duoc.llanquihuetour.ui.gui.componentes.PanelRedondeado;
 import cl.duoc.llanquihuetour.ui.gui.componentes.TarjetaIndicador;
+import cl.duoc.llanquihuetour.ui.gui.componentes.TablaEntidades;
 import cl.duoc.llanquihuetour.ui.gui.navegacion.Vista;
 import cl.duoc.llanquihuetour.ui.gui.tema.TemaVisual;
 
@@ -14,8 +16,6 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Cursor;
@@ -29,8 +29,8 @@ import java.util.function.Consumer;
 /**
  * Representa la vista principal del sistema de gestión turística.
  * <p>
- * Presenta los indicadores operativos, el acceso al registro y los
- * resúmenes de las entidades registradas en el sistema.
+ * Presenta los indicadores operativos, el acceso al registro y las
+ * entidades registradas en una tabla con acceso a sus resúmenes.
  * <p>
  * Utiliza un gestor de entidades compartido y delega las solicitudes
  * de navegación mediante una acción proporcionada externamente.
@@ -58,6 +58,15 @@ public final class PanelInicio extends JPanel {
             "Colaboradores disponibles", "Colaboradores en servicio", IconoVectorial.Tipo.COLABORADORES
     );
 
+    private final TarjetaIndicador tarjetaClientes = new TarjetaIndicador(
+            "Clientes registrados", "Total de clientes", IconoVectorial.Tipo.CLIENTES
+    );
+
+    private final TarjetaIndicador tarjetaReservas = new TarjetaIndicador(
+            "Reservas registradas", "Total de reservas", IconoVectorial.Tipo.RESERVAS
+    );
+
+    private final TablaEntidades tablaEntidades = new TablaEntidades();
     private final JLabel etiquetaTotalEntidades = new JLabel("0 entidades");
     private final JPanel contenidoEntidades = new JPanel(new BorderLayout());
 
@@ -81,7 +90,7 @@ public final class PanelInicio extends JPanel {
 
     /**
      * Actualiza los indicadores, el total de entidades registradas
-     * y sus respectivos resúmenes a partir de los datos del gestor.
+     * y la tabla de entidades a partir de los datos del gestor.
      * <p>
      * Debe ejecutarse desde el hilo de despacho de eventos de Swing (EDT).
      */
@@ -163,13 +172,24 @@ public final class PanelInicio extends JPanel {
     }
 
     private JPanel crearPanelIndicadores() {
-        JPanel indicadores = new JPanel();
-        indicadores.setLayout(new GridLayout(1, 3, TemaVisual.ESPACIO_MD, 0));
+        JPanel indicadores = new JPanel(new GridLayout(2, 1, 0, TemaVisual.ESPACIO_MD));
         indicadores.setOpaque(false);
 
-        indicadores.add(tarjetaGuias);
-        indicadores.add(tarjetaTransporte);
-        indicadores.add(tarjetaColaboradores);
+        JPanel indicadoresComerciales = new JPanel(new GridLayout(1, 2, TemaVisual.ESPACIO_MD, 0));
+        indicadoresComerciales.setOpaque(false);
+
+        indicadoresComerciales.add(tarjetaClientes);
+        indicadoresComerciales.add(tarjetaReservas);
+
+        JPanel indicadoresOperativos = new JPanel(new GridLayout(1, 3, TemaVisual.ESPACIO_MD, 0));
+        indicadoresOperativos.setOpaque(false);
+
+        indicadoresOperativos.add(tarjetaGuias);
+        indicadoresOperativos.add(tarjetaTransporte);
+        indicadoresOperativos.add(tarjetaColaboradores);
+
+        indicadores.add(indicadoresComerciales);
+        indicadores.add(indicadoresOperativos);
 
         return indicadores;
     }
@@ -246,24 +266,6 @@ public final class PanelInicio extends JPanel {
         return panel;
     }
 
-    private JScrollPane crearListadoEntidades(List<String> resumenes) {
-        JTextArea listado = new JTextArea(String.join("\n\n", resumenes));
-
-        listado.setFont(TemaVisual.FUENTE_CUERPO);
-        listado.setForeground(TemaVisual.TEXTO);
-        listado.setBackground(TemaVisual.SUPERFICIE);
-        listado.setEditable(false);
-        listado.setLineWrap(true);
-        listado.setWrapStyleWord(true);
-        listado.setCaretPosition(0);
-
-        JScrollPane desplazamiento = new JScrollPane(listado);
-        desplazamiento.setBorder(BorderFactory.createEmptyBorder());
-        desplazamiento.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-
-        return desplazamiento;
-    }
-    
     private JButton crearBotonAccesoRapido(String texto, Vista vista, IconoVectorial.Tipo tipoIcono) {
         JButton boton = new BotonRedondeado(texto);
 
@@ -291,23 +293,26 @@ public final class PanelInicio extends JPanel {
     }
 
     private void actualizarIndicadores() {
+        tarjetaClientes.actualizarValor(gestorEntidades.obtenerClientes().size());
+        tarjetaReservas.actualizarValor(gestorEntidades.obtenerReservas().size());
         tarjetaGuias.actualizarValor(gestorEntidades.contarGuiasActivos());
         tarjetaTransporte.actualizarValor(gestorEntidades.calcularCapacidadTransporteDisponible());
         tarjetaColaboradores.actualizarValor(gestorEntidades.contarColaboradoresDisponibles());
     }
 
     private void actualizarEntidades() {
-        List<String> resumenes = gestorEntidades.obtenerResumenes();
-        int total = resumenes.size();
+        List<Registrable> entidades = gestorEntidades.obtenerEntidades().reversed();
+        tablaEntidades.actualizarEntidades(entidades);
+        int total = entidades.size();
 
         etiquetaTotalEntidades.setText(total + (total == 1 ? " entidad" : " entidades"));
 
         contenidoEntidades.removeAll();
 
-        if (resumenes.isEmpty()) {
+        if (entidades.isEmpty()) {
             contenidoEntidades.add(crearEstadoVacio(), BorderLayout.CENTER);
         } else {
-            contenidoEntidades.add(crearListadoEntidades(resumenes), BorderLayout.CENTER);
+            contenidoEntidades.add(tablaEntidades, BorderLayout.CENTER);
         }
 
         contenidoEntidades.revalidate();
