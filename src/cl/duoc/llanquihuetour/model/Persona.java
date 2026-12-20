@@ -106,15 +106,20 @@ public class Persona {
         this.direccion = direccion;
     }
 
+    public String mostrarResumen() {
+        return """
+            Persona:
+                Nombre: %s
+                Email: %s
+                Teléfono: %s
+            %s
+            """.formatted(nombreCompleto, email, telefono, direccion.mostrarResumen().stripTrailing());
+    }
+
     @Override
     public String toString() {
-        return """
-                Persona:
-                    Nombre: %s
-                    Email: %s
-                    Teléfono: %s
-                %s
-                """.formatted(nombreCompleto, email, telefono, direccion);
+        return "Persona{nombreCompleto='%s', email='%s', telefono='%s', direccion=%s}"
+                .formatted(nombreCompleto, email, telefono, direccion);
     }
 }
 

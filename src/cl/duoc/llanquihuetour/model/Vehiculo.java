@@ -60,7 +60,9 @@ public class Vehiculo implements Registrable {
         this.patente = validarPatente(patente);
     }
 
-    /** Valida la patente y la normaliza a mayúsculas. */
+    /**
+     * Valida la patente y la normaliza a mayúsculas.
+     */
     public static String validarPatente(String patente) {
         String patenteNormalizada = Validador.validarTexto(patente, "patente")
                 .strip()
@@ -161,5 +163,11 @@ public class Vehiculo implements Registrable {
                     Capacidad: %d pasajeros
                     Estado: %s
                 """.formatted(patente, marca, modelo, capacidadPasajeros, disponible ? "Disponible" : "No disponible");
+    }
+
+    @Override
+    public String toString() {
+        return "Vehiculo{patente='%s', marca='%s', modelo='%s', capacidadPasajeros=%d, disponible=%b}"
+                .formatted(patente, marca, modelo, capacidadPasajeros, disponible);
     }
 }

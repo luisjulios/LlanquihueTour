@@ -9,7 +9,11 @@ import cl.duoc.llanquihuetour.ui.gui.formularios.TipoEntidad;
 import cl.duoc.llanquihuetour.ui.gui.formularios.FormularioVehiculo;
 import cl.duoc.llanquihuetour.ui.gui.formularios.FormularioGuiaTuristico;
 import cl.duoc.llanquihuetour.ui.gui.formularios.FormularioColaboradorExterno;
+import cl.duoc.llanquihuetour.ui.gui.formularios.FormularioCliente;
+import cl.duoc.llanquihuetour.model.ServicioTuristico;
+import cl.duoc.llanquihuetour.ui.gui.formularios.FormularioReserva;
 
+import java.util.List;
 import javax.swing.JButton;
 import java.awt.CardLayout;
 import java.awt.Cursor;
@@ -28,7 +32,9 @@ import java.io.Serial;
 import java.util.Objects;
 
 /**
- * Presenta los tres formularios de registro con un gestor de entidades compartido.
+ * Presenta los formularios de registro de entidades de la agencia turística.
+ * Comparte un gestor de entidades y un catálogo de servicios turísticos
+ * durante la sesión gráfica.
  */
 public final class PanelRegistro extends JPanel {
 
@@ -38,8 +44,11 @@ public final class PanelRegistro extends JPanel {
     // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final GestorEntidades gestorEntidades;
+    @SuppressWarnings("serial")
+    private final List<ServicioTuristico> servicios;
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel panelFormularios = new JPanel(cardLayout);
+    private final FormularioReserva formularioReserva;
     // Este componente gráfico no se serializa.
     @SuppressWarnings("serial")
     private final Map<TipoEntidad, JButton> botones = new EnumMap<>(TipoEntidad.class);
@@ -49,10 +58,14 @@ public final class PanelRegistro extends JPanel {
      * Construye el selector y los formularios de las entidades registrables.
      *
      * @param gestorEntidades gestor compartido durante la sesión
-     * @throws NullPointerException si el gestor es nulo
+     * @param servicios       catálogo de servicios turísticos disponibles
+     * @throws NullPointerException si el gestor, el catálogo o alguno
+     *                              de sus servicios es nulo
      */
-    public PanelRegistro(GestorEntidades gestorEntidades) {
+    public PanelRegistro(GestorEntidades gestorEntidades, List<ServicioTuristico> servicios) {
         this.gestorEntidades = Objects.requireNonNull(gestorEntidades, "El gestor de entidades no puede ser nulo");
+        this.servicios = List.copyOf(servicios);
+        this.formularioReserva = new FormularioReserva(this.gestorEntidades, this.servicios);
 
         configurarPanel();
         configurarEncabezado();
@@ -101,8 +114,9 @@ public final class PanelRegistro extends JPanel {
 
         panelFormularios.add(new FormularioGuiaTuristico(gestorEntidades), TipoEntidad.GUIA_TURISTICO.name());
         panelFormularios.add(new FormularioVehiculo(gestorEntidades), TipoEntidad.VEHICULO.name());
-
         panelFormularios.add(new FormularioColaboradorExterno(gestorEntidades), TipoEntidad.COLABORADOR_EXTERNO.name());
+        panelFormularios.add(new FormularioCliente(gestorEntidades), TipoEntidad.CLIENTE.name());
+        panelFormularios.add(formularioReserva, TipoEntidad.RESERVA.name());
 
         contenido.add(crearSelectorEntidades(), BorderLayout.NORTH);
         contenido.add(panelFormularios, BorderLayout.CENTER);
@@ -143,7 +157,7 @@ public final class PanelRegistro extends JPanel {
 
     private JPanel crearSelectorEntidades() {
         JPanel selector = new PanelRedondeado();
-        selector.setLayout(new GridLayout(1, 3, TemaVisual.ESPACIO_SM, 0));
+        selector.setLayout(new GridLayout(1, 0, TemaVisual.ESPACIO_SM, 0));
 
         selector.setBorder(BorderFactory.createEmptyBorder(
                 TemaVisual.ESPACIO_SM,
@@ -154,13 +168,18 @@ public final class PanelRegistro extends JPanel {
 
         selector.add(crearBotonSelector("Guía turístico", TipoEntidad.GUIA_TURISTICO, IconoVectorial.Tipo.ENTIDADES));
         selector.add(crearBotonSelector("Vehículo", TipoEntidad.VEHICULO, IconoVectorial.Tipo.TRANSPORTE));
-
         selector.add(crearBotonSelector("Colaborador externo", TipoEntidad.COLABORADOR_EXTERNO, IconoVectorial.Tipo.COLABORADORES));
+        selector.add(crearBotonSelector("Cliente", TipoEntidad.CLIENTE, IconoVectorial.Tipo.CLIENTES));
+        selector.add(crearBotonSelector("Reserva", TipoEntidad.RESERVA, IconoVectorial.Tipo.RESERVAS));
 
         return selector;
     }
 
     private void mostrarFormulario(TipoEntidad tipo) {
+        if (tipo == TipoEntidad.RESERVA) {
+            formularioReserva.actualizarClientes();
+        }
+
         cardLayout.show(panelFormularios, tipo.name());
 
         botones.forEach((tipoEntidad, boton) -> {

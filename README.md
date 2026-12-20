@@ -1,45 +1,104 @@
 ![Duoc UC](https://www.duoc.cl/wp-content/uploads/2022/09/logo-0.png)
-# 🧠 LlanquihueTour — Semana 8: Evaluación sumativa de Programación Orientada a Objetos
+
+# 🧠 LlanquihueTour — Semana 9: Evaluación Final Transversal
 
 ## 1. Descripción del proyecto
 
-LlanquihueTour es una aplicación en Java 21 para el registro de entidades turísticas y la consulta de empleados y servicios turísticos. Incorpora una interfaz gráfica con Swing para registrar guías turísticos, vehículos y colaboradores externos, además de conservar los menús de consola y la demostración del catálogo de las semanas anteriores de Desarrollo Orientado a Objetos I de Duoc UC.
+LlanquihueTour es un prototipo académico de gestión de recursos turísticos desarrollado en Java 21 y Java Swing
+para la Evaluación Final Transversal de Desarrollo Orientado a Objetos I, Duoc UC. El caso de estudio plantea la
+digitalización progresiva de una agencia de turismo de la Región de Los Lagos, cuya información y reservas se
+gestionaban mediante procesos manuales.
 
-Los datos se mantienen en memoria. La consola carga empleados desde un CSV y crea un catálogo ficticio de demostración. La interfaz gráfica comienza sin entidades registradas y conserva los registros únicamente durante la sesión, sin guardarlos en archivos ni en una base de datos.
+La aplicación permite registrar y consultar guías, vehículos, colaboradores externos, clientes y reservas de
+servicios turísticos. Conserva la gestión de empleados y el catálogo de servicios mediante consola.
+
+Las entidades registradas en la interfaz gráfica se mantienen en memoria durante la sesión. La GUI comienza sin
+registros y utiliza un catálogo ficticio creado por código. La consola carga empleados desde un archivo TXT externo.
+El prototipo no incluye persistencia de registros, autenticación, pagos, gestión de itinerarios ni control de
+disponibilidad o cupos de reservas.
 
 ## 2. Objetivo académico
 
-La evaluación sumativa de la Semana 8 integra los conceptos de Programación Orientada a Objetos en una aplicación con registro, validación y consulta de entidades mediante una interfaz gráfica.
+La EFT integra los fundamentos de programación orientada a objetos mediante ejemplos del dominio turístico:
 
-- **Encapsulamiento:** los atributos privados se consultan mediante métodos de acceso y se modifican aplicando validaciones. El gestor entrega una copia no modificable de su colección.
-- **Herencia:** `Empleado` extiende `Persona`, `GuiaTuristico` extiende `Empleado` y `ColaboradorExterno` extiende `Persona`. Los servicios turísticos mantienen sus tres especializaciones.
-- **Abstracción:** `ServicioTuristico` reúne los datos comunes y declara los métodos abstractos `getTipo()` y `obtenerInformacion()`.
-- **Interfaces:** `Registrable` define `mostrarResumen()` para guías, vehículos y colaboradores externos, aunque pertenezcan a distintas jerarquías.
-- **Polimorfismo:** `GestorEntidades` obtiene los resúmenes mediante referencias `Registrable`; el catálogo invoca `obtenerInformacion()` mediante referencias `ServicioTuristico`.
-- **ArrayList:** el gestor almacena las entidades en una colección dinámica `List<Registrable>` implementada con `ArrayList`.
-- **instanceof:** el gestor identifica cada tipo de entidad y consulta su estado para contar guías activos y colaboradores disponibles, y sumar la capacidad de los vehículos disponibles.
+- **Encapsulamiento y validación:** los modelos mantienen atributos privados; constructores y setters aplican
+  reglas como `Persona.validarEmail()` y `Reserva.validarFechaReserva()`.
+- **Herencia:** `Empleado` extiende `Persona`, `GuiaTuristico` extiende `Empleado`, y `Cliente` y
+  `ColaboradorExterno` extienden `Persona`.
+- **Abstracción:** `ServicioTuristico` define `getTipo()` y `obtenerInformacion()` como operaciones abstractas.
+  `FormularioEntidad` establece la estructura común de los formularios.
+- **Composición de objetos:** `Persona` contiene una `Direccion`; `Reserva` relaciona un `Cliente` con un
+  `ServicioTuristico`. Estas referencias pueden compartirse; no implican propiedad exclusiva.
+- **Interfaces y polimorfismo:** `Registrable.mostrarResumen()` permite consultar entidades heterogéneas.
+  `GestorEntidades.obtenerResumenes()` invoca ese método mediante referencias al contrato común.
+- **Sobrescritura:** las entidades implementan `mostrarResumen()` con `@Override`; las especializaciones del
+  catálogo sobrescriben `getTipo()` y `obtenerInformacion()`.
+- **Colecciones genéricas:** `GestorEntidades` mantiene `List<Registrable>` mediante `ArrayList` y entrega una copia
+  no modificable con `obtenerEntidades()`. `instanceof` con pattern matching permite consultar tipos específicos.
+- **Excepciones:** `CampoVacioException` expresa entradas obligatorias ausentes; `FinEntradaException` permite
+  finalizar la consola ante EOF. Los formularios informan errores sin descartar los datos introducidos.
+- **Archivos externos:** `LectorEmpleados.leerEmpleados()` lee el TXT, convierte las filas en `Empleado` y
+  `Direccion`, y omite registros inválidos con una advertencia.
+- **Separación de responsabilidades:** modelos validan, gestores mantienen datos, servicios realizan consultas y
+  vistas/componentes presentan información. `toString()` representa el estado de forma compacta;
+  `mostrarResumen()` proporciona texto descriptivo para el usuario.
+
+### Template Method y componentes visuales
+
+`FormularioEntidad.construir()` es un método final que configura el panel y encabezado, incorpora
+`crearContenido()` y prepara las acciones. Los cinco formularios concretos implementan `crearContenido()`,
+`registrar()` y `limpiarFormulario()`; reutilizan `crearSeccion()` y el gestor compartido. La construcción se
+invoca desde cada subclase cuando sus atributos ya están inicializados, sin llamadas sobrescribibles desde el
+constructor abstracto.
+
+`FormularioDireccion` permanece como componente independiente. Los paneles componen las vistas; componentes como
+`CampoFormulario`, `BotonRedondeado`, `TablaEntidades` y `DialogoDetalleEntidad` concentran tareas visuales
+reutilizables. `TemaVisual` centraliza colores, tipografías y espaciados. La GUI se inicia en el EDT de Swing.
 
 ## 3. Funcionalidades implementadas
 
-- **Registro gráfico:** formularios para guías turísticos (datos personales, dirección y antecedentes profesionales), vehículos (identificación, capacidad y disponibilidad) y colaboradores externos (datos personales, dirección, especialidad, empresa, tarifa y disponibilidad). Incluyen validación, mensajes de resultado y limpieza de campos.
-- **Panel de inicio:** cantidad de guías activos, capacidad total de pasajeros de los vehículos disponibles, cantidad de colaboradores disponibles, total de entidades y sus resúmenes. El contenido se actualiza al volver a Inicio.
+- **Registro gráfico:** formularios para guías turísticos (datos personales, dirección y antecedentes profesionales),
+  vehículos (identificación, capacidad y disponibilidad), colaboradores externos (datos personales, dirección,
+  especialidad, empresa, tarifa y disponibilidad) y clientes (datos personales y dirección). Incluyen validación,
+  mensajes de resultado y limpieza de campos.
+- **Reservas:** selección de un cliente registrado y un servicio del catálogo, fecha actual o futura y cantidad
+  entera positiva de participantes. El selector de clientes se actualiza al entrar al formulario y conserva la
+  selección disponible. El precio por participante y el total se actualizan al cambiar servicio o cantidad.
+  `Reserva.calcularTotal()` multiplica el precio vigente del servicio por los participantes usando `long`.
+- **Panel de inicio:** cinco indicadores: clientes registrados, reservas registradas, guías activos, capacidad de
+  transporte disponible y colaboradores disponibles. Se actualizan al volver a Inicio, junto con el contador total.
+- **Tabla de entidades:** cuatro columnas —Tipo de entidad, Identificación, Información principal y Estado—,
+  no editables y con los registros más recientes primero. El doble clic abre un diálogo personalizado con el
+  resultado de `mostrarResumen()`. Puede cerrarse con Cerrar, Escape o el control nativo de la ventana.
 - **Navegación gráfica:** acceso a Inicio y Registrar entidad, con selección del tipo de formulario.
 - **Empleados:** resumen, listado completo, búsqueda parcial por nombre o ciudad y filtrado por estado activo/inactivo.
 - **Servicios turísticos:** listado, búsqueda parcial por nombre y filtrado por categoría.
 - **Entrada:** validación de textos y opciones, con reintentos ante valores inválidos; retorno y salida mediante `0`.
-- **Presentación:** fichas obtenidas polimórficamente mediante `InformacionServicio` y mostradas por `PresentadorServicioTuristico`, con bordes, etiquetas alineadas y colores ANSI, según el soporte del terminal. El precio y la duración usan formato chileno, con coma y dos decimales para las horas, independientemente de la configuración regional de la JVM.
-- **Demostración y ayuda:** `--catalogo` muestra los seis servicios y finaliza; `--help` presenta las instrucciones de uso. Ninguno requiere el CSV ni solicita entrada.
-- **Finalización:** validación de argumentos, manejo controlado del fin de entrada (EOF) y códigos de salida que distinguen finalización normal, errores de lectura y argumentos inválidos.
+- **Presentación:** fichas obtenidas polimórficamente mediante `InformacionServicio` y mostradas por
+  `PresentadorServicioTuristico`, con bordes, etiquetas alineadas y colores ANSI, según el soporte del terminal. El
+  precio y la duración usan formato chileno, con coma y dos decimales para las horas, independientemente de la
+  configuración regional de la JVM.
+- **Demostración y ayuda:** `--catalogo` muestra los seis servicios y finaliza; `--help` presenta las instrucciones de
+  uso. Ninguno requiere el TXT ni solicita entrada.
+- **Finalización:** validación de argumentos, manejo controlado del fin de entrada (EOF) y códigos de salida que
+  distinguen finalización normal, errores de lectura y argumentos inválidos.
 
 Las búsquedas ignoran mayúsculas y espacios exteriores. Si no hay coincidencias, la aplicación lo informa en consola.
 
-**Archivo de empleados:** `resources/empleados.csv`, en UTF-8, con encabezado y nueve columnas: nombre completo, email, teléfono, calle, número, ciudad, región, fecha de ingreso y estado activo. Contiene 12 empleados: ocho activos y cuatro inactivos. Las fechas usan `AAAA-MM-DD` y el estado se expresa como `true` o `false`.
+**Archivo de empleados:** `resources/empleados.txt`, en UTF-8, con encabezado y nueve columnas separadas por punto y
+coma: nombre completo, email,
+teléfono, calle, número, ciudad, región, fecha de ingreso y estado activo. Contiene 12 empleados: ocho activos y cuatro
+inactivos. Las fechas usan `AAAA-MM-DD` y el estado se expresa como `true` o `false`.
 
-La aplicación valida los datos y maneja las excepciones de carga: omite los registros inválidos y registra el problema. Si no puede leer el CSV, informa el error y no inicia los menús.
+La aplicación valida los datos y maneja las excepciones de carga: omite los registros inválidos y registra el problema.
+Si no puede leer el TXT, informa el error y no inicia los menús.
 
-**Catálogo:** dos servicios por categoría: Sabores de Puerto Varas y Dulces de Frutillar; Lago Todos los Santos y Navegación Llanquihue; Historia de Frutillar y Patrimonio de Puerto Varas. Cada servicio incluye nombre, duración, precio y los datos específicos de su categoría, validados al crear o modificar sus atributos.
+**Catálogo:** dos servicios por categoría: Sabores de Puerto Varas y Dulces de Frutillar; Lago Todos los Santos y
+Navegación Llanquihue; Historia de Frutillar y Patrimonio de Puerto Varas. Cada servicio incluye nombre, duración,
+precio y los datos específicos de su categoría, validados al crear o modificar sus atributos.
 
-La siguiente imagen se conserva como captura de referencia de una versión anterior, previa a los menús; no representa necesariamente la presentación actual.
+La siguiente imagen se conserva como captura de referencia de una versión anterior, previa a los menús; no representa
+necesariamente la presentación actual.
 
 ![Seis servicios turísticos con nombres, duraciones, precios, atributos específicos y colores ANSI.](docs/images/catalogo-servicios.png)
 
@@ -54,12 +113,54 @@ Paradas              : 3
 ════════════════════════════════
 ```
 
+### Interfaz gráfica
+
+Las siguientes capturas corresponden a la versión final de LlanquihueTour para la Evaluación Final Transversal (EFT).
+
+#### Panel de inicio
+
+<p align="center">
+  <img src="docs/images/dashboard.png" alt="Panel de inicio con cinco indicadores, acceso al registro y tabla de siete entidades registradas." width="850">
+</p>
+
+El dashboard reúne los indicadores dinámicos y la tabla de entidades de la sesión.
+
+#### Registro de clientes
+
+<p align="center">
+  <img src="docs/images/formulario-cliente.png" alt="Formulario de cliente con nombre, correo y teléfono, seguido de los campos calle, número, ciudad y región." width="850">
+</p>
+
+Los campos del cliente se organizan en información personal y dirección.
+
+#### Registro de reservas
+
+<p align="center">
+  <img src="docs/images/formulario-reserva.png" alt="Formulario de reserva con cliente y servicio seleccionados, fecha, tres participantes y un total calculado de 90.000 pesos chilenos." width="850">
+</p>
+
+La reserva muestra la selección de cliente y servicio, los participantes y el resumen económico.
+
+#### Detalle de entidades
+
+<p align="center">
+  <img src="docs/images/detalle-entidad.png.png" alt="Diálogo personalizado de detalle de una reserva sobre el dashboard, con cliente, servicio, fecha, participantes, total y botón Cerrar." width="850">
+</p>
+
+El doble clic en una fila permite consultar el resumen de la entidad en un diálogo personalizado.
+
 ## 4. Estructura de paquetes
 
 ```text
 LlanquihueTour/
-├── docs/images/catalogo-servicios.png
-├── resources/empleados.csv
+├── docs/
+│   └── images/
+│       ├── catalogo-servicios.png
+│       ├── dashboard.png
+│       ├── formulario-cliente.png
+│       ├── formulario-reserva.png
+│       └── detalle-entidad.png.png
+├── resources/empleados.txt
 ├── src/cl/duoc/llanquihuetour/
 │   ├── data/
 │   │   ├── GestorEntidades.java
@@ -69,6 +170,8 @@ LlanquihueTour/
 │   ├── model/
 │   │   ├── Persona.java
 │   │   ├── Direccion.java
+│   │   ├── Cliente.java
+│   │   ├── Reserva.java
 │   │   ├── Empleado.java
 │   │   ├── GuiaTuristico.java
 │   │   ├── ColaboradorExterno.java
@@ -96,13 +199,21 @@ LlanquihueTour/
 │   │       │   ├── PanelInicio.java
 │   │       │   └── PanelRegistro.java
 │   │       ├── formularios/
+│   │       │   ├── FormularioEntidad.java
+│   │       │   ├── FormularioCliente.java
+│   │       │   ├── FormularioReserva.java
 │   │       │   ├── FormularioGuiaTuristico.java
 │   │       │   ├── FormularioVehiculo.java
 │   │       │   ├── FormularioColaboradorExterno.java
 │   │       │   └── FormularioDireccion.java
 │   │       ├── componentes/
+│   │       │   ├── TablaEntidades.java
+│   │       │   ├── DialogoDetalleEntidad.java
+│   │       │   └── (otros componentes compartidos)
 │   │       ├── navegacion/
 │   │       └── tema/
+│   │           ├── TemaVisual.java
+│   │           └── ConfiguracionVisual.java
 │   └── utils/
 │       ├── ColorConsola.java
 │       └── Validador.java
@@ -110,13 +221,38 @@ LlanquihueTour/
 └── README.md
 ```
 
-El árbol muestra los archivos principales. `model` contiene las entidades y contratos; `data` gestiona registros y carga datos; `service` realiza las consultas de consola; `ui` organiza los modos de presentación; `utils` centraliza validaciones y colores; `exceptions` define las excepciones propias. Dentro de `ui/gui` se separan vistas, formularios, componentes compartidos, navegación y tema visual. `Main` selecciona el modo de ejecución.
+El árbol muestra los archivos principales. `model` contiene las entidades y contratos; `data` gestiona registros y carga
+datos; `service` realiza las consultas de consola; `ui` organiza los modos de presentación; `utils` centraliza
+validaciones y colores; `exceptions` define las excepciones propias. Dentro de `ui/gui` se separan vistas, formularios,
+componentes compartidos, navegación y tema visual. `Main` selecciona el modo de ejecución.
+
+### Clases principales
+
+| Clase o grupo                             | Responsabilidad                                                                                 |
+|-------------------------------------------|-------------------------------------------------------------------------------------------------|
+| `Cliente` y `Reserva`                     | Datos del cliente y asociación de cliente, servicio, fecha y participantes; cálculo del importe |
+| `Registrable` y `GestorEntidades`         | Contrato de resumen, colección heterogénea, consultas por tipo e indicadores                    |
+| `GestorServicios`                         | Construcción del catálogo de demostración utilizado por consola y reservas                      |
+| `ServicioTuristico` y subclases           | Datos y validaciones comunes; especializaciones gastronómica, lacustre y cultural               |
+| `FormularioEntidad`                       | Template Method de construcción y acciones comunes                                              |
+| `FormularioDireccion`                     | Captura y validación reutilizable de la dirección                                               |
+| `FormularioCliente` y `FormularioReserva` | Captura, validación, registro y limpieza de los nuevos tipos                                    |
+| `PanelInicio` y `PanelRegistro`           | Composición del dashboard y navegación entre formularios                                        |
+| `TablaEntidades`                          | Filas, selección, estilos y apertura del detalle; recibe entidades sin conocer al gestor        |
+| `DialogoDetalleEntidad`                   | Presentación modal del resumen con título e icono por tipo                                      |
+| `TemaVisual`                              | Constantes del sistema de diseño                                                                |
+
+`TipoServicio` identifica las categorías del catálogo; `TipoEntidad` selecciona los formularios y `Vista` las
+vistas principales. Los records `InformacionServicio` y `AtributoServicio` transportan la información del catálogo
+al presentador de consola.
 
 ## 5. Diagramas UML
 
-### Jerarquía de clases y modelos
+### Modelo de dominio
 
-Los diagramas resumen las relaciones del dominio y sus operaciones principales; omiten constructores y métodos de acceso. Las entidades registrables comparten un contrato para generar resúmenes y se almacenan juntas en `GestorEntidades`.
+Se muestran atributos y operaciones relevantes; se omiten constructores y métodos de acceso para facilitar la lectura.
+Las asociaciones con dirección, cliente y servicio no expresan propiedad exclusiva: el código almacena referencias
+compartibles. La multiplicidad 1 indica una referencia validada como no nula.
 
 ```mermaid
 classDiagram
@@ -124,6 +260,8 @@ classDiagram
         -String nombreCompleto
         -String email
         -String telefono
+        +mostrarResumen() String
+        +toString() String
     }
     class Direccion {
         -String calle
@@ -134,6 +272,9 @@ classDiagram
     class Empleado {
         -LocalDate fechaIngreso
         -boolean activo
+    }
+    class Cliente {
+        +mostrarResumen() String
     }
     class GuiaTuristico {
         -String especialidad
@@ -156,6 +297,12 @@ classDiagram
         -boolean disponible
         +mostrarResumen() String
     }
+    class Reserva {
+        -LocalDate fechaReserva
+        -int cantidadParticipantes
+        +calcularTotal() long
+        +mostrarResumen() String
+    }
     class Registrable {
         <<interface>>
         +mostrarResumen() String
@@ -164,148 +311,130 @@ classDiagram
         -List~Registrable~ entidades
         +agregarEntidad(Registrable entidad) void
         +obtenerEntidades() List~Registrable~
+        +obtenerClientes() List~Cliente~
+        +obtenerReservas() List~Reserva~
         +obtenerResumenes() List~String~
-        +contarGuiasActivos() int
-        +calcularCapacidadTransporteDisponible() int
-        +contarColaboradoresDisponibles() int
     }
-    Persona <|-- Empleado
-    Empleado <|-- GuiaTuristico
-    Persona <|-- ColaboradorExterno
-    Persona --> "1" Direccion : direccion
-    Registrable <|.. GuiaTuristico
-    Registrable <|.. ColaboradorExterno
-    Registrable <|.. Vehiculo
-    GestorEntidades --> "0..*" Registrable : entidades
-    GestorEntidades ..> GuiaTuristico : cuenta activos
-    GestorEntidades ..> Vehiculo : suma capacidad disponible
-    GestorEntidades ..> ColaboradorExterno : cuenta disponibles
-```
-
-El catálogo conserva una jerarquía independiente. `getTipo()` devuelve el enum `TipoServicio`; `obtenerInformacion()` devuelve un record con los datos comunes y una lista inmutable de `AtributoServicio`. El presentador utiliza esos datos para generar las fichas de consola.
-
-```mermaid
-classDiagram
     class ServicioTuristico {
         <<abstract>>
         -String nombre
         -double duracionHoras
         -int precio
-        +getTipo() TipoServicio*
-        +obtenerInformacion() InformacionServicio*
-        +toString() String
+        +getTipo() TipoServicio
+        +obtenerInformacion() InformacionServicio
     }
     class RutaGastronomica {
         -int numeroDeParadas
-        +getTipo() TipoServicio
-        +obtenerInformacion() InformacionServicio
     }
     class PaseoLacustre {
         -String tipoEmbarcacion
-        +getTipo() TipoServicio
-        +obtenerInformacion() InformacionServicio
     }
     class ExcursionCultural {
         -String lugarHistorico
-        +getTipo() TipoServicio
-        +obtenerInformacion() InformacionServicio
     }
-    class TipoServicio {
-        <<enumeration>>
-        RUTA_GASTRONOMICA
-        PASEO_LACUSTRE
-        EXCURSION_CULTURAL
-        +getEtiqueta() String
-    }
-    class InformacionServicio {
-        <<record>>
-        -TipoServicio tipo
-        -String nombre
-        -double duracionHoras
-        -int precio
-        -List~AtributoServicio~ atributosEspecificos
-    }
-    class AtributoServicio {
-        <<record>>
-        -String nombre
-        -String valor
-    }
+    Persona <|-- Empleado
+    Persona <|-- Cliente
+    Persona <|-- ColaboradorExterno
+    Empleado <|-- GuiaTuristico
+    Persona --> "1" Direccion: direccion
+    Registrable <|.. Cliente
+    Registrable <|.. Reserva
+    Registrable <|.. GuiaTuristico
+    Registrable <|.. ColaboradorExterno
+    Registrable <|.. Vehiculo
+    GestorEntidades --> "0..*" Registrable: entidades
+    Reserva --> "1" Cliente: cliente
+    Reserva --> "1" ServicioTuristico: servicio
     ServicioTuristico <|-- RutaGastronomica
     ServicioTuristico <|-- PaseoLacustre
     ServicioTuristico <|-- ExcursionCultural
-    ServicioTuristico ..> TipoServicio : retorna
-    ServicioTuristico ..> InformacionServicio : retorna
-    InformacionServicio --> "1" TipoServicio : tipo
-    InformacionServicio --> "0..*" AtributoServicio : atributosEspecificos
 ```
 
-### Arquitectura y dependencias
+`getTipo()` devuelve el enum `TipoServicio`; `obtenerInformacion()` devuelve un record con los datos comunes y una
+lista no modificable de `AtributoServicio`. `PresentadorServicioTuristico` usa esos datos para generar las fichas
+de consola.
 
-Relaciones principales: las flechas continuas representan colaboradores almacenados y las discontinuas indican uso o creación. La ventana comparte un gestor entre el panel de inicio y los formularios de registro. Se omiten los componentes gráficos auxiliares.
+### Arquitectura gráfica y Template Method
+
+Las flechas discontinuas indican uso o creación; las continuas, referencias almacenadas. La composición de
+`PanelInicio` con su tabla representa el componente creado y mantenido internamente por esa vista.
+`construir()` es final; las tres operaciones específicas son abstractas.
 
 ```mermaid
 classDiagram
-    Main ..> VentanaPrincipal : inicia con --gui
-    VentanaPrincipal --> GestorEntidades
+    class FormularioEntidad {
+        <<abstract>>
+        #GestorEntidades gestorEntidades
+        #construir(String titulo, String descripcion, Tipo icono, String textoBoton) void
+        #crearContenido() JComponent
+        #registrar() void
+        #limpiarFormulario() void
+    }
+    VentanaPrincipal --> GestorEntidades: comparte
     VentanaPrincipal --> PanelInicio
-    VentanaPrincipal ..> PanelRegistro : crea
-    PanelInicio --> GestorEntidades
+    VentanaPrincipal ..> PanelRegistro: crea
+    PanelInicio --> GestorEntidades: consulta
+    PanelInicio *-- TablaEntidades
+    TablaEntidades ..> DialogoDetalleEntidad: abre
+    DialogoDetalleEntidad ..> Registrable: mostrarResumen
     PanelRegistro --> GestorEntidades
-    PanelRegistro ..> FormularioGuiaTuristico : crea
-    PanelRegistro ..> FormularioVehiculo : crea
-    PanelRegistro ..> FormularioColaboradorExterno : crea
-    FormularioGuiaTuristico --> GestorEntidades
-    FormularioVehiculo --> GestorEntidades
-    FormularioColaboradorExterno --> GestorEntidades
-    FormularioGuiaTuristico ..> GuiaTuristico : registra
-    FormularioVehiculo ..> Vehiculo : registra
-    FormularioColaboradorExterno ..> ColaboradorExterno : registra
-    Main ..> LectorEmpleados : carga CSV
-    Main ..> GestorServicios : crea catálogo
-    Main ..> MenuPrincipal : inicia consola
-    Main ..> MenuEmpleados : crea
-    Main ..> MenuServicios : crea
-    Main ..> ServicioEmpleados : crea
-    Main ..> ServicioCatalogoTuristico : crea
-    Main ..> PresentadorServicioTuristico : muestra catálogo
-    MenuPrincipal --> MenuEmpleados
-    MenuPrincipal --> MenuServicios
-    MenuEmpleados --> ServicioEmpleados
-    MenuServicios --> ServicioCatalogoTuristico
-    MenuEmpleados --> "0..*" Empleado
-    MenuServicios --> "0..*" ServicioTuristico
-    LectorEmpleados ..> Empleado : crea
-    GestorServicios ..> ServicioTuristico : devuelve lista
-    ServicioEmpleados ..> Empleado : consulta
-    ServicioCatalogoTuristico ..> ServicioTuristico : consulta
-    ServicioCatalogoTuristico ..> TipoServicio : filtra categoría
-    MenuServicios ..> PresentadorServicioTuristico
-    PresentadorServicioTuristico ..> InformacionServicio : presenta
+    PanelRegistro ..> FormularioEntidad: crea formularios concretos
+    FormularioEntidad --> GestorEntidades
+    FormularioEntidad <|-- FormularioGuiaTuristico
+    FormularioEntidad <|-- FormularioVehiculo
+    FormularioEntidad <|-- FormularioColaboradorExterno
+    FormularioEntidad <|-- FormularioCliente
+    FormularioEntidad <|-- FormularioReserva
+    FormularioCliente --> FormularioDireccion
+    FormularioGuiaTuristico --> FormularioDireccion
+    FormularioColaboradorExterno --> FormularioDireccion
 ```
+
+El parámetro `Tipo` de `construir()` corresponde a `IconoVectorial.Tipo`.
+`Main` crea el catálogo mediante `GestorServicios` y lo entrega a `VentanaPrincipal`; esta lo comparte con
+`PanelRegistro` y `FormularioReserva`. Los componentes gráficos reutilizan las constantes de `TemaVisual`.
 
 ## 6. Requisitos y pasos de ejecución
 
-Se requiere **JDK 21** y un entorno de escritorio para ejecutar la interfaz gráfica Swing. La aplicación utiliza únicamente la biblioteca estándar de Java. Puede compilarse directamente con `javac` o mediante Maven con el `pom.xml` incluido.
+Se requiere **JDK 21** y un entorno de escritorio para ejecutar la interfaz gráfica Swing. La aplicación utiliza
+únicamente la biblioteca estándar de Java. Puede compilarse directamente con `javac` o mediante Maven con el `pom.xml`
+incluido.
 
-1. Clona el [repositorio GitHub](https://github.com/luisjulios/LlanquihueTour.git) y abre la carpeta en IntelliJ IDEA.
-2. En **Project Structure**, selecciona JDK 21, nivel de lenguaje 21 y `src` como **Sources Root**. Utiliza el SDK del proyecto en el módulo y bytecode objetivo 21.
+Clona el [repositorio GitHub](https://github.com/luisjulios/LlanquihueTour.git):
+
+```sh
+git clone https://github.com/luisjulios/LlanquihueTour.git
+cd LlanquihueTour
+```
+
+1. Abre la carpeta del proyecto en IntelliJ IDEA e importa su `pom.xml` como proyecto Maven.
+2. En **Project Structure**, selecciona JDK 21, nivel de lenguaje 21 y `src` como **Sources Root**. Utiliza el SDK del
+   proyecto en el módulo y bytecode objetivo 21.
 3. Compila con **Build → Build Project**.
 4. Ejecuta `cl.duoc.llanquihuetour.ui.Main` desde `src/cl/duoc/llanquihuetour/ui/Main.java`.
-5. En **Run → Edit Configurations**, selecciona la configuración de `Main` y establece la raíz del proyecto como **Working directory**. En **Program arguments**, escribe `--gui` para la interfaz gráfica, deja el campo vacío para la consola o utiliza `--catalogo` o `--help`. Introduce un solo argumento por ejecución.
-6. Ejecuta la configuración. En la interfaz gráfica, utiliza Inicio y Registrar entidad; en consola, selecciona las opciones numéricas y utiliza `0` para volver o salir.
+5. En **Run → Edit Configurations**, selecciona la configuración de `Main` y establece la raíz del proyecto como
+   **Working directory**. En **Program arguments**, deja el campo vacío o escribe `--gui` para la interfaz gráfica; usa
+   `--consola` para
+   la consola o utiliza `--catalogo` o `--help`. Introduce un solo argumento por ejecución.
+6. Ejecuta la configuración. En la interfaz gráfica, utiliza Inicio y Registrar entidad; en consola, selecciona las
+   opciones numéricas y utiliza `0` para volver o salir.
 
-| Argumentos | Modo |
-|---|---|
-| `--gui` | Abre la interfaz gráfica de registro y el panel de inicio. |
-| Sin argumentos | Menús interactivos de empleados y servicios turísticos. |
-| `--catalogo` | Muestra los seis servicios mediante el recorrido polimórfico de `Main` y finaliza. |
-| `--help` | Muestra las instrucciones de uso y finaliza. |
+| Argumentos     | Modo                                                                               |
+|----------------|------------------------------------------------------------------------------------|
+| `--gui`        | Abre la interfaz gráfica de registro y el panel de inicio.                         |
+| Sin argumentos | Abre la interfaz gráfica de forma predeterminada.                                  |
+| `--consola`    | Menús interactivos de empleados y servicios turísticos.                            |
+| `--catalogo`   | Muestra los seis servicios mediante el recorrido polimórfico de `Main` y finaliza. |
+| `--help`       | Muestra las instrucciones de uso y finaliza.                                       |
 
-Únicamente el modo interactivo de consola requiere `resources/empleados.csv` y debe ejecutarse desde la raíz del proyecto: el archivo se lee del sistema de archivos, no del classpath. Los argumentos desconocidos o las combinaciones de varios argumentos muestran un error y la ayuda.
+Únicamente el modo interactivo de consola requiere `resources/empleados.txt` y debe ejecutarse desde la raíz del
+proyecto: el archivo se lee del sistema de archivos, no del classpath. Los argumentos desconocidos o las combinaciones
+de varios argumentos muestran un error y la ayuda.
 
 ### Ejecución desde terminal
 
-Con JDK 21 disponible en `PATH`, ejecuta desde la raíz del proyecto estos comandos en una terminal compatible con `sh` (por ejemplo, bash o zsh en Linux/macOS):
+Con JDK 21 disponible en `PATH`, ejecuta desde la raíz del proyecto estos comandos en una terminal compatible con `sh`
+(por ejemplo, bash o zsh en Linux/macOS):
 
 ```sh
 mkdir -p out/terminal
@@ -318,6 +447,7 @@ El directorio `out/` está excluido de Git. Una vez compilado, elige uno de los 
 ```sh
 java -cp out/terminal cl.duoc.llanquihuetour.ui.Main --gui
 java -cp out/terminal cl.duoc.llanquihuetour.ui.Main
+java -cp out/terminal cl.duoc.llanquihuetour.ui.Main --consola
 java -cp out/terminal cl.duoc.llanquihuetour.ui.Main --catalogo
 java -cp out/terminal cl.duoc.llanquihuetour.ui.Main --help
 ```
@@ -328,22 +458,38 @@ Con Maven instalado y configurado para usar JDK 21 (`mvn -version`), ejecuta des
 
 ```sh
 mvn package
-java -jar target/llanquihuetour-1.0.0.jar --gui
+java -jar target/llanquihuetour-1.0.0.jar
 ```
 
-El JAR admite también `--catalogo`, `--help` o ningún argumento para la consola. El CSV de empleados permanece como archivo externo: para usar los menús de consola, ejecuta el JAR desde la raíz del proyecto, donde está `resources/empleados.csv`.
+La ejecución sin argumentos abre la GUI. Los modos explícitos son:
+
+```sh
+java -jar target/llanquihuetour-1.0.0.jar --gui
+java -jar target/llanquihuetour-1.0.0.jar --consola
+java -jar target/llanquihuetour-1.0.0.jar --catalogo
+java -jar target/llanquihuetour-1.0.0.jar --help
+```
+
+El TXT de empleados permanece como
+archivo externo: para usar los menús de consola, ejecuta el JAR desde la raíz del proyecto, donde está
+`resources/empleados.txt`.
 
 ### Códigos de salida
 
-| Código | Significado |
-|---|---|
-| 0 | Finalización exitosa, incluido EOF normal. |
-| 1 | Error de ejecución relacionado con lectura de datos o consola. |
-| 2 | Argumentos inválidos. |
+| Código | Significado                                                    |
+|--------|----------------------------------------------------------------|
+| 0      | Finalización exitosa, incluido EOF normal.                     |
+| 1      | Error de ejecución relacionado con lectura de datos o consola. |
+| 2      | Argumentos inválidos.                                          |
 
 ## 7. Navegación por los menús
 
-En la interfaz gráfica, selecciona **Registrar entidad**, elige Guía turístico, Vehículo o Colaborador externo y completa el formulario. Tras registrar, vuelve a **Inicio** para consultar los indicadores y resúmenes actualizados. Cerrar la ventana finaliza la sesión y descarta los registros en memoria.
+En la interfaz gráfica, selecciona **Registrar entidad**, elige Guía turístico, Vehículo, Colaborador externo, Cliente o
+Reserva y
+completa el formulario. Tras registrar, vuelve a **Inicio** para consultar los indicadores y la tabla actualizados. Haz
+doble clic en una fila para abrir su detalle.
+Para crear una reserva, registra primero un cliente y selecciona un servicio del catálogo.
+Cerrar la ventana finaliza la sesión y descarta los registros en memoria.
 
 En consola se mantienen las siguientes opciones:
 
@@ -351,23 +497,17 @@ En consola se mantienen las siguientes opciones:
 - **Empleados:** `1` resumen, `2` listado, `3` nombre, `4` estado, `5` ciudad, `0` volver.
 - **Estado:** `1` activos, `2` inactivos, `0` cancelar y volver a empleados.
 - **Servicios turísticos:** `1` listado, `2` nombre, `3` categoría, `0` volver.
-- **Categoría:** `1` rutas gastronómicas, `2` paseos lacustres, `3` excursiones culturales, `0` cancelar y volver a servicios.
+- **Categoría:** `1` rutas gastronómicas, `2` paseos lacustres, `3` excursiones culturales, `0` cancelar y volver a
+  servicios.
 
-Utiliza `0` para salir desde el menú principal. Cuando termina el flujo de entrada (EOF), la aplicación también finaliza de forma controlada, incluso desde un submenú o durante una solicitud de texto.
+Utiliza `0` para salir desde el menú principal. Cuando termina el flujo de entrada (EOF), la aplicación también finaliza
+de forma controlada, incluso desde un submenú o durante una solicitud de texto.
 
-## 8. Consideraciones académicas
-
-En la Semana 8 integré el registro gráfico con una colección común de entidades. La interfaz `Registrable` me permitió obtener resúmenes mediante polimorfismo, mientras que `instanceof` me permitió consultar los atributos específicos necesarios para calcular los indicadores del panel de inicio.
-
-Mantuve las validaciones en el modelo y separé los formularios de la gestión de la colección. Con ello reforcé la aplicación de encapsulamiento, herencia, abstracción, interfaces y colecciones genéricas, junto con el manejo de eventos de Swing.
-
-Como continuidad del trabajo anterior y del feedback recibido del profesor, conservé la separación entre los datos del catálogo y su presentación en consola. El alcance de esta entrega se centra en registrar y consultar entidades durante la sesión, manteniendo las funcionalidades de las semanas anteriores.
-
-## 9. Autor
+## 8. Autor
 
 - **Nombre:** Luis Antonio Julio Saurith.
 - **Sección:** PRY2202-004A.
 - **Carrera:** Analista Programador Computacional.
 - **Sede:** Online.
 
-**Asignatura:** Desarrollo Orientado a Objetos I — Evaluación sumativa, Semana 8.
+**Asignatura:** Desarrollo Orientado a Objetos I — Evaluación Final Transversal (EFT), Semana 9.

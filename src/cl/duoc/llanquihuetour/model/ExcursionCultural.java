@@ -55,9 +55,7 @@ public class ExcursionCultural extends ServicioTuristico {
      */
     @Override
     public String toString() {
-        return """
-                %s
-                Lugar histórico: %s
-                """.formatted(super.toString().stripTrailing(), lugarHistorico);
+        return "ExcursionCultural{super=%s, lugarHistorico='%s'}"
+                .formatted(super.toString(), lugarHistorico);
     }
 }
